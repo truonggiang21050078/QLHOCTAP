@@ -1,0 +1,364 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Hồ sơ cá nhân</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ admin_display_name }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 min-w-0 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3
+              class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3"
+            >
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="#"
+              >
+                <span class="material-symbols-outlined">person</span>
+                <span class="sidebar-text text-sm font-semibold"
+                  >Hồ sơ cá nhân</span
+                >
+              </a>
+            </nav>
+          </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 overflow-y-auto p-4 md:p-6 xl:p-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8 max-w-7xl mx-auto"
+          >
+            <div class="lg:col-span-1 min-w-0">
+              <div
+                class="bg-white dark:bg-[#1a222c] rounded-xl shadow-md p-8 flex flex-col items-center"
+              >
+                <img
+                  class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-32 h-32 md:w-40 md:h-40 xl:w-48 xl:h-48 mb-6 border-4 border-primary/10 shadow-lg"
+                  data-alt="Large admin portrait"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                />
+
+                <div class="text-center mb-8">
+                  <h1
+                    class="text-[#111418] dark:text-white text-xl font-bold leading-tight tracking-tight"
+                  >
+                    {{ admin_display_name }}
+                  </h1>
+                </div>
+
+                <div class="w-full space-y-3">
+                  <a
+                    href="{% url 'adminpanel:change-pass' %}"
+                    class="w-full flex items-center justify-center gap-2 rounded-lg h-12 px-4 bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111418] dark:text-white text-sm font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">key</span>
+                    <span>Đổi mật khẩu</span>
+                  </a>
+
+                  <a
+                    href="{% url 'adminpanel:edit-p-infor' %}"
+                    class="w-full flex items-center justify-center gap-2 rounded-lg h-12 px-4 bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111418] dark:text-white text-sm font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">edit</span>
+                    <span>Chỉnh sửa thông tin</span>
+                  </a>
+
+                  <hr class="my-4 border-[#f0f2f4] dark:border-[#2d3748]" />
+
+                  <form method="POST" action="{% url 'webs:logout' %}">
+                    {% csrf_token %}
+                    <button
+                      type="submit"
+                      class="w-full flex items-center justify-center gap-2 rounded-lg h-12 px-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-all border border-red-200 dark:border-red-900/50"
+                    >
+                      <span class="material-symbols-outlined text-xl">
+                        logout
+                      </span>
+                      <span>Đăng xuất</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <!--  -->
+            <div class="lg:col-span-2 space-y-6 xl:space-y-8 min-w-0">
+              <section
+                class="bg-white dark:bg-[#1a222c] rounded-xl shadow-md overflow-hidden"
+              >
+                <div
+                  class="px-6 py-5 border-b border-[#f0f2f4] dark:border-[#2d3748]"
+                >
+                  <h2
+                    class="text-[#111418] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]"
+                  >
+                    Thông tin cá nhân
+                  </h2>
+                </div>
+
+                <div class="p-6">
+                  <div class="divide-y divide-[#f0f2f4] dark:divide-[#2d3748]">
+                    <div class="flex justify-between items-center py-4">
+                      <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#617289]">
+                          person
+                        </span>
+                        <p
+                          class="text-[#617289] dark:text-[#a0aec0] text-sm font-medium"
+                        >
+                          Tên đăng nhập
+                        </p>
+                      </div>
+                      <p
+                        class="text-[#111418] dark:text-white text-sm font-semibold"
+                      >
+                        {{ admin_username }}
+                      </p>
+                    </div>
+
+                    <div class="flex justify-between items-center py-4">
+                      <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[#617289]">
+                          verified_user
+                        </span>
+                        <p
+                          class="text-[#617289] dark:text-[#a0aec0] text-sm font-medium"
+                        >
+                          Trạng thái tài khoản
+                        </p>
+                      </div>
+                      <div
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] leading-none"
+                        >
+                          check_circle
+                        </span>
+                        <span>Đang hoạt động</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

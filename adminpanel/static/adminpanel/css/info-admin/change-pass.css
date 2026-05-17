@@ -1,0 +1,66 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "Lexend", sans-serif;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.active-nav {
+  background-color: #f0f2f4;
+  box-shadow: inset 4px 0 0 #136dec;
+}
+
+/* ===== SIDEBAR COLLAPSE ===== */
+
+.sidebar-collapsed {
+  width: 80px !important;
+}
+
+/* Ẩn text khi thu gọn */
+.sidebar-collapsed .sidebar-text {
+  display: none;
+}
+
+/* Căn icon giữa khi thu gọn */
+.sidebar-collapsed nav a {
+  padding-left: 0;
+  padding-right: 0;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Expanded layout */
+.sidebar-expanded nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+/* Căn avatar giữa */
+.sidebar-collapsed > div {
+  justify-content: center;
+}
+
+.sidebar-expanded {
+  width: 256px;
+}

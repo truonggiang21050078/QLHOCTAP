@@ -1,0 +1,695 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Trang chủ</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng ké) -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <!-- css (của riêng student-management.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/home-admin.css' %}"
+    />
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <a
+              href="#"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </a>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-semibold">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+            <div class="flex flex-col gap-1">
+              <h1
+                class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+              >
+                Trung tâm Điều hành
+              </h1>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Giám sát dữ liệu học tập và vận hành hệ thống
+              </p>
+            </div>
+            <div class="flex gap-3">
+              <button
+                id="homeRefreshBtn"
+                type="button"
+                class="flex items-center gap-2 px-4 bg-primary text-white text-sm font-bold rounded-lg h-10 hover:bg-blue-600 transition-colors"
+              >
+                <span class="material-symbols-outlined text-lg" data-refresh-icon>refresh</span>
+                <span class="truncate" data-refresh-text>Làm mới dữ liệu</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div
+              class="flex flex-col gap-4 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm relative overflow-hidden group"
+            >
+              <div class="flex items-center justify-between z-10">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-semibold uppercase tracking-wider"
+                >
+                  Tổng số sinh viên
+                </p>
+                <span
+                  class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg"
+                  >groups</span
+                >
+              </div>
+              <div class="flex items-end justify-between z-10">
+                <div>
+                  <p
+                    class="text-[#111418] dark:text-white tracking-tight text-4xl font-bold"
+                  >
+                    {{ home_payload.total_students_text }}
+                  </p>
+                  <p class="text-[#617289] dark:text-gray-400 text-xs mt-1">
+                    Sinh viên đang quản lý
+                  </p>
+                  {% if home_payload.student_trend_is_up or home_payload.student_trend_is_down %}
+                    <p
+                      class="{% if home_payload.student_trend_is_up %}text-green-500{% elif home_payload.student_trend_is_down %}text-red-500{% endif %} text-xs font-bold mt-1 flex items-center gap-1"
+                    >
+                      <span class="material-symbols-outlined text-xs"
+                        >{% if home_payload.student_trend_is_up %}trending_up{% elif home_payload.student_trend_is_down %}trending_down{% endif %}</span
+                      >
+                      {% if home_payload.student_trend_is_up %}+{% elif home_payload.student_trend_is_down %}-{% endif %}{{ home_payload.student_trend_percent }}% so với tháng trước
+                    </p>
+                  {% endif %}
+                </div>
+                <div class="h-12 w-24 flex items-end gap-0.5">
+                  <div class="w-2 bg-primary/20 h-4 rounded-t-sm"></div>
+                  <div class="w-2 bg-primary/20 h-6 rounded-t-sm"></div>
+                  <div class="w-2 bg-primary/20 h-5 rounded-t-sm"></div>
+                  <div class="w-2 bg-primary/20 h-8 rounded-t-sm"></div>
+                  <div class="w-2 bg-primary/20 h-10 rounded-t-sm"></div>
+                  <div class="w-2 bg-primary h-12 rounded-t-sm"></div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="flex flex-col gap-4 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm relative overflow-hidden"
+            >
+              <div class="flex items-center justify-between">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-semibold uppercase tracking-wider"
+                >
+                  Tổng số khóa học
+                </p>
+                <span
+                  class="material-symbols-outlined text-purple-500 bg-purple-500/10 p-2 rounded-lg"
+                  >school</span
+                >
+              </div>
+              <div class="flex items-end justify-between">
+                <div>
+                  <p
+                    class="text-[#111418] dark:text-white tracking-tight text-4xl font-bold"
+                  >
+                    {{ home_payload.total_subjects_text }}
+                  </p>
+                  <p class="text-[#617289] dark:text-gray-400 text-xs mt-1">
+                    {{ home_payload.active_subjects_text }} khóa học đang hoạt động
+                  </p>
+                </div>
+                <div class="h-12 w-24 flex items-end gap-0.5">
+                  <div class="w-2 bg-purple-500/20 h-10 rounded-t-sm"></div>
+                  <div class="w-2 bg-purple-500/20 h-8 rounded-t-sm"></div>
+                  <div class="w-2 bg-purple-500/20 h-11 rounded-t-sm"></div>
+                  <div class="w-2 bg-purple-500/20 h-9 rounded-t-sm"></div>
+                  <div class="w-2 bg-purple-500/20 h-10 rounded-t-sm"></div>
+                  <div class="w-2 bg-purple-500 h-12 rounded-t-sm"></div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="flex flex-col gap-4 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm relative overflow-hidden"
+            >
+              <div class="flex items-center justify-between">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-semibold uppercase tracking-wider"
+                >
+                  Tỷ lệ cảnh báo học vụ
+                </p>
+                <span
+                  class="material-symbols-outlined text-orange-500 bg-orange-500/10 p-2 rounded-lg"
+                  >warning</span
+                >
+              </div>
+              <div class="flex items-end justify-between">
+                <div>
+                  <p
+                    class="text-[#111418] dark:text-white tracking-tight text-4xl font-bold"
+                  >
+                    {{ home_payload.warning_rate }}%
+                  </p>
+                  <p
+                    class="{% if home_payload.warning_trend_is_up %}text-red-500{% elif home_payload.warning_trend_is_down %}text-green-500{% else %}text-[#617289] dark:text-gray-400{% endif %} text-xs font-bold mt-1 flex items-center gap-1"
+                  >
+                    <span class="material-symbols-outlined text-xs"
+                      >{% if home_payload.warning_trend_is_up %}trending_up{% elif home_payload.warning_trend_is_down %}trending_down{% else %}trending_flat{% endif %}</span
+                    >
+                    {% if home_payload.warning_trend_is_up %}+{% elif home_payload.warning_trend_is_down %}-{% endif %}{{ home_payload.warning_trend_percent }}% so với kỳ trước
+                  </p>
+                </div>
+                <div class="h-12 w-24 flex items-end gap-0.5">
+                  <div class="w-2 bg-orange-500/20 h-4 rounded-t-sm"></div>
+                  <div class="w-2 bg-orange-500/20 h-3 rounded-t-sm"></div>
+                  <div class="w-2 bg-orange-500/20 h-6 rounded-t-sm"></div>
+                  <div class="w-2 bg-orange-500/20 h-7 rounded-t-sm"></div>
+                  <div class="w-2 bg-orange-500/20 h-10 rounded-t-sm"></div>
+                  <div class="w-2 bg-orange-500 h-12 rounded-t-sm"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-12 gap-8 mb-8">
+            <div
+              class="col-span-12 lg:col-span-8 bg-white dark:bg-gray-900 border border-[#dbe0e6] dark:border-gray-700 rounded-xl shadow-sm overflow-hidden"
+            >
+              <div
+                class="p-6 border-b border-[#dbe0e6] dark:border-gray-700 flex items-center justify-between"
+              >
+                <div>
+                  <h3 class="text-lg font-bold">
+                    Thống kê Cảnh báo Học vụ theo lớp
+                  </h3>
+                  <p class="text-sm text-[#617289]">
+                    Số lượng sinh viên phân loại theo mức độ rủi ro
+                  </p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <!-- Select -->
+                  <div class="flex justify-end">
+                    <div class="relative w-full max-w-[150px]">
+                      <select id="homeCohortFilter" class="hidden">
+                        <option value="">Tất cả</option>
+                        {% for cohort_label in home_payload.cohort_options %}
+                        <option value="{{ cohort_label }}" {% if home_payload.selected_cohort == cohort_label %}selected{% endif %}>{{ cohort_label }}</option>
+                        {% endfor %}
+                      </select>
+                      <button
+                        id="homeCohortBtn"
+                        type="button"
+                        class="inline-flex w-full items-center justify-between gap-2 rounded-xl border border-primary/30 bg-white px-3 py-2.5 text-sm shadow-sm transition-all duration-200 hover:bg-primary/5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                      >
+                        <span class="flex items-center gap-2 min-w-0">
+                          <span class="text-slate-500 text-sm">Lớp:</span>
+                          <span id="homeCohortText" class="truncate text-slate-600 font-semibold">--</span>
+                        </span>
+                        <span
+                          id="homeCohortArrow"
+                          class="material-symbols-outlined text-[20px] text-slate-500 transition-transform"
+                          >expand_more</span
+                        >
+                      </button>
+                      <ul
+                        id="homeCohortMenu"
+                        class="absolute left-0 mt-2 hidden max-h-64 w-full overflow-auto rounded-xl border border-slate-200 bg-white/95 p-1.5 shadow-xl backdrop-blur-sm z-50"
+                        role="listbox"
+                      ></ul>
+                    </div>
+                  </div>
+
+                  <!-- Status -->
+                  <div class="flex items-center gap-3 text-xs">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="size-2.5 bg-[#22c55e] rounded-sm"
+                      ></span>
+                      <span class="font-medium">Bình thường</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="size-2.5 bg-[#facc15] rounded-sm"></span>
+                      <span class="font-medium">Cần theo dõi</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="size-2.5 bg-[#f59e0b] rounded-sm"></span>
+                      <span class="font-medium">Nguy cơ</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="size-2.5 bg-[#ef4444] rounded-sm"
+                      ></span>
+                      <span class="font-medium">Nguy hiểm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-8 h-[340px]">
+                {% if home_payload.cohort_chart_rows %}
+                <div class="h-full flex items-end justify-center gap-8 relative" data-warning-chart-container>
+                {% for row in home_payload.cohort_chart_rows|slice:":3" %}
+                <div
+                  data-select-item
+                  data-cohort-label="{{ row.label }}"
+                  class="{% if home_payload.cohort_chart_rows|length == 1 %}w-full max-w-[340px]{% else %}w-full max-w-[300px] flex-1 min-w-0{% endif %} flex flex-col items-center gap-4 rounded-2xl p-3 cursor-pointer border border-transparent transition-all duration-200 hover:scale-[1.005] hover:bg-slate-50/70 dark:hover:bg-slate-800/30 data-[active=true]:bg-blue-50/50 dark:data-[active=true]:bg-slate-800/50 data-[active=true]:border-blue-200/80 dark:data-[active=true]:border-blue-700/25 data-[active=true]:ring-1 data-[active=true]:ring-blue-200/70 data-[active=true]:shadow-[0_4px_10px_rgba(37,99,235,0.1)]"
+                >
+                    <div
+                      class="w-full flex flex-col-reverse h-[240px] rounded-xl bg-white dark:bg-gray-900 overflow-hidden"
+                    >
+                      <div
+                        class="relative bg-[#22c55e] flex items-center justify-center text-[10px] text-white font-bold"
+                        data-bar-height="{{ row.normal_percent }}"
+                        data-bar-count="{{ row.normal }}"
+                        data-bar-percent="{{ row.normal_percent }}"
+                        data-bar-tone="light"
+                        data-bar-cohort="{{ row.label }}"
+                        data-bar-status="Bình thường"
+                      >
+                        <span data-bar-label class="hidden pointer-events-none"></span>
+                      </div>
+                      <div
+                        class="relative bg-[#facc15] flex items-center justify-center text-[10px] text-[#111418] font-bold"
+                        data-bar-height="{{ row.watch_percent }}"
+                        data-bar-count="{{ row.watch }}"
+                        data-bar-percent="{{ row.watch_percent }}"
+                        data-bar-tone="dark"
+                        data-bar-cohort="{{ row.label }}"
+                        data-bar-status="Cần theo dõi"
+                      >
+                        <span data-bar-label class="hidden pointer-events-none"></span>
+                      </div>
+                      <div
+                        class="relative bg-[#f59e0b] flex items-center justify-center text-[10px] text-white font-bold"
+                        data-bar-height="{{ row.risk_percent }}"
+                        data-bar-count="{{ row.risk }}"
+                        data-bar-percent="{{ row.risk_percent }}"
+                        data-bar-tone="light"
+                        data-bar-cohort="{{ row.label }}"
+                        data-bar-status="Nguy cơ"
+                      >
+                        <span data-bar-label class="hidden pointer-events-none"></span>
+                      </div>
+                      <div
+                        class="relative bg-[#ef4444] flex items-center justify-center text-[10px] text-white font-bold"
+                        data-bar-height="{{ row.danger_percent }}"
+                        data-bar-count="{{ row.danger }}"
+                        data-bar-percent="{{ row.danger_percent }}"
+                        data-bar-tone="light"
+                        data-bar-cohort="{{ row.label }}"
+                        data-bar-status="Nguy hiểm"
+                      >
+                        <span data-bar-label class="hidden pointer-events-none"></span>
+                      </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#617289]">{{ row.label }}</span>
+                </div>
+                {% endfor %}
+                <div
+                  id="homeWarningBarTooltip"
+                  class="pointer-events-none absolute z-50 hidden min-w-[140px] rounded-[10px] bg-[#111827] px-3 py-2.5 text-left text-[12px] text-[#ffffff] shadow-[0_10px_24px_rgba(15,23,42,0.22)] opacity-0 translate-y-1 transition-all duration-150 ease-out"
+                ></div>
+                </div>
+                {% else %}
+                <div class="h-full flex items-center justify-center text-sm font-medium text-[#617289] dark:text-gray-400">
+                  Chưa có số liệu để hiển thị.
+                </div>
+                {% endif %}
+              </div>
+            </div>
+            <div
+              class="col-span-12 lg:col-span-4 bg-white dark:bg-gray-900 border border-[#dbe0e6] dark:border-gray-700 rounded-xl shadow-sm overflow-hidden"
+            >
+              <div class="p-6 border-b border-[#dbe0e6] dark:border-gray-700">
+                <h3 class="text-lg font-bold">Tiến độ đào tạo</h3>
+                <p class="text-sm text-[#617289]">
+                  Hoàn thành 75% chương trình
+                </p>
+              </div>
+              <div
+                class="p-8 flex flex-col items-center justify-center h-[340px]"
+              >
+                <div
+                  class="relative size-48 rounded-full chart-pie flex items-center justify-center"
+                  data-completion-donut
+                >
+                  <div
+                    class="size-36 bg-white dark:bg-gray-900 rounded-full flex flex-col items-center justify-center"
+                  >
+                    <span class="text-3xl font-black text-primary" data-completion-percent
+                      >{{ home_payload.completion_percent }}%</span
+                    >
+                    <span class="text-[10px] text-[#617289] font-bold uppercase"
+                      >Sinh viên đạt</span
+                    >
+                  </div>
+                </div>
+                <div class="mt-8 text-center">
+                  {% if home_payload.completion_total_students > 0 %}
+                  <p
+                    class="text-sm font-medium text-[#111418] dark:text-gray-300"
+                    data-completion-text
+                  >
+                    Có
+                    <span class="text-primary font-bold" data-completion-qualified
+                      >{{ home_payload.completed_75_count_text }}</span
+                    >/<span class="text-primary font-bold" data-completion-total
+                      >{{ home_payload.completion_total_students }}</span
+                    >
+                    sinh viên đã đạt tối thiểu 75% chương trình.
+                  </p>
+                  {% else %}
+                  <p class="text-sm font-medium text-[#111418] dark:text-gray-300" data-completion-text>
+                    Chưa có sinh viên để tính tiến độ đào tạo.
+                  </p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-gray-900 border border-[#dbe0e6] dark:border-gray-700 rounded-xl shadow-sm"
+          >
+            <div
+              class="p-6 border-b border-[#dbe0e6] dark:border-gray-700 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary"
+                  >campaign</span
+                >
+                <h3 class="text-lg font-bold">Thông báo cảnh báo mới nhất</h3>
+              </div>
+            </div>
+            <div class="divide-y divide-[#dbe0e6] dark:divide-gray-800">
+              {% for item in home_payload.notifications %}
+              <div
+                class="p-4 flex items-start gap-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors {% if forloop.counter > 3 %}hidden{% endif %}"
+                data-home-notification-item
+              >
+                <div
+                  class="size-10 rounded-full {% if item.tone == 'danger' %}bg-red-100 dark:bg-red-900/30 text-red-600{% else %}bg-blue-100 dark:bg-blue-900/30 text-blue-600{% endif %} flex items-center justify-center shrink-0"
+                >
+                  <span class="material-symbols-outlined"
+                    >{% if item.tone == 'danger' %}error{% else %}info{% endif %}</span
+                  >
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex justify-between items-center mb-1">
+                    <p class="text-sm font-bold truncate">{{ item.title }}</p>
+                    <span class="text-xs text-gray-500 whitespace-nowrap"
+                      >{{ item.time_ago }}</span
+                    >
+                  </div>
+                  <p class="text-sm text-[#617289] dark:text-gray-400">
+                    {{ item.message }}
+                  </p>
+                </div>
+                <button
+                  class="p-2 text-gray-400 hover:text-primary rounded-lg transition-colors"
+                >
+                  <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+              </div>
+              {% empty %}
+              <div class="p-4 text-sm text-[#617289] dark:text-gray-400">
+                Chưa có thông báo mới.
+              </div>
+              {% endfor %}
+            </div>
+            <div
+              class="p-4 bg-gray-50 dark:bg-gray-800/50 text-center rounded-b-xl"
+            >
+              <button
+                id="homeLoadMoreNotificationsBtn"
+                type="button"
+                class="text-sm font-semibold text-[#617289] dark:text-gray-400 hover:text-primary"
+                {% if home_payload.notifications|length <= 3 %}hidden{% endif %}
+              >
+                Tải thêm thông báo
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng ké) -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <!-- js (của riêng home.html) -->
+    <script src="{% static 'adminpanel/js/home-admin.js' %}"></script>
+    {{ home_payload.completion_stats_by_cohort|json_script:"completion-stats-by-cohort" }}
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const cohortSelect = document.getElementById("homeCohortFilter");
+        if (!cohortSelect) return;
+        const completionStatsNode = document.getElementById("completion-stats-by-cohort");
+        const completionPercentNode = document.querySelector("[data-completion-percent]");
+        const completionTextNode = document.querySelector("[data-completion-text]");
+        const completionQualifiedNode = document.querySelector("[data-completion-qualified]");
+        const completionTotalNode = document.querySelector("[data-completion-total]");
+        const completionDonut = document.querySelector("[data-completion-donut]");
+        if (
+          !completionStatsNode ||
+          !completionPercentNode ||
+          !completionTextNode ||
+          !completionDonut
+        ) {
+          return;
+        }
+        let completionStatsByCohort = {};
+        try {
+          completionStatsByCohort = JSON.parse(completionStatsNode.textContent || "{}");
+        } catch (error) {
+          completionStatsByCohort = {};
+        }
+        function updateCompletionCard() {
+          const selectedCohort = String(cohortSelect.value || "").trim().toUpperCase();
+          const fallbackStats = completionStatsByCohort[""] || { qualified: 0, total: 0, percent: 0.0 };
+          const selectedStats = completionStatsByCohort[selectedCohort] || fallbackStats;
+          const qualified = Number(selectedStats.qualified || 0);
+          const total = Number(selectedStats.total || 0);
+          const percent = Number(selectedStats.percent || 0);
+
+          completionPercentNode.textContent = percent.toFixed(1).replace(".", ",") + "%";
+          completionDonut.style.background = "conic-gradient(#136dec 0% " + percent + "%, #e5e7eb " + percent + "% 100%)";
+          if (document.documentElement.classList.contains("dark")) {
+            completionDonut.style.background = "conic-gradient(#136dec 0% " + percent + "%, #374151 " + percent + "% 100%)";
+          }
+
+          if (total > 0) {
+            completionTextNode.innerHTML =
+              'Có <span class="text-primary font-bold" data-completion-qualified>' + qualified +
+              '</span>/<span class="text-primary font-bold" data-completion-total>' + total +
+              '</span> sinh viên đã đạt tối thiểu 75% chương trình.';
+          } else {
+            completionTextNode.textContent = "Chưa có sinh viên để tính tiến độ đào tạo.";
+          }
+        }
+        cohortSelect.addEventListener("change", function () {
+          updateCompletionCard();
+        });
+        updateCompletionCard();
+      });
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+

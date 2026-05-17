@@ -1,0 +1,537 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Cảnh báo học vụ</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <!-- css (cá nhân academic-warning.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'student/css/academic-results/academic-warning.css' %}"
+    />
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+    data-academic-warning-dashboard-api="{% url 'student:academic-warning-dashboard-api' %}"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'student:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name|default:"Sinh viên" }}
+                  </p>
+
+                  <p
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code|default:"--" }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Lộ trình học tập</span
+              >
+            </a>
+<a
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+            href="{% url 'student:prerequisites' %}"
+            >
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+<a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Kết quả học tập</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đăng ký môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đ.Hướng chuyên ngành</span
+              >
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3
+              class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3"
+            >
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="#"
+              >
+                <span class="material-symbols-outlined">report_problem</span>
+                <span class="sidebar-text text-sm font-semibold"
+                  >Cảnh báo học vụ</span
+                >
+              </a>
+            </nav>
+          </div>
+        </aside>
+        <!-- Main Content -->
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <header
+            class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 sm:mb-8"
+          >
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">
+                  report_problem
+                </span>
+                <h1 class="text-2xl font-bold">Trung tâm cảnh báo học vụ</h1>
+              </div>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Theo dõi các cảnh báo học vụ và tình trạng học tập để kịp thời
+                cải thiện kết quả học tập
+              </p>
+            </div>
+          </header>
+          <!-- Status Banner: Dangerous Level -->
+          <div
+            id="academicWarningStatusBanner"
+            class="bg-white dark:bg-slate-900 border-l-4 border-danger-red rounded-lg p-4 sm:p-6 lg:p-8 shadow-sm mb-6 flex flex-col sm:flex-row items-start gap-4"
+          >
+            <!-- Icon -->
+            <div
+              id="academicWarningStatusIconWrap"
+              class="bg-danger-red/10 p-3 rounded-lg text-danger-red shrink-0"
+            >
+              <span id="academicWarningStatusIcon" class="material-icons-round text-3xl">error_outline</span>
+            </div>
+
+            <!-- Content -->
+            <div class="flex flex-col gap-1">
+              <h1 id="academicWarningStatusTitle" class="text-lg font-semibold text-slate-900 dark:text-white">
+                Trạng thái: Cảnh báo Mức 2 (Nguy hiểm)
+              </h1>
+
+              <p id="academicWarningStatusMessage" class="text-sm text-slate-600 dark:text-slate-400">
+                Hệ thống ghi nhận kết quả học tập của bạn đang nằm trong diện
+                cảnh báo nghiêm trọng. Cần có hành động khắc phục ngay để tránh
+                bị đình chỉ học tập.
+              </p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 xl:gap-8">
+            <!-- Analysis Section -->
+            <div class="lg:col-span-2 space-y-8">
+              <!-- Reason Analysis -->
+              <section id="academicWarningReasonSection">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                  <span class="material-icons-round text-primary"
+                    >analytics</span
+                  >
+                  Phân tích nguyên nhân cảnh báo
+                </h2>
+                <div id="academicWarningReasonCards" class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <ul id="academicWarningReasonList" class="space-y-3"></ul>
+                </div>
+                <div
+                  id="academicWarningReasonEmpty"
+                  class="hidden bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 text-sm text-[#617289] dark:text-[#97a5b6]"
+                >
+                  Hiện không có nguyên nhân cảnh báo học vụ.
+                </div>
+              </section>
+              <section>
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                  <span class="material-icons-round text-primary">warning</span>
+                  Danh sách môn cần chú ý
+                </h2>
+                <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm">
+                      <thead class="bg-slate-50 dark:bg-slate-800/50">
+                        <tr class="text-left text-slate-600 dark:text-slate-300">
+                          <th class="px-4 py-3">Mã môn</th>
+                          <th class="px-4 py-3">Tên môn</th>
+                          <th class="px-4 py-3 text-center">Điểm gần nhất</th>
+                        </tr>
+                      </thead>
+                      <tbody id="academicWarningAttentionBody"></tbody>
+                    </table>
+                  </div>
+                  <div id="academicWarningAttentionEmpty" class="hidden px-4 py-5 text-sm text-[#617289] dark:text-[#97a5b6]">
+                    Hiện chưa có môn cần chú ý.
+                  </div>
+                </div>
+              </section>
+            </div>
+            <!-- Recommendation & Action Sidebar -->
+            <div class="space-y-6 xl:sticky xl:top-6 h-fit">
+              <section
+                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6"
+              >
+                <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                  <span class="material-icons-round text-primary"
+                    >assignment_turned_in</span
+                  >
+                  Lộ trình khắc phục
+                </h2>
+                <div
+                  class="space-y-8 relative before:content-[''] before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800"
+                >
+                  <!-- Step 1 -->
+                  <div class="relative pl-10">
+                    <div
+                      class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white text-xs z-10"
+                    >
+                      1
+                    </div>
+
+                    <h4 id="academicWarningStep1Title" class="font-semibold text-sm">
+                      Tư vấn học vụ bắt buộc
+                    </h4>
+
+                    <p id="academicWarningStep1Desc" class="text-xs text-slate-500 mt-1">
+                      Đăng ký lịch hẹn với Cố vấn học tập để ký cam kết cải
+                      thiện kết quả.
+                    </p>
+
+                    <button
+                      id="openAdvisor"
+                      class="mt-3 text-xs font-bold text-primary hover:underline"
+                    >
+                      Liên hệ cố vấn
+                    </button>
+                  </div>
+                  <div
+                    id="advisorMenu"
+                    class="hidden absolute top-0 right-full mr-6 w-72 bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 overflow-hidden"
+                  >
+                    <div class="h-24 bg-primary/10"></div>
+
+                    <div class="px-6 pb-6 -mt-12 text-center">
+                      <img
+                        alt="Cố vấn học tập"
+                        class="w-24 h-24 rounded-full border-4 border-white dark:border-slate-900 mx-auto object-cover"
+                        src="{% static 'student/images/gv.svg' %}"
+                      />
+
+                      <h3 class="mt-4 text-xl font-bold">
+                        ThS. Dương Anh Tuấn
+                      </h3>
+
+                      <p class="text-primary font-medium text-sm">
+                        Cố vấn học tập
+                      </p>
+
+                      <p class="text-slate-500 dark:text-slate-400 text-sm">
+                        Khoa Công nghệ Thông tin
+                      </p>
+                    </div>
+
+                    <!-- Thông tin làm việc -->
+                    <div
+                      class="px-6 pb-6 border-t border-slate-200 dark:border-slate-800"
+                    >
+                      <h4
+                        class="font-semibold mb-3 flex items-center gap-2 mt-4 text-sm"
+                      >
+                        <span class="material-icons text-primary text-base"
+                          >info</span
+                        >
+                        Thông tin làm việc
+                      </h4>
+
+                      <ul class="space-y-3 text-xs">
+                        <li class="flex items-start gap-2">
+                          <span class="material-icons text-slate-400 text-sm">
+                            location_on
+                          </span>
+                          <span>Văn phòng Khoa CNTT</span>
+                        </li>
+
+                        <li class="flex items-start gap-2">
+                          <span class="material-icons text-slate-400 text-sm">
+                            phone
+                          </span>
+                          <span>(+84) 385 8123 564</span>
+                        </li>
+
+                        <li class="flex items-start gap-2">
+                          <span class="material-icons text-slate-400 text-sm">
+                            email
+                          </span>
+                          <span>duongtuan@bdu.edu.vn</span>
+                        </li>
+
+                        <li class="flex items-start gap-2">
+                          <span class="material-icons text-slate-400 text-sm">
+                            schedule
+                          </span>
+
+                          <div>
+                            <p class="font-medium">Giờ tiếp sinh viên:</p>
+                            <p class="text-slate-500">
+                              Sáng Thứ 3 &amp; Thứ 5 (08:00 - 11:00)
+                            </p>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <!-- Step 2 -->
+                  <div class="relative pl-10">
+                    <div
+                      class="absolute left-0 top-1 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 text-xs z-10"
+                    >
+                      2
+                    </div>
+                    <h4 id="academicWarningStep2Title" class="font-semibold text-sm">
+                      Đăng ký học kỳ tiếp theo
+                    </h4>
+                    <p id="academicWarningStep2Desc" class="text-xs text-slate-500 mt-1">
+                      Học lại môn 'Cấu trúc dữ liệu &amp; Giải thuật' trong học
+                      kỳ tiếp theo.
+                    </p>
+                    <span
+                      id="academicWarningStep2Badge"
+                      class="mt-2 inline-block px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-[10px] rounded italic text-slate-400"
+                      >Chưa mở đăng ký</span
+                    >
+                  </div>
+                  <!-- Step 3 -->
+                  <div class="relative pl-10">
+                    <div
+                      class="absolute left-0 top-1 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-500 text-xs z-10"
+                    >
+                      3
+                    </div>
+                    <h4 id="academicWarningStep3Title" class="font-semibold text-sm">Giới hạn tín chỉ</h4>
+                    <p id="academicWarningStep3Desc" class="text-xs text-slate-500 mt-1">
+                      Học kỳ tiếp theo bạn chỉ được đăng ký tối đa 12 tín chỉ để
+                      tập trung cải thiện điểm.
+                    </p>
+                  </div>
+                </div>
+              </section>
+              <!-- Quick Links -->
+              <section
+                class="bg-primary/5 dark:bg-primary/10 rounded-xl border border-primary/20 p-6"
+              >
+                <h3 class="font-bold text-slate-800 dark:text-slate-100 mb-4">
+                  Tài liệu &amp; Liên kết
+                </h3>
+                <ul class="space-y-3">
+                  <li>
+                    <a
+                      class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                      href="#"
+                    >
+                      <span class="material-icons-round text-base"
+                        >download</span
+                      >
+                      Tải Bảng điểm chi tiết
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                      href="#"
+                    >
+                      <span class="material-icons-round text-base"
+                        >description</span
+                      >
+                      Quy chế đào tạo
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      class="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
+                      href="#"
+                    >
+                      <span class="material-icons-round text-base"
+                        >help_outline</span
+                      >
+                      Câu hỏi thường gặp về CBHV
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    {{ academic_warning_initial_payload|json_script:"academicWarningInitialPayload" }}
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <!-- css (cá nhân academic-warning.html) -->
+    <script src="{% static 'student/js/academic-results/academic-warning.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,23 @@
+/* ===== MOBILE TABLE FIX ===== */
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+@media (max-width: 640px) {
+  #mainContent table {
+    font-size: 12px;
+  }
+}
+
+/* ===== DASHBOARD MAX WIDTH ===== */
+
+#mainContent {
+  width: 100%;
+}

@@ -1,0 +1,25 @@
+﻿html.course-status-hydrating #trainProgramProgressCard,
+html.course-status-hydrating #trainProgramSections,
+html.course-status-hydrating #trainProgramFooterSummary,
+html.course-status-hydrating #trainProgramMetaLabel {
+  visibility: hidden;
+}
+
+#trainProgramSections[data-busy="true"] {
+  opacity: 0.75;
+}
+
+.train-program-empty {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed #dbe0e6;
+  color: #617289;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.dark .train-program-empty {
+  border-color: #2d3748;
+  color: #97a5b6;
+  background: #1a202c;
+}

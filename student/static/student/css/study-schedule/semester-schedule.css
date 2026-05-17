@@ -1,0 +1,46 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+.semester-schedule-table {
+  table-layout: fixed;
+  min-width: 1120px;
+}
+
+.semester-schedule-table .semester-col-code {
+  width: 12%;
+}
+
+.semester-schedule-table .semester-col-name {
+  width: 28%;
+}
+
+.semester-schedule-table .semester-col-credits {
+  width: 6%;
+}
+
+.semester-schedule-table .semester-col-class {
+  width: 16%;
+}
+
+.semester-schedule-table .semester-col-teacher {
+  width: 16%;
+}
+
+.semester-schedule-table .semester-col-room {
+  width: 9%;
+}
+
+.semester-schedule-table .semester-col-schedule {
+  width: 13%;
+}
+
+.semester-schedule-table thead th {
+  white-space: nowrap;
+}

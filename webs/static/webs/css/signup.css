@@ -1,0 +1,17 @@
+﻿body {
+  font-family: "Lexend", sans-serif;
+}
+
+/* Overlay nền */
+.bg-overlay {
+  background: linear-gradient(rgba(16, 24, 34, 0.7), rgba(16, 24, 34, 0.8));
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}

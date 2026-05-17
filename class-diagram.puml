@@ -1,0 +1,292 @@
+@startuml
+' File PlantUML dùng UTF-8 để hiển thị tiếng Việt có dấu.
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+  StereotypeIcon false
+}
+hide circle
+hide methods
+
+class "Người dùng Django" as AuthUser
+
+package "adminpanel" {
+  class "Môn học" as AdminSubject {
+    subject_code: CharField
+    subject_name: CharField
+    credits: PositiveSmallIntegerField
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    prerequisites: CharField
+    corequisites: CharField
+    knowledge_block: CharField
+    major: CharField
+    is_active: BooleanField
+  }
+
+  class "Sinh viên" as AdminStudent {
+    student_code: CharField
+    full_name: CharField
+    gmail: EmailField
+    date_of_birth: DateField
+    class_name: CharField
+    academic_year: CharField
+    major: CharField
+    account_status: CharField
+    cumulative_gpa: DecimalField
+    earned_credits: PositiveSmallIntegerField
+    required_credits: PositiveSmallIntegerField
+  }
+
+  class "Chương trình đào tạo" as TrainingProgram {
+    major: CharField
+    cohort: CharField
+    academic_year: CharField
+    required_credits: PositiveSmallIntegerField
+    mandatory_credits: PositiveSmallIntegerField
+    elective_credits: PositiveSmallIntegerField
+    planned_semesters: PositiveSmallIntegerField
+    min_elective_credits: PositiveSmallIntegerField
+    is_published: BooleanField
+    is_restored: BooleanField
+  }
+
+  class "Nhóm môn tự chọn" as TrainingProgramElectiveGroup {
+    group_code: CharField
+    required_credits: PositiveSmallIntegerField
+    display_order: PositiveIntegerField
+  }
+
+  class "Nhóm môn bắt buộc" as TrainingProgramMandatoryGroup {
+    group_code: CharField
+    required_credits: PositiveSmallIntegerField
+    display_order: PositiveIntegerField
+  }
+
+  class "Môn trong chương trình" as TrainingProgramCourse {
+    section_type: CharField
+    display_order: PositiveIntegerField
+    elective_group_name: CharField
+    mandatory_group_name: CharField
+  }
+
+  class "Lịch sử chương trình đào tạo" as TrainingProgramHistory {
+    program_original_id: PositiveIntegerField
+    program_major: CharField
+    program_cohort: CharField
+    program_academic_year: CharField
+    actor_name: CharField
+    action_key: CharField
+    content: TextField
+    status_key: CharField
+  }
+
+  class "Danh mục năm học" as AcademicYearCatalog {
+    academic_year: CharField
+  }
+
+  class "Cài đặt chung" as GeneralSetting {
+    current_academic_year: CharField
+    default_semester: PositiveSmallIntegerField
+    registration_deadline: DateField
+    tuition_per_credit: PositiveIntegerField
+    warning_level_3_gpa: DecimalField
+    warning_level_2_gpa: DecimalField
+    warning_level_1_gpa: DecimalField
+    maintenance_mode: BooleanField
+    session_timeout_minutes: PositiveIntegerField
+  }
+
+  class "Lớp học phần" as OpenCourseSection {
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    cohort: CharField
+    class_code: CharField
+    instructor_name: CharField
+    capacity: PositiveSmallIntegerField
+    enrolled_count: PositiveSmallIntegerField
+    room: CharField
+    schedule_text: CharField
+    status: CharField
+  }
+
+  class "Buổi học" as OpenCourseSession {
+    day_of_week: PositiveSmallIntegerField
+    period_start: PositiveSmallIntegerField
+    period_end: PositiveSmallIntegerField
+    start_time: TimeField
+    end_time: TimeField
+    room: CharField
+    instructor_name: CharField
+    start_date: DateField
+    end_date: DateField
+    is_active: BooleanField
+  }
+
+  class "Công bố lịch học" as SchedulePublication {
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    status: CharField
+    published_at: DateTimeField
+  }
+
+  class "Lịch sử thay đổi lịch học" as ScheduleSessionHistory {
+    actor_name: CharField
+    action_key: CharField
+    action_label: CharField
+    section_class_code: CharField
+    subject_code: CharField
+    subject_name: CharField
+    changes: JSONField
+  }
+
+  class "Lịch thi" as ExamSchedule {
+    class_name: CharField
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    exam_date: DateField
+    exam_shift: CharField
+    exam_room: CharField
+    exam_type: CharField
+    is_published: BooleanField
+    published_at: DateTimeField
+  }
+
+  class "Giới hạn đăng ký học phần" as OpenCourseRegistrationLimit {
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    cohort: CharField
+    min_credits: PositiveSmallIntegerField
+    max_credits: PositiveSmallIntegerField
+    registration_status: CharField
+  }
+
+  class "Bản ghi điểm" as ScoreRecord {
+    process_score: DecimalField
+    final_exam_score: DecimalField
+    published_process_score: DecimalField
+    published_final_exam_score: DecimalField
+    published_at: DateTimeField
+  }
+
+  class "Yêu cầu phúc khảo" as GradeReviewRequest {
+    reason: TextField
+    status: CharField
+  }
+
+  class "Đợt xét chuyên ngành" as MajorSelectionPeriod {
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    class_name: CharField
+    registration_open_at: DateTimeField
+    registration_close_at: DateTimeField
+    min_gpa: DecimalField
+    min_credits: PositiveSmallIntegerField
+    max_preferences: PositiveSmallIntegerField
+    status: CharField
+  }
+
+  class "Chỉ tiêu chuyên ngành" as MajorSelectionQuota {
+    major_name: CharField
+    quota: PositiveSmallIntegerField
+  }
+
+  class "Kết quả chuyên ngành đã công bố" as MajorSelectionPublishedMajorSnapshot {
+    previous_major: CharField
+    published_major: CharField
+  }
+}
+
+package "student" {
+  class "Phiếu đăng ký học phần" as SubjectRegistration {
+    transaction_code: CharField
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    status: CharField
+    tuition_per_credit: PositiveIntegerField
+    confirmed_at: DateTimeField
+  }
+
+  class "Chi tiết đăng ký học phần" as SubjectRegistrationItem {
+    status: CharField
+  }
+
+  class "Nguyện vọng mở môn" as SubjectRegistrationWishlist {
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    status: CharField
+    confirmed_at: DateTimeField
+  }
+
+  class "Nguyện vọng chuyên ngành" as MajorOrientationPreference {
+    academic_year: CharField
+    semester: PositiveSmallIntegerField
+    preference_1: CharField
+    preference_2: CharField
+    preference_3: CharField
+    review_status: CharField
+  }
+}
+
+package "webs" {
+  class "Sinh viên webs" as WebStudent {
+    mssv: CharField
+    full_name: CharField
+    major: CharField
+    class_name: CharField
+    date_of_birth: DateField
+    email: EmailField
+  }
+}
+
+TrainingProgram "1" *-- "0..*" TrainingProgramCourse : môn trong CTĐT
+TrainingProgram "1" *-- "0..*" TrainingProgramElectiveGroup : nhóm tự chọn
+TrainingProgram "1" *-- "0..*" TrainingProgramMandatoryGroup : nhóm bắt buộc
+TrainingProgram "0..1" o-- "0..*" TrainingProgramHistory : lịch sử thay đổi
+TrainingProgramCourse "0..*" --> "1" AdminSubject : môn học
+TrainingProgramCourse "0..*" --> "0..1" TrainingProgramElectiveGroup : nhóm tự chọn
+TrainingProgramCourse "0..*" --> "0..1" TrainingProgramMandatoryGroup : nhóm bắt buộc
+
+AdminSubject "1" <-- "0..*" OpenCourseSection : môn học
+OpenCourseSection "1" *-- "0..*" OpenCourseSession : buổi học
+OpenCourseSection "1" <-- "0..*" ScoreRecord : lớp học phần
+AdminStudent "1" <-- "0..*" ScoreRecord : sinh viên
+
+AdminSubject "1" <-- "0..*" ExamSchedule : môn học
+AuthUser "0..1" <-- "0..*" ExamSchedule : người công bố
+AuthUser "0..1" <-- "0..*" SchedulePublication : người công bố
+OpenCourseSection "0..1" <-- "0..*" ScheduleSessionHistory : lớp học phần
+OpenCourseSession "0..1" <-- "0..*" ScheduleSessionHistory : buổi học
+AuthUser "0..1" <-- "0..*" ScheduleSessionHistory : người thao tác
+
+AdminStudent "1" <-- "0..*" GradeReviewRequest : sinh viên
+AdminSubject "1" <-- "0..*" GradeReviewRequest : môn học
+ScoreRecord "1" <-- "0..*" GradeReviewRequest : bản ghi điểm
+
+AdminStudent "1" <-- "0..*" SubjectRegistration : sinh viên
+SubjectRegistration "1" *-- "0..*" SubjectRegistrationItem : chi tiết đăng ký
+OpenCourseSection "1" <-- "0..*" SubjectRegistrationItem : lớp học phần
+AdminStudent "1" <-- "0..*" SubjectRegistrationWishlist : sinh viên
+AdminSubject "1" <-- "0..*" SubjectRegistrationWishlist : môn học
+
+MajorSelectionPeriod "1" *-- "0..*" MajorSelectionQuota : chỉ tiêu
+MajorSelectionPeriod "1" *-- "0..*" MajorSelectionPublishedMajorSnapshot : kết quả công bố
+AdminStudent "1" <-- "0..*" MajorSelectionPublishedMajorSnapshot : sinh viên
+MajorSelectionPeriod "1" <-- "0..*" MajorOrientationPreference : đợt xét
+AdminStudent "1" <-- "0..*" MajorOrientationPreference : sinh viên
+
+AuthUser "0..1" -- "0..1" WebStudent : tài khoản
+
+note right of AdminStudent
+  Model sinh viên chính được các app
+  adminpanel và student sử dụng.
+end note
+
+note right of WebStudent
+  Model Student riêng của app webs,
+  liên kết với Django User.
+end note
+
+@enduml

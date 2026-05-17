@@ -1,0 +1,311 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Lịch sử đăng ký</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <link rel="stylesheet" href="{% static 'student/css/academic-results/academic-warning.css' %}" />
+  </head>
+
+  <body
+    data-enrollment-history-dashboard-api="{% url 'student:enrollment-history-dashboard-api' %}"
+    data-enrollment-history-back-fallback-url="{% url 'student:subject-registration' %}"
+    data-disable-global-dropdown="true"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'student:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name }}
+                  </p>
+
+                  <p
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-y-auto transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal">Lộ trình học tập</span>
+            </a>
+<a
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+            href="{% url 'student:prerequisites' %}"
+            >
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+<a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal">Kết quả học tập</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal">Đăng ký môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đ.Hướng chuyên ngành</span
+              >
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3
+              class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3"
+            >
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="#"
+              >
+                <span class="material-symbols-outlined">history</span>
+                <span class="sidebar-text text-sm font-semibold">Lịch sử đăng ký</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-3 py-4 sm:px-5 sm:py-5 md:px-6 lg:px-8 transition-all duration-300"
+        >
+          <header class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <button
+                  id="enrollmentHistoryBackButton"
+                  type="button"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#617289] hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-colors"
+                  aria-label="Quay lại"
+                  title="Quay lại"
+                >
+                  <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </button>
+                <span class="material-symbols-outlined text-primary text-3xl">history</span>
+                <h1 class="text-2xl font-bold">Lịch sử đăng ký môn học</h1>
+              </div>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Xem và quản lý các đợt đăng ký môn học đã thực hiện
+              </p>
+            </div>
+            <div
+              class="flex flex-col sm:flex-row sm:flex-wrap gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm w-full lg:w-auto"
+            >
+              <div class="flex flex-col gap-1">
+                <label class="text-[10px] font-bold text-[#617289] uppercase px-1">Năm học</label>
+                <div class="relative">
+                  <button
+                    id="enrollmentHistoryAcademicYearBtn"
+                    type="button"
+                    class="h-10 w-full sm:min-w-[180px] px-4 bg-white border border-[#bfdbfe] rounded-lg text-left text-sm font-medium text-[#64748b] flex items-center justify-between gap-2"
+                  >
+                    <span id="enrollmentHistoryAcademicYearText">Tất cả năm học</span>
+                    <span
+                      id="enrollmentHistoryAcademicYearArrow"
+                      class="material-symbols-outlined text-[18px] text-[#64748b] transition-transform duration-200"
+                      >expand_more</span
+                    >
+                  </button>
+                  <ul
+                    id="enrollmentHistoryAcademicYearMenu"
+                    class="hidden absolute z-30 mt-2 w-full min-w-[180px] bg-white rounded-lg border border-slate-200 shadow-[0_10px_24px_rgba(15,23,42,0.12)] p-2 space-y-1"
+                  ></ul>
+                  <select id="enrollmentHistoryAcademicYearFilter" class="hidden"></select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="text-[10px] font-bold text-[#617289] uppercase px-1">Học kỳ</label>
+                <div class="relative">
+                  <button
+                    id="enrollmentHistorySemesterBtn"
+                    type="button"
+                    class="h-10 w-full min-w-[140px] px-4 bg-white border border-[#bfdbfe] rounded-lg text-left text-sm font-medium text-[#64748b] flex items-center justify-between gap-2"
+                  >
+                    <span id="enrollmentHistorySemesterText">Tất cả học kỳ</span>
+                    <span
+                      id="enrollmentHistorySemesterArrow"
+                      class="material-symbols-outlined text-[18px] text-[#64748b] transition-transform duration-200"
+                      >expand_more</span
+                    >
+                  </button>
+                  <ul
+                    id="enrollmentHistorySemesterMenu"
+                    class="hidden absolute z-30 mt-2 w-full min-w-[160px] bg-white rounded-lg border border-slate-200 shadow-[0_10px_24px_rgba(15,23,42,0.12)] p-2 space-y-1"
+                  ></ul>
+                  <select id="enrollmentHistorySemesterFilter" class="hidden"></select>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[700px] text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 dark:bg-slate-800/50 text-[#617289] text-xs font-bold uppercase tracking-wider">
+                    <th class="px-6 py-4">Mã giao dịch</th>
+                    <th class="px-6 py-4">Ngày thực hiện</th>
+                    <th class="px-6 py-4 text-center">Tổng môn</th>
+                    <th class="px-6 py-4 text-center">Tín chỉ</th>
+                    <th class="px-6 py-4">Học phí dự kiến</th>
+                    <th class="px-6 py-4">Trạng thái</th>
+                    <th class="px-6 py-4 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="enrollmentHistoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <script src="{% static 'student/js/all-dropdown.js' %}"></script>
+    <script src="{% static 'student/js/subject-registration/enrollment-history.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

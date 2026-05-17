@@ -1,0 +1,178 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+/* =========================
+GLOBAL STYLE
+========================= */
+
+body {
+  font-family: "Lexend", sans-serif;
+}
+
+/* ===== MAIN ===== */
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ===== HEADER ===== */
+
+.top-header {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* breadcrumb */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.breadcrumb-text {
+  color: #64748b;
+}
+
+.breadcrumb-icon {
+  font-size: 16px;
+  color: #94a3b8;
+}
+
+.breadcrumb-current {
+  font-weight: 500;
+}
+
+/* header buttons */
+
+.header-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.icon-btn {
+  padding: 8px;
+  border-radius: 50%;
+  color: #64748b;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: #f1f5f9;
+}
+
+/* ===== CONTAINER ===== */
+
+.container {
+  padding: 32px;
+  max-width: 1152px;
+  margin: auto;
+}
+
+/* ===== STATUS BANNER ===== */
+
+.status-banner {
+  background: white;
+  border-left: 8px solid #e74c3c;
+  border-radius: 12px;
+
+  padding: 24px;
+
+  display: flex;
+  gap: 24px;
+  align-items: center;
+
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 32px;
+}
+
+.status-icon {
+  background: #fdecea;
+  padding: 16px;
+  border-radius: 12px;
+  color: #e74c3c;
+  font-size: 40px;
+}
+
+.status-content {
+  flex: 1;
+}
+
+.status-title {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.status-desc {
+  margin-top: 4px;
+  color: #64748b;
+}
+
+/* ===== BUTTONS ===== */
+
+.status-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-danger {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #d63b2d;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  margin-top: 48px;
+  padding: 32px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+}
+
+.footer-contact {
+  margin-top: 4px;
+}

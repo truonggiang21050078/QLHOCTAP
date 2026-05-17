@@ -1,0 +1,331 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Lộ trình học tập</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <link rel="stylesheet" href="{% static 'student/css/study-roadmap/study-roadmap.css' %}" />
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+    data-study-roadmap-dashboard-api="{% url 'student:study-roadmap-dashboard-api' %}"
+    data-subject-registration-add-api="{% url 'student:subject-registration-add-api' %}"
+    data-subject-registration-url="{% url 'student:subject-registration' %}"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'student:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p
+                    id="roadmapStudentName"
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name|default:"Sinh viên" }}
+                  </p>
+
+                  <p
+                    id="roadmapStudentCode"
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code|default:"--" }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-semibold">Lộ trình học tập</span>
+            </a>
+<a
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+            href="{% url 'student:prerequisites' %}"
+            >
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+<a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal">Kết quả học tập</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal">Đăng ký môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đ.Hướng chuyên ngành</span
+              >
+            </a>
+          </nav>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <div class="w-full max-w-screen-2xl mx-auto space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-3xl">map</span>
+                  <h1 class="text-2xl font-bold">Lộ trình học tập &amp; Mục tiêu</h1>
+                </div>
+                <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                  Tối ưu hóa hành trình học tập dựa trên dữ liệu thực tế và điều kiện môn học trước
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div
+                class="md:col-span-2 xl:col-span-2 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 p-5 sm:p-6 space-y-6"
+              >
+                <div class="bg-white dark:bg-slate-900 rounded-xl space-y-6">
+                  <div class="flex items-center gap-3">
+                    <div class="bg-primary/10 p-2 rounded-lg text-primary">
+                      <span class="material-symbols-outlined">track_changes</span>
+                    </div>
+                    <h3 class="text-xl font-bold">Mục tiêu tín chỉ</h3>
+                    <span id="roadmapTermLabel" class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded font-bold">
+                      Học kỳ hiện tại
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between">
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Tín chỉ dự kiến</p>
+                  </div>
+
+                  <div class="flex flex-col gap-3">
+                    <div class="relative pt-8">
+                      <div
+                        id="creditBadge"
+                        class="absolute top-0 left-0 -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[13px] font-semibold bg-primary text-white whitespace-nowrap pointer-events-none"
+                      >
+                        0 tín chỉ
+                      </div>
+                      <input
+                        id="creditSlider"
+                        type="range"
+                        min="0"
+                        max="1"
+                        value="0"
+                        class="w-full accent-primary pointer-events-none"
+                      />
+                    </div>
+
+                    <div class="flex justify-between text-xs text-slate-400">
+                      <span id="roadmapSliderTick0">0</span>
+                      <span id="roadmapSliderTick1">0</span>
+                      <span id="roadmapSliderTick2">0</span>
+                      <span id="roadmapSliderTick3">0</span>
+                      <span id="roadmapSliderTick4">0</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-3">
+                    <div class="flex justify-between text-sm">
+                      <span class="text-slate-500">Tiến độ so với tối đa</span>
+                      <span id="creditProgressText" class="font-bold text-primary">0/0</span>
+                    </div>
+
+                    <div class="h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        id="creditProgress"
+                        class="h-full bg-primary rounded-full transition-all duration-300"
+                        style="width: 0%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div id="roadmapTipText" class="text-xs text-slate-500">
+                    Bạn có thể đăng ký thêm tối đa <b>0 tín chỉ</b>.
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-primary text-white rounded-xl shadow-lg p-6 flex flex-col justify-between">
+                <div>
+                  <p class="text-primary-100 opacity-80 text-sm font-medium uppercase tracking-wider">
+                    Tiến độ hoàn thành
+                  </p>
+                  <h4 id="roadmapCompletionPercent" class="text-4xl font-black mt-1">0%</h4>
+                  <div class="mt-4 h-1 w-full bg-white/20 rounded-full">
+                    <div id="roadmapCompletionBar" class="h-full bg-white rounded-full" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="mt-8 space-y-3">
+                  <div class="flex justify-between text-sm">
+                    <span class="opacity-80">Tổng tín chỉ tích lũy:</span>
+                    <span id="roadmapCompletionCredits" class="font-bold">0/0</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="opacity-80">Số năm còn lại:</span>
+                    <span id="roadmapRemainingYears" class="font-bold">0 năm</span>
+                  </div>
+                </div>
+                <a
+                  href="{% url 'student:academic-results' %}"
+                  class="mt-6 block w-full text-center py-2 bg-white text-primary rounded-lg text-sm font-bold hover:bg-slate-50 transition-colors"
+                >
+                  Xem kết quả học tập
+                </a>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex flex-col gap-1">
+                  <h3 id="roadmapRecommendationTitle" class="text-xl font-bold">Môn học đề xuất</h3>
+                  <p id="roadmapRecommendationYear" class="text-sm text-[#617289] dark:text-[#97a5b6]">Năm học: --</p>
+                </div>
+
+                <div class="flex items-center gap-2 text-sm text-[#617289]">
+                  <span class="material-symbols-outlined text-sm">info</span>
+                  Dựa trên CTDT, tình trạng học tập thực tế, môn học trước & song hành
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div id="roadmapRecommendedCourses" class="grid gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    {{ study_roadmap_initial_payload|json_script:"studyRoadmapInitialPayload" }}
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <script src="{% static 'student/js/study-roadmap/study-roadmap.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

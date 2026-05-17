@@ -1,0 +1,41 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+/* ===== Base ===== */
+body {
+  font-family: "Lexend", sans-serif;
+}
+
+/* ===== Custom Scrollbar ===== */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #dbe0e6;
+  border-radius: 10px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #617289;
+}
+
+/* ===== Charts ===== */
+.chart-pie {
+  background: conic-gradient(#136dec 0% 78%, #e5e7eb 78% 100%);
+}
+
+.dark .chart-pie {
+  background: conic-gradient(#136dec 0% 78%, #374151 78% 100%);
+}
+

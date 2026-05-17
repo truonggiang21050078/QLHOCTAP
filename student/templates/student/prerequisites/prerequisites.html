@@ -1,0 +1,505 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Sơ đồ môn học</title>
+    <script>(function () { document.documentElement.classList.add("prerequisites-hydrating"); })();</script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <!-- css (cá nhân prerequisites.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'student/css/prerequisites/prerequisites.css' %}"
+    />
+  </head>
+
+  <body
+    data-prerequisites-dashboard-api="{% url 'student:prerequisites-dashboard-api' %}"
+    data-disable-global-dropdown="true"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'student:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name }}
+                  </p>
+
+                  <p
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Lộ trình học tập</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">account_tree</span>
+              <span class="sidebar-text text-sm font-semibold"
+                >Sơ đồ môn học</span
+              >
+            </a>            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+<a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Kết quả học tập</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đăng ký môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đ.Hướng chuyên ngành</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <div
+            class="mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8"
+          >
+            <div class="flex flex-col gap-1">
+              <h1
+                class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+              >
+                <span
+                  class="material-symbols-outlined text-primary text-xl sm:text-2xl lg:text-3xl"
+                >
+                  account_tree
+                </span>
+                Sơ đồ Môn học
+              </h1>
+              <p id="prerequisitesMetaLabel" class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                <span class="block">Chuyên ngành: --</span>
+                <span class="block mt-0.5">Lớp/khóa: -- • Niên khóa: --</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="relative w-full sm:w-64 group">
+                <span
+                  class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors"
+                  >search</span
+                >
+                <input
+                  id="prerequisitesSearchInput"
+                  class="w-full pl-10 pr-4 h-10 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] text-sm focus:ring-primary focus:border-primary"
+                  placeholder="Tìm tên hoặc mã môn..."
+                  type="text"
+                />
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="relative w-fit">
+                  <button
+                    id="yearBtn"
+                    type="button"
+                    class="w-full flex items-center gap-1 rounded-lg border border-primary/20 bg-primary/5 dark:bg-primary/10 px-4 h-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                  >
+                    <span id="yearText" class="font-medium">
+                      Năm học: <span class="text-primary">Đang tải...</span>
+                    </span>
+
+                    <span
+                      class="material-icons transition-transform text-xl"
+                      id="yearArrow"
+                    >
+                      expand_more
+                    </span>
+                  </button>
+
+                  <ul
+                    id="yearMenu"
+                    class="absolute right-0 mt-2 w-fit rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] shadow-lg text-sm hidden overflow-hidden z-50"
+                  ></ul>
+                </div>
+                <div class="relative w-[140px]">
+                  <button
+                    id="semesterBtn"
+                    type="button"
+                    class="w-full flex items-center justify-between rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] px-3 h-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  >
+                    <span id="semesterText">Tất cả học kỳ</span>
+                    <span
+                      id="semesterArrow"
+                      class="material-icons transition-transform text-xl"
+                    >
+                      expand_more
+                    </span>
+                  </button>
+
+                  <ul
+                    id="semesterMenu"
+                    class="absolute right-0 mt-2 w-full rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] shadow-lg text-sm hidden overflow-hidden z-50"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 bg-white dark:bg-[#1a222c] p-3 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038]"
+          >
+            <span class="text-xs font-bold uppercase text-[#617289] mr-2"
+              >Chú giải:</span
+            >
+            <div class="flex items-center gap-2">
+              <div class="size-3 rounded bg-status-passed"></div>
+              <span class="text-xs">Đã đạt</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="size-3 rounded bg-status-learning"></div>
+              <span class="text-xs">Đang học</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="size-3 rounded bg-status-ready"></div>
+              <span class="text-xs">Đủ điều kiện học</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="size-3 rounded bg-status-locked"></div>
+              <span class="text-xs">Chưa đủ điều kiện</span>
+            </div>
+            <div class="h-4 w-px bg-gray-300 dark:bg-gray-700 mx-2"></div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs">Học trước: </span>
+              <div
+                class="w-8 h-0.5 bg-[#64748b] relative after:content-[''] after:absolute after:right-0 after:-top-1 after:border-y-4 after:border-y-transparent after:border-l-4 after:border-l-[#64748b]"
+              ></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs">Song hành: </span>
+              <div
+                class="w-10 h-0.5 border-t border-dashed border-[#b91c1c] relative before:content-[''] before:absolute before:left-0 before:-top-[3px] before:border-y-[4px] before:border-y-transparent before:border-r-[5px] before:border-r-[#b91c1c] after:content-[''] after:absolute after:right-0 after:-top-[3px] after:border-y-[4px] after:border-y-transparent after:border-l-[5px] after:border-l-[#b91c1c]"
+              ></div>
+            </div>
+          </div>
+          <div
+            id="prerequisitesGraphContainer"
+            class="relative w-full h-[56vh] min-h-[430px] max-h-[720px] bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl graph-container mb-8"
+          >
+            <div id="prerequisitesGraphCanvas" class="relative h-full">
+              <div class="absolute inset-0 flex items-center justify-center text-sm text-[#617289] dark:text-[#97a5b6]">
+                Đang tải sơ đồ tiên quyết...
+              </div>
+            </div>
+            <div class="absolute right-3 bottom-3 z-10 flex flex-col gap-2">
+              <button id="prerequisitesZoomIn" type="button" class="graph-action-btn" title="Phóng to">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+              </button>
+              <button id="prerequisitesZoomOut" type="button" class="graph-action-btn" title="Thu nhỏ">
+                <span class="material-symbols-outlined text-[18px]">remove</span>
+              </button>
+              <button id="prerequisitesResetView" type="button" class="graph-action-btn" title="Đặt lại góc nhìn">
+                ↺
+              </button>
+              <button id="prerequisitesFitView" type="button" class="graph-action-btn" title="Vừa khung">
+                <span class="material-symbols-outlined text-[18px]">fit_screen</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl overflow-hidden shadow-sm"
+          >
+            <div class="p-4 border-b border-[#f0f2f4] dark:border-[#2a3038]">
+              <h3 class="text-[20px] font-bold">Chi tiết danh sách môn học</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="min-w-[700px] w-full text-left">
+                <thead
+                  class="bg-background-light dark:bg-[#2a3038] text-xs font-bold uppercase text-[#617289] dark:text-[#97a5b6]"
+                >
+                  <tr>
+                    <th class="px-6 py-4">Mã môn</th>
+                    <th class="px-6 py-4">Tên môn học</th>
+                    <th class="px-6 py-4">Số tín chỉ</th>
+                    <th class="px-6 py-4">Học trước</th>
+                    <th class="px-6 py-4">Song hành</th>
+                    <th class="px-6 py-4">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="prerequisitesTableBody" class="divide-y divide-[#f0f2f4] dark:divide-[#2a3038]">
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#212a36] transition-colors"
+                  >
+                    <td class="px-6 py-4 text-[13px] font-bold">INT2202</td>
+                    <td class="px-6 py-4 text-sm">
+                      Cấu trúc dữ liệu và giải thuật
+                    </td>
+                    <td class="px-6 py-4 text-sm">3</td>
+                    <td class="px-6 py-4 text-sm">
+                      <span
+                        class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-[10px] font-medium mr-1"
+                        >INT1001</span
+                      >
+                      <span
+                        class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-[10px] font-medium"
+                        >MAT1001</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-sm">
+                      <span class="text-xs text-slate-400">Không có</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded text-xs font-bold"
+                        >Đang học</span
+                      >
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#212a36] transition-colors"
+                  >
+                    <td class="px-6 py-4 text-[13px] font-bold">INT3202</td>
+                    <td class="px-6 py-4 text-sm">Cơ sở dữ liệu nâng cao</td>
+                    <td class="px-6 py-4 text-sm">3</td>
+                    <td class="px-6 py-4 text-sm">
+                      <span
+                        class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-[10px] font-medium"
+                        >INT2202</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-sm">
+                      <span class="text-xs text-slate-400">Không có</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300 rounded text-xs font-bold"
+                        >Đủ điều kiện</span
+                      >
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#212a36] transition-colors"
+                  >
+                    <td class="px-6 py-4 text-[13px] font-bold">INT4001</td>
+                    <td class="px-6 py-4 text-sm">Đồ án tốt nghiệp</td>
+                    <td class="px-6 py-4 text-sm">10</td>
+                    <td class="px-6 py-4 text-sm">
+                      <span
+                        class="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-[10px] font-medium"
+                        >Hoàn thành 110 TC</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 text-sm">
+                      <span class="text-xs text-slate-400">Không có</span>
+                    </td>
+                    <td class="px-6 py-4">
+                      <span
+                        class="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 rounded text-xs font-bold"
+                        >Chưa đủ ĐK</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              class="flex items-center justify-between px-6 py-4 bg-[#f0f2f4]/20 dark:bg-gray-800/20 border-t border-[#f0f2f4] dark:border-[#2a3038]"
+            >
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Hiển thị
+                <span id="prerequisitesTableRangeLabel" class="font-bold text-[#111418] dark:text-white">0 - 0</span>
+                trong tổng số
+                <span id="prerequisitesTableTotalLabel" class="font-bold text-[#111418] dark:text-white">0</span>
+                môn học
+              </p>
+              <div id="prerequisitesTablePagination" class="flex gap-1">
+                <button
+                  id="prerequisitesTablePrevPageButton"
+                  type="button"
+                  class="size-8 flex items-center justify-center rounded border border-[#f0f2f4] dark:border-gray-700 text-[#617289] hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </button>
+                <div id="prerequisitesTablePageButtons" class="flex gap-1"></div>
+                <button
+                  id="prerequisitesTableNextPageButton"
+                  type="button"
+                  class="size-8 flex items-center justify-center rounded border border-[#f0f2f4] dark:border-gray-700 text-[#617289] hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <!-- js (sử dụng chung)-> DROPDOWN -->
+    <script src="{% static 'student/js/all-dropdown.js' %}"></script>
+    <!-- css (cá nhân prerequisites.html) -->
+    <script src="{% static 'student/js/prerequisites/prerequisites.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,545 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Lịch sử cập nhật</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <!-- js (cá nhân update-history.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/training-management/update-history.css' %}"
+    />
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined"
+                >notifications</span
+              ></button
+            ><a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3
+              class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3"
+            >
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="#"
+              >
+                <span class="material-symbols-outlined">history</span>
+                <span class="sidebar-text text-sm font-semibold"
+                  >Lịch sử cập nhật</span
+                >
+              </a>
+            </nav>
+          </div>
+        </aside>
+        <!-- Main Content -->
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <nav
+            class="flex text-xs font-medium text-on-secondary mb-4 gap-2 items-center"
+          >
+            <span>Chương trình đào tạo</span>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-primary">Lịch sử cập nhật</span>
+          </nav>
+          <!-- Header Section -->
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
+          >
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='{% url 'adminpanel:training-management' %}'; }"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-primary/40 dark:hover:bg-primary/10 dark:hover:text-primary"
+                  title="Quay lại trang trước"
+                  aria-label="Quay lại trang trước"
+                >
+                  <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1
+                  class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+                >
+                Lịch sử cập nhật
+                </h1>
+              </div>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Theo dõi và quản lý các thay đổi của Khung chương trình đào tạo
+                ngành Công nghệ thông tin
+              </p>
+            </div>
+          </div>
+                    <!-- Filters & Search -->
+          <form
+            id="updateHistoryFilterForm"
+            method="get"
+            class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col lg:flex-row gap-4"
+          >
+            <div class="flex-1 relative">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                >search</span
+              >
+              <input
+                id="updateHistorySearchInput"
+                name="q"
+                value="{{ q }}"
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                placeholder="Tìm theo tên admin hoặc nội dung thay đổi..."
+              />
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <div class="relative min-w-[160px]" data-custom-select="updateHistoryStatus">
+                <select
+                  id="updateHistoryStatusFilter"
+                  name="status"
+                  class="hidden"
+                >
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="published" {% if status == "published" %}selected{% endif %}>Đã công bố</option>
+                  <option value="restored" {% if status == "restored" %}selected{% endif %}>Đã khôi phục</option>
+                  <option value="draft" {% if status == "draft" %}selected{% endif %}>Bản nháp</option>
+                </select>
+                <button
+                  id="updateHistoryStatusFilterBtn"
+                  type="button"
+                  class="w-full inline-flex items-center justify-between gap-2 pl-3 pr-2 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 text-sm font-medium transition"
+                >
+                  <span id="updateHistoryStatusFilterText" class="text-primary">Tất cả trạng thái</span>
+                  <span
+                    id="updateHistoryStatusFilterArrow"
+                    class="material-symbols-outlined text-[20px] text-slate-600 dark:text-slate-300 transition-transform"
+                  >
+                    expand_more
+                  </span>
+                </button>
+                <ul
+                  id="updateHistoryStatusFilterMenu"
+                  class="absolute left-0 mt-2 min-w-full rounded-xl border border-slate-200 bg-white shadow-md text-sm hidden overflow-hidden z-50"
+                ></ul>
+              </div>
+              <div class="relative min-w-[160px]">
+                <input
+                  id="updateHistoryDateFilter"
+                  name="date"
+                  value="{{ date_filter }}"
+                  class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                  type="date"
+                />
+              </div>
+            </div>
+          </form>
+          <!-- Table Section -->
+          <div
+            class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Người cập nhật
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Nội dung thay đổi
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Ngày cập nhật
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Trạng thái
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right"
+                    >
+                      Thao tác
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="updateHistoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                  {% for item in history_entries %}
+                  <tr
+                    class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors"
+                    data-history-row="true"
+                    data-search-text="{{ item.actor_name|escapejs }} {{ item.content|escapejs }} {{ item.status_label|escapejs }} {{ item.updated_at|date:'d/m/Y H:i'|escapejs }}"
+                  >
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div class="size-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                          {{ item.actor_initial }}
+                        </div>
+                        <span class="text-sm font-medium">{{ item.actor_name }}</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <p class="text-sm text-slate-600 dark:text-slate-400 max-w-xs truncate">
+                        {{ item.content }}
+                      </p>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="text-sm">
+                        <p class="font-medium">{{ item.updated_at|date:"d/m/Y" }}</p>
+                        <p class="text-xs text-slate-500">{{ item.updated_at|date:"H:i" }}</p>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      {% if item.status_key == "published" %}
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                        <span class="size-1.5 rounded-full bg-green-500"></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% elif item.status_key == "restored" %}
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+                        <span class="size-1.5 rounded-full bg-amber-500"></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% else %}
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                        <span class="size-1.5 rounded-full bg-blue-500"></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% endif %}
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                      <div class="flex justify-end gap-2">
+                        {% if item.program_exists %}
+                        <a
+                          href="{% url 'adminpanel:training-management' %}?program_id={{ item.program_id }}"
+                          class="p-2 text-slate-400 hover:text-primary transition-colors"
+                          title="Xem chi tiết"
+                          aria-label="Xem chi tiết"
+                        >
+                          <span class="material-symbols-outlined">visibility</span>
+                        </a>
+                        {% else %}
+                        <button
+                          class="p-2 text-slate-300 dark:text-slate-600 cursor-not-allowed transition-colors"
+                          title="Chương trình này không còn tồn tại trong hệ thống"
+                          type="button"
+                          disabled
+                        >
+                          <span class="material-symbols-outlined">visibility_off</span>
+                        </button>
+                        {% endif %}
+                        {% if item.program_exists and item.status_key == "draft" %}
+                        <form method="post" class="inline">
+                          {% csrf_token %}
+                          <input type="hidden" name="action" value="restore_program" />
+                          <input type="hidden" name="program_id" value="{{ item.program_id }}" />
+                          <button
+                            class="p-2 text-primary bg-primary/10 rounded-lg hover:bg-primary/20 transition-colors px-3 py-1 flex items-center gap-1 text-xs font-bold"
+                            title="Khôi phục chương trình"
+                            type="submit"
+                          >
+                            <span class="material-symbols-outlined text-sm">history</span>
+                            Khôi phục
+                          </button>
+                        </form>
+                        {% else %}
+                        <button
+                          class="p-2 text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1 flex items-center gap-1 text-xs font-bold"
+                          title="{{ item.status_label }}"
+                          type="button"
+                          disabled
+                        >
+                          <span class="material-symbols-outlined text-sm">history</span>
+                          {{ item.status_label }}
+                        </button>
+                        {% endif %}
+                      </div>
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr id="updateHistoryEmptyRow">
+                    <td colspan="5" class="px-6 py-8 text-center text-sm text-slate-500">
+                      Chưa có lịch sử cập nhật.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                  <tr id="updateHistoryNoSearchResultsRow" class="hidden">
+                    <td colspan="5" class="px-6 py-8 text-center text-sm text-slate-500">
+                      Không tìm thấy lịch sử cập nhật phù hợp.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+                        <!-- Pagination -->
+            <div
+              class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+            >
+              <p class="text-sm text-slate-500 dark:text-slate-400">
+                Hiển thị
+                <span class="font-medium text-slate-900 dark:text-white">{{ start_index }}-{{ end_index }}</span>
+                trong số
+                <span class="font-medium text-slate-900 dark:text-white">{{ total_count }}</span>
+                kết quả
+              </p>
+              <div class="flex gap-2">
+                {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&status={{ status|urlencode }}&date={{ date_filter|urlencode }}" class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700">
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </a>
+                {% else %}
+                <button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 cursor-not-allowed" type="button">
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </button>
+                {% endif %}
+
+                <span class="px-3 py-1 bg-primary text-white rounded-lg text-sm font-bold">
+                  {{ page_obj.number }} / {{ page_obj.paginator.num_pages|default:1 }}
+                </span>
+
+                {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&status={{ status|urlencode }}&date={{ date_filter|urlencode }}" class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700">
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </a>
+                {% else %}
+                <button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 cursor-not-allowed" type="button">
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <!-- js (cá nhân update-history.html) -->
+    <script src="{% static 'adminpanel/js/training-management/update-history.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

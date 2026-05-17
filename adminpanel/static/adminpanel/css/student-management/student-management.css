@@ -1,0 +1,115 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+/* ===== Base ===== */
+body {
+  font-family: "Lexend", sans-serif;
+}
+
+.student-drawer-dropdown {
+  position: relative;
+  width: fit-content;
+}
+
+.student-drawer-dropdown-trigger {
+  width: auto;
+  min-width: 240px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #cfe2ff;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-drawer-dropdown-trigger:hover {
+  border-color: #b9d5ff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.student-drawer-dropdown-trigger:focus-visible {
+  outline: none;
+  border-color: #9fc2ff;
+  box-shadow: 0 0 0 3px rgba(30, 109, 249, 0.13), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.student-drawer-dropdown-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.student-drawer-dropdown-text.is-selected {
+  color: #1e56c9;
+  font-weight: 600;
+}
+
+.student-drawer-dropdown-arrow {
+  font-size: 20px;
+  color: #64748b;
+  transition: transform 0.22s ease, color 0.2s ease;
+  pointer-events: none;
+}
+
+.student-drawer-dropdown.is-open .student-drawer-dropdown-arrow {
+  color: #1e56c9;
+}
+
+.student-drawer-dropdown-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  z-index: 50;
+  width: 100%;
+  min-width: 240px;
+  padding: 6px;
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.student-drawer-dropdown-option {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, font-weight 0.15s ease;
+}
+
+.student-drawer-dropdown-option:hover {
+  background-color: #f3f8ff;
+}
+
+.student-drawer-dropdown-option.is-active {
+  background-color: #edf4ff;
+  color: #1d4fb5;
+  font-weight: 600;
+}
+
+
+

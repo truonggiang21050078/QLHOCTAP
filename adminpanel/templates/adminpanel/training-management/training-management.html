@@ -1,0 +1,1272 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Chương trình đào tạo</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng ké) -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <!-- css (của riêng training-management.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/training-management/training-management.css' %}"
+    />
+  </head>
+
+  <body
+    data-training-programs-api="{% url 'adminpanel:training-programs-api' %}"
+    data-training-program-detail-base="{% url 'adminpanel:training-program-detail-api' 0 %}"
+    data-training-program-courses-base="{% url 'adminpanel:training-program-courses-api' 0 %}"
+    data-training-program-elective-groups-base="{% url 'adminpanel:training-program-elective-groups-api' 0 %}"
+    data-training-program-mandatory-groups-base="{% url 'adminpanel:training-program-mandatory-groups-api' 0 %}"
+    data-training-program-course-detail-base="{% url 'adminpanel:training-program-course-detail-api' 0 %}"
+    data-training-program-elective-group-detail-base="{% url 'adminpanel:training-program-elective-group-detail-api' 0 %}"
+    data-training-program-mandatory-group-detail-base="{% url 'adminpanel:training-program-mandatory-group-detail-api' 0 %}"
+    data-training-program-publish-base="{% url 'adminpanel:training-program-publish-api' 0 %}"
+    class="training-preload bg-background-light dark:bg-background-dark text-[#111418] dark:text-white"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined"
+                >notifications</span
+              ></button
+            ><a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-semibold"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          id="mainContent"
+          class="relative flex-1 min-w-0 overflow-hidden transition-all duration-300"
+        >
+          <div
+            id="trainingMainScrollArea"
+            class="h-full overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6"
+          >
+          <!-- Page Heading Section -->
+          <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+            <div class="flex flex-col gap-1">
+              <h1
+                class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+              >
+                Quản lý Khung Chương trình
+              </h1>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Thiết lập và chỉnh sửa cấu trúc đào tạo cho các chuyên ngành học
+                toàn khóa
+              </p>
+              <div
+                id="trainingCurrentProgramLabel"
+                class="hidden mt-2 inline-flex w-fit max-w-full flex-col rounded-2xl border border-sky-100/80 bg-gradient-to-br from-sky-50 to-white px-4 py-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:from-slate-800 dark:to-slate-900"
+              ></div>
+            </div>
+            <div class="ml-auto flex gap-3">
+              <button
+                id="trainingBackToProgramSetupButton"
+                type="button"
+                class="hidden flex items-center gap-2 min-w-[84px] cursor-pointer justify-center rounded-lg h-10 px-4 bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition-colors"
+              >
+                <span class="material-symbols-outlined text-lg">undo</span>
+                <span class="truncate">Quay lại tạo chương trình</span>
+              </button>
+              <button
+                id="trainingEditProgramConfigButton"
+                type="button"
+                class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center rounded-lg h-10 px-4 bg-primary/10 text-primary text-sm font-bold hover:bg-primary/20 transition-colors"
+              >
+                <span class="material-symbols-outlined text-lg">edit_square</span>
+                <span class="truncate">Sửa thông tin chương trình</span>
+              </button>
+              <a
+                href="{% url 'adminpanel:update-history' %}"
+                class="flex items-center gap-2 min-w-[84px] cursor-pointer justify-center rounded-lg h-10 px-4 bg-primary/10 text-primary text-sm font-bold hover:bg-primary/20"
+              >
+                <span class="material-symbols-outlined text-lg">history</span>
+                <span class="truncate">Lịch sử cập nhật</span>
+              </a>
+            </div>
+          </div>
+          <select id="trainingProgramSelect" class="hidden">
+            <option value=""></option>
+          </select>
+          <!-- Dashboard Stats -->
+          <div class="flex flex-wrap gap-4 mb-8">
+            <div
+              class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-medium leading-normal"
+                >
+                  Tổng tín chỉ yêu cầu
+                </p>
+                <span
+                  class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg"
+                  >calculate</span
+                >
+              </div>
+              <p
+                id="trainingRequiredCreditsStat"
+                class="text-[#111418] dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                168
+              </p>
+            </div>
+            <div
+              class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-medium leading-normal"
+                >
+                  Tín chỉ bắt buộc
+                </p>
+                <span
+                  class="material-symbols-outlined text-orange-500 bg-orange-500/10 p-2 rounded-lg"
+                  >lock</span
+                >
+              </div>
+              <p
+                id="trainingMandatoryCreditsStat"
+                class="text-[#111418] dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                105
+              </p>
+            </div>
+            <div
+              class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-medium leading-normal"
+                >
+                  Tín chỉ tự chọn
+                </p>
+                <span
+                  class="material-symbols-outlined text-green-500 bg-green-500/10 p-2 rounded-lg"
+                  >checklist</span
+                >
+              </div>
+              <p
+                id="trainingElectiveCreditsStat"
+                class="text-[#111418] dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                30
+              </p>
+            </div>
+            <div
+              class="flex min-w-[200px] flex-1 flex-col gap-2 rounded-xl p-6 border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p
+                  class="text-[#617289] dark:text-gray-400 text-sm font-medium leading-normal"
+                >
+                  Số học kỳ dự kiến
+                </p>
+                <span
+                  class="material-symbols-outlined text-purple-500 bg-purple-500/10 p-2 rounded-lg"
+                  >calendar_month</span
+                >
+              </div>
+              <p
+                id="trainingPlannedSemestersStat"
+                class="text-[#111418] dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                8
+              </p>
+            </div>
+          </div>
+          <!-- Curriculum Builder Layout -->
+          <div class="grid grid-cols-12 gap-8">
+            <!-- Left Panel: Course Repository -->
+            <div
+              id="trainingRepositoryPanel"
+              class="col-span-12 lg:col-span-4 flex flex-col gap-4 training-repository-sticky"
+            >
+              <div
+                class="training-repository-card bg-white dark:bg-gray-900 border border-[#dbe0e6] dark:border-gray-700 rounded-xl overflow-hidden shadow-sm flex flex-col h-[700px]"
+              >
+                <div
+                  class="p-4 border-b border-[#dbe0e6] dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50"
+                >
+                  <h3 class="text-lg font-bold mb-4">Kho môn học</h3>
+                  <div class="space-y-3">
+                    <div class="relative">
+                      <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"
+                        >search</span
+                      >
+                      <input
+                        id="trainingRepositorySearchInput"
+                        class="w-full bg-white dark:bg-gray-800 border border-[#dbe0e6] dark:border-gray-700 rounded-lg pl-9 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary outline-none"
+                        placeholder="Mã môn hoặc tên môn..."
+                        type="text"
+                      />
+                    </div>
+                    <div class="flex gap-2">
+                      <div
+                        id="trainingRepositoryMajorDropdown"
+                        class="training-repository-filter-dropdown training-repository-major-dropdown"
+                      >
+                        <button
+                          id="trainingRepositoryMajorTrigger"
+                          type="button"
+                          class="training-repository-filter-trigger"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                        >
+                          <span
+                            id="trainingRepositoryMajorTriggerLabel"
+                            class="training-repository-filter-trigger-label"
+                          >
+                            Tất cả chuyên ngành
+                          </span>
+                          <span
+                            class="material-symbols-outlined training-repository-filter-arrow"
+                            aria-hidden="true"
+                          >
+                            expand_more
+                          </span>
+                        </button>
+                        <div
+                          id="trainingRepositoryMajorMenu"
+                          class="training-repository-filter-menu hidden"
+                          role="listbox"
+                          aria-label="Chọn chuyên ngành"
+                        ></div>
+                        <select
+                          id="trainingRepositoryMajorFilter"
+                          class="training-repository-filter-native"
+                        >
+                          <option value="">Tất cả chuyên ngành</option>
+                          <option>Robotics & Trí tuệ nhân tạo</option>
+                          <option>Khoa học dữ liệu</option>
+                          <option>Kỹ thuật phần mềm</option>
+                          <option>Thiết kế đồ họa</option>
+                          <option>Mạng máy tính & An toàn thông tin</option>
+                          <option>Hệ thống thông tin</option>
+                        </select>
+                      </div>
+                      <div
+                        id="trainingRepositoryCreditsDropdown"
+                        class="training-repository-filter-dropdown training-repository-credits-dropdown"
+                      >
+                        <button
+                          id="trainingRepositoryCreditsTrigger"
+                          type="button"
+                          class="training-repository-filter-trigger"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                        >
+                          <span
+                            id="trainingRepositoryCreditsTriggerLabel"
+                            class="training-repository-filter-trigger-label"
+                          >
+                            Tín chỉ
+                          </span>
+                          <span
+                            class="material-symbols-outlined training-repository-filter-arrow"
+                            aria-hidden="true"
+                          >
+                            expand_more
+                          </span>
+                        </button>
+                        <div
+                          id="trainingRepositoryCreditsMenu"
+                          class="training-repository-filter-menu hidden"
+                          role="listbox"
+                          aria-label="Chọn tín chỉ"
+                        ></div>
+                        <select
+                          id="trainingRepositoryCreditsFilter"
+                          class="training-repository-filter-native"
+                        >
+                          <option value="">Tín chỉ</option>
+                          <option>1 TC</option>
+                          <option>2 TC</option>
+                          <option>3 TC</option>
+                          <option>4 TC</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  id="trainingRepositoryList"
+                  class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll"
+                >
+                  <!-- Course Item 1 -->
+                  <div
+                    class="group flex items-center gap-3 p-3 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 cursor-grab hover:border-primary/50 hover:shadow-md transition-all"
+                  >
+                    <div class="text-gray-400">
+                      <span class="material-symbols-outlined"
+                        >drag_indicator</span
+                      >
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <p class="text-xs font-bold text-primary">IT001</p>
+                        <span
+                          class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400"
+                          >Chuyên ngành</span
+                        >
+                      </div>
+                      <p class="text-sm font-semibold">Nhập môn lập trình</p>
+                      <p class="text-xs text-[#617289]">
+                        4 tín chỉ • Khoa CNTT
+                      </p>
+                    </div>
+                    <button
+                      class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:bg-primary/10 rounded transition-opacity"
+                    >
+                      <span class="material-symbols-outlined">add_circle</span>
+                    </button>
+                  </div>
+                  <!-- Course Item 2 -->
+                  <div
+                    class="group flex items-center gap-3 p-3 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 cursor-grab hover:border-primary/50 hover:shadow-md transition-all"
+                  >
+                    <div class="text-gray-400">
+                      <span class="material-symbols-outlined"
+                        >drag_indicator</span
+                      >
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <p class="text-xs font-bold text-primary">MA001</p>
+                        <span
+                          class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400"
+                        >
+                          Cơ sở ngành
+                        </span>
+                      </div>
+                      <p class="text-sm font-semibold">Giải tích 1</p>
+                      <p class="text-xs text-[#617289]">
+                        3 tín chỉ • Khoa Toán-Tin
+                      </p>
+                    </div>
+                    <button
+                      class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:bg-primary/10 rounded transition-opacity"
+                    >
+                      <span class="material-symbols-outlined">add_circle</span>
+                    </button>
+                  </div>
+                  <!-- Course Item 3 -->
+                  <div
+                    class="group flex items-center gap-3 p-3 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 cursor-grab hover:border-primary/50 hover:shadow-md transition-all"
+                  >
+                    <div class="text-gray-400">
+                      <span class="material-symbols-outlined"
+                        >drag_indicator</span
+                      >
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <p class="text-xs font-bold text-primary">IT002</p>
+                        <span
+                          class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400"
+                        >
+                          Cơ sở ngành
+                        </span>
+                      </div>
+                      <p class="text-sm font-semibold">
+                        Cấu trúc dữ liệu và Giải thuật
+                      </p>
+                      <p class="text-xs text-[#617289]">
+                        4 tín chỉ • Khoa CNTT
+                      </p>
+                    </div>
+                    <button
+                      class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:bg-primary/10 rounded transition-opacity"
+                    >
+                      <span class="material-symbols-outlined">add_circle</span>
+                    </button>
+                  </div>
+                  <!-- Course Item 4 -->
+                  <div
+                    class="group flex items-center gap-3 p-3 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 cursor-grab hover:border-primary/50 hover:shadow-md transition-all"
+                  >
+                    <div class="text-gray-400">
+                      <span class="material-symbols-outlined"
+                        >drag_indicator</span
+                      >
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <p class="text-xs font-bold text-primary">EN001</p>
+                        <span
+                          class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300"
+                        >
+                          Đại cương
+                        </span>
+                      </div>
+                      <p class="text-sm font-semibold">
+                        Anh văn chuyên ngành 1
+                      </p>
+                      <p class="text-xs text-[#617289]">
+                        2 tín chỉ • Khoa Ngoại ngữ
+                      </p>
+                    </div>
+                    <button
+                      class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:bg-primary/10 rounded transition-opacity"
+                    >
+                      <span class="material-symbols-outlined">add_circle</span>
+                    </button>
+                  </div>
+                  <!-- Course Item 5 -->
+                  <div
+                    class="group flex items-center gap-3 p-3 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 cursor-grab hover:border-primary/50 hover:shadow-md transition-all"
+                  >
+                    <div class="text-gray-400">
+                      <span class="material-symbols-outlined"
+                        >drag_indicator</span
+                      >
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <p class="text-xs font-bold text-primary">IT005</p>
+                        <span
+                          class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400"
+                        >
+                          Cơ sở ngành
+                        </span>
+                      </div>
+                      <p class="text-sm font-semibold">Kiến trúc máy tính</p>
+                      <p class="text-xs text-[#617289]">
+                        3 tín chỉ • Khoa CNTT
+                      </p>
+                    </div>
+                    <button
+                      class="opacity-0 group-hover:opacity-100 p-1 text-primary hover:bg-primary/10 rounded transition-opacity"
+                    >
+                      <span class="material-symbols-outlined">add_circle</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Right Panel: Curriculum Builder -->
+            <div class="col-span-12 lg:col-span-8">
+              <div
+                id="trainingProgramSetupState"
+                class="hidden rounded-xl border border-dashed border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 p-6 shadow-sm text-center"
+              >
+                <p class="text-sm text-[#617289] dark:text-[#97a5b6] mt-2">
+                  Tạo chương trình mới để bắt đầu cấu hình khối kiến thức bắt buộc và tự chọn.
+                </p>
+                <p
+                  id="trainingProgramSetupLastPublished"
+                  class="hidden mt-2 text-xs font-semibold text-[#1E6DF9] dark:text-sky-300"
+                ></p>
+                <button
+                  id="trainingCreateProgramInlineButton"
+                  type="button"
+                  class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-blue-600 transition-colors mx-auto"
+                >
+                  <span class="material-symbols-outlined text-lg">add</span>
+                  <span>Tạo chương trình đào tạo</span>
+                </button>
+              </div>
+
+              <div id="trainingKnowledgeBlocks" class="space-y-6">
+                <!-- Mandatory Section -->
+                <div
+                  class="bg-white dark:bg-gray-900 border border-[#dbe0e6] dark:border-gray-700 rounded-xl shadow-sm"
+                >
+                <div
+                  class="p-4 border-b border-[#dbe0e6] dark:border-gray-700 flex items-center justify-between bg-primary/5"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary"
+                      >auto_stories</span
+                    >
+                    <h3 class="font-bold text-lg">Khối kiến thức Bắt buộc</h3>
+                    <button
+                      id="trainingAddMandatoryGroupButton"
+                      type="button"
+                      class="ml-1 rounded-md border border-primary/25 px-2 py-1 text-[11px] font-semibold text-primary hover:bg-primary/10 transition-colors"
+                    >
+                      + Tạo nhóm
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-[#617289]"
+                      >Tổng:
+                      <span id="trainingMandatorySummary" class="text-primary font-bold"
+                        >12 môn / 48 TC</span
+                      ></span
+                    >
+                    <button
+                      id="trainingMandatoryToggleButton"
+                      type="button"
+                      class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+                    >
+                      <span
+                        id="trainingMandatoryToggleIcon"
+                        class="material-symbols-outlined transition-transform duration-200"
+                        >keyboard_arrow_down</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div id="trainingMandatoryList" class="p-4 space-y-2">
+                  <!-- Active Row -->
+                  <div
+                    class="flex items-center gap-4 p-3 border border-[#dbe0e6] dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 group"
+                  >
+                    <span
+                      class="material-symbols-outlined text-gray-400 cursor-grab"
+                      >drag_indicator</span
+                    >
+                    <div class="w-16 font-bold text-xs text-primary">IT001</div>
+                    <span
+                      class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400"
+                      >Chuyên ngành</span
+                    >
+                    <div class="flex-1 font-medium text-sm">
+                      Nhập môn lập trình
+                    </div>
+                    <div class="w-16 text-right text-sm font-bold">4 TC</div>
+                    <div
+                      class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-gray-500 hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >delete</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Active Row -->
+                  <div
+                    class="flex items-center gap-4 p-3 border border-[#dbe0e6] dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 group"
+                  >
+                    <span
+                      class="material-symbols-outlined text-gray-400 cursor-grab"
+                      >drag_indicator</span
+                    >
+                    <div class="w-16 font-bold text-xs text-primary">IT002</div>
+                    <span
+                      class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400"
+                      >Cơ sở ngành</span
+                    >
+                    <div class="flex-1 font-medium text-sm">
+                      Cấu trúc dữ liệu và Giải thuật
+                    </div>
+                    <div class="w-16 text-right text-sm font-bold">4 TC</div>
+                    <div
+                      class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-gray-500 hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >delete</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <!-- Elective Section -->
+                <div
+                  class="bg-white dark:bg-gray-900 border border-[#dbe0e6] dark:border-gray-700 rounded-xl shadow-sm"
+                >
+                <div
+                  class="p-4 border-b border-[#dbe0e6] dark:border-gray-700 flex items-center justify-between bg-green-50/50 dark:bg-green-900/10"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-green-600"
+                      >tips_and_updates</span
+                    >
+                    <h3 class="font-bold text-lg">Khối kiến thức Tự chọn</h3>
+                    <button
+                      id="trainingAddElectiveGroupButton"
+                      type="button"
+                      class="ml-1 rounded-md border border-green-200 px-2 py-1 text-[11px] font-semibold text-green-700 hover:bg-green-100 transition-colors"
+                    >
+                      + Tạo nhóm
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-[#617289]"
+                      >Tổng:
+                      <span id="trainingElectiveSummary" class="text-green-600 font-bold"
+                        >0 môn / 0 TC</span
+                      ></span
+                    >
+                    <button
+                      id="trainingElectiveToggleButton"
+                      type="button"
+                      class="p-1 hover:bg-gray-200 dark:hover:bg-gray-700 rounded"
+                    >
+                      <span
+                        id="trainingElectiveToggleIcon"
+                        class="material-symbols-outlined transition-transform duration-200"
+                        >keyboard_arrow_down</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div id="trainingElectiveList" class="p-4 space-y-2">
+                  <!-- Course in Elective -->
+                  <div
+                    class="flex items-center gap-4 p-3 border border-[#dbe0e6] dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 group"
+                  >
+                    <span
+                      class="material-symbols-outlined text-gray-400 cursor-grab"
+                      >drag_indicator</span
+                    >
+                    <div class="w-16 font-bold text-xs text-primary">IT012</div>
+                    <span
+                      class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300"
+                    >
+                      Đại cương
+                    </span>
+                    <div class="flex-1 font-medium text-sm">
+                      Phát triển ứng dụng di động
+                    </div>
+                    <div class="w-16 text-right text-sm font-bold">3 TC</div>
+                    <div
+                      class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-gray-500 hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >delete</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Course in Elective -->
+                  <div
+                    class="flex items-center gap-4 p-3 border border-[#dbe0e6] dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 group"
+                  >
+                    <span
+                      class="material-symbols-outlined text-gray-400 cursor-grab"
+                      >drag_indicator</span
+                    >
+                    <div class="w-16 font-bold text-xs text-primary">IT015</div>
+                    <span
+                      class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400"
+                      >Chuyên ngành</span
+                    >
+                    <div class="flex-1 font-medium text-sm">
+                      Nhập môn Trí tuệ nhân tạo
+                    </div>
+                    <div class="w-16 text-right text-sm font-bold">4 TC</div>
+                    <div
+                      class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-gray-500 hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >edit</span
+                        >
+                      </button>
+                      <button
+                        class="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >delete</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    class="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-[#dbe0e6] dark:border-gray-700 rounded-lg text-[#617289] hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-lg">add</span>
+                    <span class="text-sm font-semibold"
+                      >Thêm nhóm tự chọn mới</span
+                    >
+                  </button>
+                </div>
+                </div>
+                <!-- Footer Summary Card -->
+                <div
+                  class="bg-gray-900 text-white p-6 rounded-xl shadow-lg flex items-center justify-between"
+                >
+                <div class="flex flex-col">
+                  <h4
+                    class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-1"
+                  >
+                    Tổng môn học
+                  </h4>
+                  <div class="flex items-baseline gap-1">
+                    <p id="trainingTotalCoursesFooter" class="text-2xl font-bold">45</p>
+                    <span class="text-gray-400 text-xs font-medium">môn</span>
+                  </div>
+                </div>
+                <div class="w-px h-10 bg-gray-700 hidden md:block"></div>
+                <div class="flex flex-col">
+                  <h4
+                    class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-1"
+                  >
+                    Tổng tín chỉ
+                  </h4>
+                  <div class="flex items-baseline gap-1">
+                    <p id="trainingTotalCreditsFooter" class="text-2xl font-bold">180/168</p>
+                    <span class="text-gray-400 text-xs font-medium"
+                      >tín chỉ</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div
+                    id="trainingValidityBadge"
+                    class="flex items-center gap-2 text-green-400 bg-green-400/10 px-3 py-1 rounded-full text-sm"
+                  >
+                    <span class="material-symbols-outlined text-base"
+                      >check_circle</span
+                    >
+                    <span>Đã đủ điều kiện</span>
+                  </div>
+                  <button
+                    id="trainingPublishButton"
+                    type="button"
+                    class="bg-primary hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-bold transition-colors"
+                  >
+                    Công bố chương trình
+                  </button>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div
+            id="trainingCreateProgramDrawerOverlay"
+            class="absolute inset-0 bg-black/40 backdrop-blur-sm z-40 opacity-0 invisible transition-all duration-300"
+          >
+            <div
+              id="trainingCreateProgramDrawer"
+              class="absolute top-0 right-0 h-full w-full max-w-xl bg-white dark:bg-gray-900 shadow-2xl z-50 flex flex-col transform translate-x-full transition-transform duration-300"
+            >
+              <div
+                class="flex items-center justify-between px-8 h-20 border-b border-slate-100 dark:border-gray-800"
+              >
+                <div>
+                  <h2 id="trainingCreateProgramDrawerTitle" class="text-2xl font-black mt-1">Tạo chương trình đào tạo</h2>
+                  <p id="trainingCreateProgramDrawerDescription" class="text-xs text-[#617289] dark:text-[#97a5b6]">
+                    Khởi tạo chương trình mới theo chuyên ngành, lớp/khóa và niên khóa
+                  </p>
+                </div>
+                <button
+                  id="closeTrainingCreateProgramDrawer"
+                  type="button"
+                  class="p-2 hover:bg-slate-100 dark:hover:bg-gray-800 rounded-full transition-colors active:scale-95"
+                >
+                  <span
+                    class="material-symbols-outlined text-[#617289] dark:text-gray-300"
+                  >
+                    close
+                  </span>
+                </button>
+              </div>
+
+              <div class="flex-1 overflow-y-auto p-8 space-y-8">
+                <div class="space-y-4">
+                  <label class="block">
+                    <span
+                      class="block text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] mb-2"
+                    >
+                      Chuyên ngành đào tạo
+                    </span>
+                    <div id="trainingCreateMajorDropdown" class="training-create-major-dropdown">
+                      <select
+                        id="trainingCreateMajorSelect"
+                        class="training-create-major-native"
+                      >
+                        <option value="">Đang tải chuyên ngành...</option>
+                      </select>
+                      <button
+                        id="trainingCreateMajorTrigger"
+                        type="button"
+                        class="training-create-major-trigger"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                      >
+                        <span id="trainingCreateMajorTriggerLabel" class="training-create-major-trigger-label">
+                          Đang tải chuyên ngành...
+                        </span>
+                        <span id="trainingCreateMajorArrow" class="material-symbols-outlined training-create-major-arrow">expand_more</span>
+                      </button>
+                      <ul
+                        id="trainingCreateMajorMenu"
+                        class="training-create-major-menu hidden"
+                        role="listbox"
+                      ></ul>
+                    </div>
+                  </label>
+
+                  <label class="block">
+                    <span
+                      class="block text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] mb-2"
+                    >
+                      Lớp / Khóa
+                    </span>
+                    <input
+                      id="trainingCreateCohortInput"
+                      type="text"
+                      class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-800 border-none rounded-lg focus:ring-2 focus:ring-primary transition-all text-[#111418] dark:text-white font-medium"
+                      placeholder="Ví dụ: 28TH1"
+                    />
+                  </label>
+
+                  <label class="block">
+                    <span
+                      class="block text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] mb-2"
+                    >
+                      Niên khóa
+                    </span>
+                    <input
+                      id="trainingCreateAcademicYearInput"
+                      type="text"
+                      class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-800 border-none rounded-lg focus:ring-2 focus:ring-primary transition-all text-[#111418] dark:text-white font-medium"
+                      placeholder="2025-2029"
+                    />
+                  </label>
+
+                </div>
+
+                <div
+                  class="rounded-xl border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-900 p-4 shadow-sm"
+                >
+                  <h3 class="text-sm font-semibold text-[#111418] dark:text-white mb-3">
+                    Chỉ tiêu chương trình
+                  </h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label class="flex flex-col gap-1">
+                      <span class="text-xs font-medium text-[#617289] dark:text-gray-400">
+                        Tín chỉ yêu cầu
+                      </span>
+                      <input
+                        id="trainingCreateRequiredCreditsInput"
+                        type="number"
+                        min="1"
+                        class="h-10 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm"
+                        value="163"
+                      />
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="text-xs font-medium text-[#617289] dark:text-gray-400">
+                        Tín chỉ bắt buộc
+                      </span>
+                      <input
+                        id="trainingCreateMandatoryCreditsInput"
+                        type="number"
+                        min="1"
+                        class="h-10 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm"
+                        value="119"
+                      />
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="text-xs font-medium text-[#617289] dark:text-gray-400">
+                        Tín chỉ tự chọn
+                      </span>
+                      <input
+                        id="trainingCreateElectiveCreditsInput"
+                        type="number"
+                        min="1"
+                        class="h-10 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm"
+                        value="44"
+                      />
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="text-xs font-medium text-[#617289] dark:text-gray-400">
+                        Số học kỳ dự kiến
+                      </span>
+                      <input
+                        id="trainingCreatePlannedSemestersInput"
+                        type="number"
+                        min="1"
+                        class="h-10 rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm"
+                        value="12"
+                      />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="p-8 border-t border-slate-100 dark:border-gray-800 flex gap-4 bg-white dark:bg-[#1a2430]"
+              >
+                <button
+                  id="cancelTrainingCreateProgramDrawer"
+                  type="button"
+                  class="flex-1 px-6 py-3.5 bg-[#f0f2f4] dark:bg-gray-800 text-[#617289] dark:text-white text-sm font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 active:scale-95 transition-all"
+                >
+                  Hủy
+                </button>
+                <button
+                  id="confirmTrainingCreateProgramButton"
+                  type="button"
+                  class="flex-1 px-6 py-3.5 bg-primary text-white text-sm font-bold rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all"
+                >
+                  Tạo chương trình
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="trainingElectiveGroupModalOverlay"
+            class="absolute inset-0 bg-black/40 backdrop-blur-sm z-40 opacity-0 invisible transition-all duration-300"
+          >
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              <div
+                id="trainingElectiveGroupModal"
+                class="w-full max-w-lg bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-[#dbe0e6] dark:border-gray-700 transform scale-95 transition-transform duration-300"
+              >
+                <div
+                  class="flex items-center justify-between px-6 py-4 border-b border-[#dbe0e6] dark:border-gray-700"
+                >
+                  <div>
+                    <h3 id="trainingElectiveGroupModalTitle" class="text-lg font-bold">Thiết lập nhóm tự chọn</h3>
+                    <p
+                      id="trainingElectiveGroupModalCourseHint"
+                      class="text-xs text-[#617289] dark:text-[#97a5b6]"
+                    ></p>
+                  </div>
+                  <button
+                    id="closeTrainingElectiveGroupModal"
+                    type="button"
+                    class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+                    aria-label="Đóng popup nhóm tự chọn"
+                  >
+                    <span class="material-symbols-outlined">close</span>
+                  </button>
+                </div>
+                <form id="trainingElectiveGroupForm" class="p-6 space-y-4">
+                  <div>
+                    <label
+                      for="trainingElectiveGroupCodeInput"
+                      class="block text-sm font-semibold text-[#617289] dark:text-[#97a5b6] mb-2"
+                    >
+                      Mã nhóm tự chọn
+                    </label>
+                    <input
+                      id="trainingElectiveGroupCodeInput"
+                      type="text"
+                      class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-800 border-none rounded-lg focus:ring-2 focus:ring-primary transition-all text-sm text-[#111418] dark:text-white font-medium"
+                      placeholder="Ví dụ: N1"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="trainingElectiveGroupRequiredCreditsInput"
+                      class="block text-sm font-semibold text-[#617289] dark:text-[#97a5b6] mb-2"
+                    >
+                      Tín chỉ cần đạt của nhóm
+                    </label>
+                    <input
+                      id="trainingElectiveGroupRequiredCreditsInput"
+                      type="number"
+                      min="1"
+                      class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-800 border-none rounded-lg focus:ring-2 focus:ring-primary transition-all text-sm text-[#111418] dark:text-white font-medium"
+                      placeholder="Ví dụ: 6"
+                    />
+                  </div>
+                  <div class="flex justify-end gap-3 pt-2">
+                    <button
+                      id="cancelTrainingElectiveGroupModal"
+                      type="button"
+                      class="px-4 py-2 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-[#617289] dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-gray-700 transition-all"
+                    >
+                      Hủy
+                    </button>
+                    <button
+                      id="confirmTrainingElectiveGroupModal"
+                      type="submit"
+                      class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold hover:opacity-90 transition-all"
+                    >
+                      Xác nhận
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="trainingPublishConfirmModalOverlay"
+            class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[80] opacity-0 invisible transition-all duration-300"
+          >
+            <div class="absolute inset-0 flex items-center justify-center p-4">
+              <div
+                id="trainingPublishConfirmModal"
+                class="w-full max-w-lg bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-[#dbe0e6] dark:border-gray-700 transform scale-95 transition-transform duration-300"
+              >
+                <div
+                  class="flex items-center justify-between px-6 py-4 border-b border-[#dbe0e6] dark:border-gray-700"
+                >
+                  <h3 class="text-lg font-bold">Xác nhận công bố</h3>
+                  <button
+                    id="closeTrainingPublishConfirmModal"
+                    type="button"
+                    class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800"
+                    aria-label="Đóng popup công bố chương trình"
+                  >
+                    <span class="material-symbols-outlined">close</span>
+                  </button>
+                </div>
+                <div class="px-6 py-5">
+                  <p class="text-sm text-[#111418] dark:text-white">
+                    Bạn có chắc chắn muốn công bố chương trình đào tạo này không?
+                  </p>
+                </div>
+                <div class="px-6 py-4 border-t border-[#dbe0e6] dark:border-gray-700 flex justify-end gap-3">
+                  <button
+                    id="cancelTrainingPublishConfirmModal"
+                    type="button"
+                    class="px-4 py-2 rounded-lg bg-[#f0f2f4] dark:bg-gray-800 text-[#617289] dark:text-white text-sm font-bold hover:bg-slate-200 dark:hover:bg-gray-700 transition-all"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    id="confirmTrainingPublishConfirmModal"
+                    type="button"
+                    class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold hover:opacity-90 transition-all"
+                  >
+                    Công bố
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng ké) -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <!-- js (của riêng update-history.html) -->
+    <script src="{% static 'adminpanel/js/training-management/training-management.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

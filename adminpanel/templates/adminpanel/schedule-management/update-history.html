@@ -1,0 +1,799 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Lịch sử cập nhật lịch học</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <style>
+      .schedule-history-row {
+        transition: background-color 0.2s ease;
+      }
+
+      .schedule-history-row.is-open {
+        background-color: rgba(37, 99, 235, 0.05);
+      }
+
+      .schedule-history-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .schedule-history-summary-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .schedule-history-toggle {
+        flex: 0 0 auto;
+        width: 1.9rem;
+        height: 1.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        border: 1px solid #cbd5e1;
+        color: #475569;
+        background: #ffffff;
+        transition: transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .schedule-history-toggle:hover {
+        border-color: #93c5fd;
+        background-color: #eff6ff;
+        color: #1e40af;
+      }
+
+      .schedule-history-row.is-open .schedule-history-toggle {
+        transform: rotate(180deg);
+      }
+
+      .schedule-history-details {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.24s ease;
+      }
+
+      .schedule-history-row.is-open .schedule-history-details {
+        grid-template-rows: 1fr;
+      }
+
+      .schedule-history-details-inner {
+        overflow: hidden;
+      }
+
+      .schedule-history-details-card {
+        margin-top: 0.55rem;
+        padding: 0.7rem 0.75rem 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.65rem;
+        background: #f8fafc;
+      }
+
+      html.dark .schedule-history-details-card {
+        border-color: #334155;
+        background: #0f172a;
+      }
+    </style>
+  </head>
+
+  <body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+    <div class="flex h-screen flex-col overflow-hidden">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20">
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+              type="button"
+            >
+              <span id="sidebarIcon" class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110">
+                dock_to_left
+              </span>
+            </button>
+          </div>
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" type="button">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'adminpanel:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img class="rounded-full w-11 h-11" src="{% static 'adminpanel/images/avatar.svg' %}" alt="Avatar admin" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:home-admin' %}">
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:training-management' %}">
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:subject-management' %}">
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal">Danh mục môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:student-management' %}">
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý sinh viên</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:exam-schedule-management' %}">
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:score-management' %}">
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:open-course-management' %}">
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:alert-management' %}">
+              <span class="material-symbols-outlined">notifications_active</span>
+              <span class="sidebar-text text-sm font-normal">Cảnh báo học tập</span>
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3 class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3">
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold" href="#">
+                <span class="material-symbols-outlined">history</span>
+                <span class="sidebar-text text-sm font-semibold">Lịch sử cập nhật</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <main id="mainContent" class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300">
+          <nav class="flex text-xs font-medium text-on-secondary mb-4 gap-2 items-center">
+            <span>Quản lý lịch học</span>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-primary">Lịch sử cập nhật</span>
+          </nav>
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-3">
+                <a
+                  href="{% url 'adminpanel:schedule-management' %}"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-primary/30 hover:bg-primary/5 hover:text-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-primary/40 dark:hover:bg-primary/10 dark:hover:text-primary"
+                  aria-label="Quay lại"
+                  title="Quay lại quản lý lịch học"
+                >
+                  <span class="material-symbols-outlined">arrow_back</span>
+                </a>
+                <h1 class="text-lg sm:text-xl lg:text-2xl font-bold">Lịch sử cập nhật lịch học</h1>
+              </div>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Theo dõi toàn bộ thay đổi lịch học theo môn học, lớp học phần và người cập nhật
+              </p>
+            </div>
+          </div>
+
+          <form id="scheduleHistoryFilterForm" method="get" class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-3">
+              <div class="relative md:col-span-2 xl:col-span-2">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">
+                  search
+                </span>
+                <input
+                  name="q"
+                  value="{{ q }}"
+                  class="w-full pl-10 pr-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                  placeholder="Tìm nhanh nội dung thay đổi..."
+                />
+              </div>
+              <div class="md:col-span-2 xl:col-span-4 flex flex-wrap items-center gap-3">
+                <div class="relative w-[11rem]">
+                  <select id="scheduleAcademicYearFilter" name="academic_year" class="w-full pl-3 pr-9 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm">
+                    <option value="">Tất cả năm học</option>
+                    {% for value in year_options %}
+                    <option value="{{ value }}" {% if academic_year == value %}selected{% endif %}>{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                  <button
+                    id="scheduleAcademicYearFilterBtn"
+                    type="button"
+                    class="hidden inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/20 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="scheduleAcademicYearFilterText" class="truncate text-slate-600">Tất cả năm học</span>
+                    <span id="scheduleAcademicYearFilterArrow" class="material-symbols-outlined text-[20px] text-slate-500 transition-transform">expand_more</span>
+                  </button>
+                  <ul
+                    id="scheduleAcademicYearFilterMenu"
+                    class="absolute left-0 mt-2 hidden max-h-64 w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg z-50"
+                    role="listbox"
+                  ></ul>
+                </div>
+                <div class="relative w-[10.5rem]">
+                  <select id="scheduleSemesterFilter" name="semester" class="w-full pl-3 pr-7 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm">
+                    <option value="">Tất cả học kỳ</option>
+                    {% for value in semester_options %}
+                    <option value="{{ value }}" {% if semester == value %}selected{% endif %}>Học kỳ {{ value }}</option>
+                    {% endfor %}
+                  </select>
+                  <button
+                    id="scheduleSemesterFilterBtn"
+                    type="button"
+                    class="hidden inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/20 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="scheduleSemesterFilterText" class="truncate whitespace-nowrap text-slate-600">Tất cả học kỳ</span>
+                    <span id="scheduleSemesterFilterArrow" class="material-symbols-outlined text-[20px] text-slate-500 transition-transform">expand_more</span>
+                  </button>
+                  <ul
+                    id="scheduleSemesterFilterMenu"
+                    class="absolute left-0 mt-2 hidden max-h-64 min-w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg z-50"
+                    role="listbox"
+                  ></ul>
+                </div>
+                <div class="relative w-[9rem]">
+                  <select id="scheduleCohortFilter" name="cohort" class="w-full pl-3 pr-10 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm">
+                    <option value="">Tất cả lớp/khoá</option>
+                    {% for value in cohort_options %}
+                    <option value="{{ value }}" {% if cohort == value %}selected{% endif %}>{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                  <button
+                    id="scheduleCohortFilterBtn"
+                    type="button"
+                    class="hidden inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/20 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="scheduleCohortFilterText" class="truncate text-slate-600">Tất cả lớp/khoá</span>
+                    <span id="scheduleCohortFilterArrow" class="material-symbols-outlined text-[20px] text-slate-500 transition-transform">expand_more</span>
+                  </button>
+                  <ul
+                    id="scheduleCohortFilterMenu"
+                    class="absolute left-0 mt-2 hidden max-h-64 min-w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg z-50"
+                    role="listbox"
+                  ></ul>
+                </div>
+                <div class="relative min-w-[10rem] flex-1">
+                  <select id="scheduleMajorFilter" name="major" class="w-full pl-3 pr-10 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm">
+                    <option value="">Tất cả chuyên ngành</option>
+                    {% for value in major_options %}
+                    <option value="{{ value }}" {% if major == value %}selected{% endif %}>{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                  <button
+                    id="scheduleMajorFilterBtn"
+                    type="button"
+                    class="hidden inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/20 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span id="scheduleMajorFilterText" class="truncate text-slate-600">Tất cả chuyên ngành</span>
+                    <span id="scheduleMajorFilterArrow" class="material-symbols-outlined text-[20px] text-slate-500 transition-transform">expand_more</span>
+                  </button>
+                  <ul
+                    id="scheduleMajorFilterMenu"
+                    class="absolute left-0 mt-2 hidden max-h-64 min-w-full overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg z-50"
+                    role="listbox"
+                  ></ul>
+                </div>
+              </div>
+              <input
+                name="subject_or_section"
+                value="{{ subject_or_section }}"
+                class="w-full xl:col-span-2 xl:self-end h-10 px-3 py-0 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                placeholder="Môn học hoặc lớp học phần..."
+              />
+              <input
+                name="actor"
+                value="{{ actor_name }}"
+                list="scheduleActorOptions"
+                class="w-full xl:col-span-1 xl:self-end h-10 px-3 py-0 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                placeholder="Người cập nhật..."
+              />
+              <datalist id="scheduleActorOptions">
+                {% for value in actor_options %}
+                <option value="{{ value }}"></option>
+                {% endfor %}
+              </datalist>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[9.5rem_9.5rem_auto] gap-2 md:col-span-2 xl:col-span-3">
+                <div class="min-w-0">
+                  <p class="mb-1 text-xs text-slate-500 dark:text-slate-400">Từ ngày</p>
+                  <input
+                    type="date"
+                    name="date_from"
+                    value="{{ date_from }}"
+                    class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                    title="Từ ngày"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <p class="mb-1 text-xs text-slate-500 dark:text-slate-400">Đến ngày</p>
+                  <input
+                    type="date"
+                    name="date_to"
+                    value="{{ date_to }}"
+                    class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                    title="Đến ngày"
+                  />
+                </div>
+                <div class="min-w-0 flex items-end">
+                  <div class="flex items-center gap-2 lg:ml-auto">
+                    <a
+                      id="scheduleHistoryClearFilters"
+                      href="{% url 'adminpanel:schedule-update-history' %}"
+                      class="px-4 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      Xóa lọc
+                    </a>
+                    <button
+                      type="submit"
+                      class="px-4 py-2 text-sm rounded-lg bg-primary text-white font-semibold hover:opacity-95"
+                    >
+                      Lọc dữ liệu
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                    <th class="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Thời gian</th>
+                    <th class="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Người cập nhật</th>
+                    <th class="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Môn học / Lớp HP</th>
+                    <th class="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lớp/Khoá</th>
+                    <th class="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Năm học / HK</th>
+                    <th class="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Nội dung thay đổi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  {% for item in history_entries %}
+                  <tr class="schedule-history-row hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors align-top">
+                    <td class="px-4 py-4">
+                      <p class="text-sm font-medium">{{ item.updated_at|date:"d/m/Y" }}</p>
+                      <p class="text-xs text-slate-500">{{ item.updated_at|date:"H:i" }}</p>
+                    </td>
+                    <td class="px-4 py-4">
+                      <div class="flex items-center gap-2">
+                        <div class="size-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">
+                          {{ item.actor_initial }}
+                        </div>
+                        <span class="text-sm font-medium">{{ item.actor_name }}</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-4 min-w-[240px]">
+                      <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        {{ item.subject_name }}
+                        {% if item.subject_code != "--" %}
+                        <span class="text-xs text-slate-500">({{ item.subject_code }})</span>
+                        {% endif %}
+                      </p>
+                      {% if item.class_code|slice:"8:9" == "." %}
+                      <p class="text-xs text-slate-500 mt-0.5">Lớp học phần: {{ item.class_code|slice:"9:" }}</p>
+                      {% else %}
+                      <p class="text-xs text-slate-500 mt-0.5">Lớp học phần: {{ item.class_code }}</p>
+                      {% endif %}
+                      <div class="mt-1">
+                        {% if item.action_key == "created" %}
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Tạo mới</span>
+                        {% elif item.action_key == "updated" %}
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Cập nhật</span>
+                        {% elif item.action_key == "deleted" %}
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700 float-right">Xóa</span>
+                        {% elif item.action_key == "moved" %}
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Chuyển lớp</span>
+                        {% else %}
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">{{ item.action_label }}</span>
+                        {% endif %}
+                      </div>
+                    </td>
+                    <td class="px-4 py-4 min-w-[150px]">
+                      <p class="text-sm">{{ item.cohort }}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">{{ item.major }}</p>
+                    </td>
+                    <td class="px-4 py-4 min-w-[120px]">
+                      <p class="text-sm">{{ item.academic_year }}</p>
+                      <p class="text-xs text-slate-500 mt-0.5">
+                        {% if item.semester > 0 %}Học kỳ {{ item.semester }}{% else %}--{% endif %}
+                      </p>
+                    </td>
+                    <td class="px-4 py-4 min-w-[380px]">
+                      <div class="schedule-history-summary">
+                        <p class="schedule-history-summary-text text-sm text-slate-600 dark:text-slate-300">
+                          {% if item.changes %}
+                          {{ item.action_label }} · {{ item.changes|length }} thay đổi
+                          {% elif item.note %}
+                          {{ item.note|truncatechars:90 }}
+                          {% else %}
+                          Không có thay đổi chi tiết.
+                          {% endif %}
+                        </p>
+                        <button type="button" class="schedule-history-toggle" aria-expanded="false" aria-label="Mở chi tiết thay đổi">
+                          <span class="material-symbols-outlined text-[18px] leading-none">expand_more</span>
+                        </button>
+                      </div>
+
+                      <div class="schedule-history-details">
+                        <div class="schedule-history-details-inner">
+                          <div class="schedule-history-details-card">
+                            {% if item.changes %}
+                            <div class="space-y-1.5 pl-1">
+                              {% for change in item.changes %}
+                              <div class="text-xs rounded-md border border-slate-200 dark:border-slate-700 p-2 bg-white dark:bg-slate-800/50">
+                                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ change.label }}</p>
+                                <p class="mt-0.5 text-slate-500">
+                                  <span class="line-through">{{ change.before }}</span>
+                                  <span class="mx-1">→</span>
+                                  <span class="font-semibold text-slate-700 dark:text-slate-200">{{ change.after }}</span>
+                                </p>
+                              </div>
+                              {% endfor %}
+                            </div>
+                            {% elif item.note %}
+                            <p class="text-sm text-slate-600 dark:text-slate-300 pl-1">{{ item.note }}</p>
+                            {% else %}
+                            <p class="text-sm text-slate-500 pl-1">Không có thay đổi chi tiết.</p>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="6" class="px-6 py-10 text-center text-sm text-slate-500">
+                      Chưa có bản ghi lịch sử cập nhật lịch học.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <p class="text-sm text-slate-500 dark:text-slate-400">
+                Hiển thị <span class="font-medium text-slate-900 dark:text-white">{{ start_index }}-{{ end_index }}</span>
+                trên <span class="font-medium text-slate-900 dark:text-white">{{ total_count }}</span> bản ghi
+              </p>
+              <div class="flex gap-2">
+                {% if page_obj.has_previous %}
+                <a
+                  href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&academic_year={{ academic_year|urlencode }}&semester={{ semester|urlencode }}&cohort={{ cohort|urlencode }}&major={{ major|urlencode }}&subject_or_section={{ subject_or_section|urlencode }}&actor={{ actor_name|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}"
+                  class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </a>
+                {% else %}
+                <button type="button" class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </button>
+                {% endif %}
+
+                <span class="px-3 py-1 bg-primary text-white rounded-lg text-sm font-bold">
+                  {{ page_obj.number }} / {{ page_obj.paginator.num_pages|default:1 }}
+                </span>
+
+                {% if page_obj.has_next %}
+                <a
+                  href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&academic_year={{ academic_year|urlencode }}&semester={{ semester|urlencode }}&cohort={{ cohort|urlencode }}&major={{ major|urlencode }}&subject_or_section={{ subject_or_section|urlencode }}&actor={{ actor_name|urlencode }}&date_from={{ date_from|urlencode }}&date_to={{ date_to|urlencode }}"
+                  class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </a>
+                {% else %}
+                <button type="button" class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <script>
+      (function () {
+        const form = document.getElementById("scheduleHistoryFilterForm");
+        if (!form) return;
+
+        const storageKey = "adminpanel.scheduleUpdateHistory.filters";
+        const fieldNames = [
+          "q",
+          "academic_year",
+          "semester",
+          "cohort",
+          "major",
+          "subject_or_section",
+          "actor",
+          "date_from",
+          "date_to",
+        ];
+
+        const dropdownConfigs = [
+          {
+            name: "academic_year",
+            btnId: "scheduleAcademicYearFilterBtn",
+            textId: "scheduleAcademicYearFilterText",
+            arrowId: "scheduleAcademicYearFilterArrow",
+            menuId: "scheduleAcademicYearFilterMenu",
+            placeholder: "Tất cả năm học",
+            optionAttr: "data-academic-year-option",
+          },
+          {
+            name: "semester",
+            btnId: "scheduleSemesterFilterBtn",
+            textId: "scheduleSemesterFilterText",
+            arrowId: "scheduleSemesterFilterArrow",
+            menuId: "scheduleSemesterFilterMenu",
+            placeholder: "Tất cả học kỳ",
+            optionAttr: "data-semester-option",
+          },
+          {
+            name: "cohort",
+            btnId: "scheduleCohortFilterBtn",
+            textId: "scheduleCohortFilterText",
+            arrowId: "scheduleCohortFilterArrow",
+            menuId: "scheduleCohortFilterMenu",
+            placeholder: "Tất cả lớp/khoá",
+            optionAttr: "data-cohort-option",
+          },
+          {
+            name: "major",
+            btnId: "scheduleMajorFilterBtn",
+            textId: "scheduleMajorFilterText",
+            arrowId: "scheduleMajorFilterArrow",
+            menuId: "scheduleMajorFilterMenu",
+            placeholder: "Tất cả chuyên ngành",
+            optionAttr: "data-major-option",
+          },
+        ];
+        const dropdownInstances = [];
+
+        function closeAllDropdowns(exceptInstance) {
+          dropdownInstances.forEach(function (instance) {
+            if (instance === exceptInstance) return;
+            instance.setOpen(false);
+          });
+        }
+
+        function setupDropdown(config) {
+          const selectEl = form.elements[config.name];
+          const btnEl = document.getElementById(config.btnId);
+          const textEl = document.getElementById(config.textId);
+          const arrowEl = document.getElementById(config.arrowId);
+          const menuEl = document.getElementById(config.menuId);
+          if (!selectEl || !btnEl || !textEl || !arrowEl || !menuEl) return null;
+
+          const containerEl = btnEl.parentElement;
+          // Progressive enhancement: fallback native select when JS is unavailable.
+          selectEl.classList.add("hidden");
+          btnEl.classList.remove("hidden");
+
+          function setOpen(open) {
+            menuEl.classList.toggle("hidden", !open);
+            btnEl.setAttribute("aria-expanded", open ? "true" : "false");
+            arrowEl.classList.toggle("rotate-180", open);
+          }
+
+          function render() {
+            const options = Array.from(selectEl.options || []);
+            const selectedValue = String(selectEl.value || "");
+            const selectedOption = options.find(function (opt) {
+              return String(opt.value || "") === selectedValue;
+            }) || options[0];
+
+            const selectedText = selectedOption
+              ? String(selectedOption.textContent || "").trim()
+              : config.placeholder;
+            textEl.textContent = selectedText;
+            textEl.className = selectedValue
+              ? "truncate text-primary font-semibold"
+              : "truncate text-slate-600";
+
+            menuEl.innerHTML = options
+              .map(function (opt) {
+                const value = String(opt.value || "");
+                const text = String(opt.textContent || "").trim();
+                const isSelected = value === selectedValue;
+                return (
+                  '<li>' +
+                  '<button type="button" class="w-full whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm transition ' +
+                  (isSelected
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900") +
+                  '" ' +
+                  config.optionAttr +
+                  '="' +
+                  value.replace(/"/g, "&quot;") +
+                  '">' +
+                  text +
+                  "</button>" +
+                  "</li>"
+                );
+              })
+              .join("");
+          }
+
+          btnEl.addEventListener("click", function () {
+            const willOpen = menuEl.classList.contains("hidden");
+            closeAllDropdowns();
+            setOpen(willOpen);
+          });
+
+          menuEl.addEventListener("click", function (event) {
+            const optionBtn = event.target.closest("[" + config.optionAttr + "]");
+            if (!optionBtn) return;
+            const nextValue = String(optionBtn.getAttribute(config.optionAttr) || "");
+            if (String(selectEl.value || "") !== nextValue) {
+              selectEl.value = nextValue;
+              selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            render();
+            setOpen(false);
+          });
+
+          selectEl.addEventListener("change", render);
+          render();
+
+          return {
+            container: containerEl,
+            setOpen: setOpen,
+            render: render,
+          };
+        }
+
+        function saveState() {
+          const payload = {};
+          fieldNames.forEach(function (name) {
+            const field = form.elements[name];
+            if (!field) return;
+            payload[name] = String(field.value || "");
+          });
+          localStorage.setItem(storageKey, JSON.stringify(payload));
+        }
+
+        function restoreState() {
+          let payload = null;
+          try {
+            payload = JSON.parse(localStorage.getItem(storageKey) || "null");
+          } catch (_err) {
+            payload = null;
+          }
+          if (!payload || typeof payload !== "object") return;
+
+          fieldNames.forEach(function (name) {
+            const field = form.elements[name];
+            if (!field) return;
+            if (String(field.value || "").trim() !== "") return;
+            if (!(name in payload)) return;
+            field.value = String(payload[name] || "");
+          });
+        }
+
+        restoreState();
+        saveState();
+
+        dropdownConfigs.forEach(function (config) {
+          const instance = setupDropdown(config);
+          if (instance) dropdownInstances.push(instance);
+        });
+
+        form.addEventListener("input", saveState);
+        form.addEventListener("change", saveState);
+        form.addEventListener("submit", saveState);
+
+        document.addEventListener("click", function (event) {
+          const clickedInsideAny = dropdownInstances.some(function (instance) {
+            return instance.container && instance.container.contains(event.target);
+          });
+          if (!clickedInsideAny) {
+            closeAllDropdowns();
+          }
+        });
+
+        const clearLink = document.getElementById("scheduleHistoryClearFilters");
+        if (clearLink) {
+          clearLink.addEventListener("click", function () {
+            localStorage.removeItem(storageKey);
+          });
+        }
+      })();
+
+      (function () {
+        const rows = Array.from(document.querySelectorAll(".schedule-history-row"));
+        if (!rows.length) return;
+
+        rows.forEach(function (row) {
+          const toggle = row.querySelector(".schedule-history-toggle");
+          if (!toggle) return;
+
+          toggle.addEventListener("click", function () {
+            const isOpen = row.classList.toggle("is-open");
+            toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            toggle.setAttribute("aria-label", isOpen ? "Thu gọn chi tiết thay đổi" : "Mở chi tiết thay đổi");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+

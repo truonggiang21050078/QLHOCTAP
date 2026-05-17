@@ -1,0 +1,1132 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Định hướng chuyên ngành</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+  </head>
+  <body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+    <div class="flex h-screen flex-col overflow-hidden">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20">
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img src="{% static 'student/images/logo_bdu3.png' %}" alt="Logo BDU" class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0" />
+            <button onclick="toggleSidebar()" class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300">
+              <span id="sidebarIcon" class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110">dock_to_left</span>
+            </button>
+          </div>
+          <img id="logoText" src="{% static 'student/images/logo_bdu4.png' %}" alt="Logo BDU" class="h-11 w-auto transition-all duration-300" />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'student:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white">{{ student_name|default:"Sinh viên" }}</p>
+                  <p class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]">MSSV: {{ student_code|default:"--" }}</p>
+                </div>
+                <img class="rounded-full w-11 h-11" src="{% static 'student/images/avatar.svg' %}" alt="Avatar sinh viên" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 min-h-0">
+        <aside id="sidebar" class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl">
+          <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'student:home' %}">
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'student:train-program' %}">
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+            
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'student:study-roadmap' %}">
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal">Lộ trình học tập</span>
+            </a>
+<a
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+            href="{% url 'student:prerequisites' %}"
+            >
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+<a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'student:academic-results' %}">
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal">Kết quả học tập</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'student:subject-registration' %}">
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal">Đăng ký môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold" href="{% url 'student:major-orientation' %}">
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-semibold">Đ.Hướng chuyên ngành</span>
+            </a>
+          </nav>
+        </aside>
+
+        <main class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
+          <div class="flex flex-col gap-6 max-w-7xl mx-auto">
+            <section class="py-5 sm:py-3">
+              <div class="flex flex-wrap gap-3 items-center justify-between">
+                <div>
+                  <div class="flex items-center gap-2 -mt-2">
+                    <span class="material-symbols-outlined text-[22px] text-primary drop-shadow-[0_0_8px_rgba(19,109,236,0.45)]">hub</span>
+                    <h1 class="text-xl sm:text-2xl font-bold">Định hướng chuyên ngành</h1>
+                  </div>
+                  <p class="text-sm text-[#617289] dark:text-[#97a5b6] mt-1">Theo dõi gợi ý, điều kiện, đăng ký nguyện vọng và kết quả xét chuyên ngành.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary text-sm font-semibold">
+                  <span class="material-symbols-outlined text-base">event</span>
+                  <span>Trạng thái đợt xét: {{ orientation_status.current }}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="grid grid-cols-1 xl:grid-cols-12 gap-6" id="dieu-kien-va-chi-tieu">
+              <article class="xl:col-span-4 bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+                <h2 class="text-lg font-bold mb-5">Điều kiện xét tuyển</h2>
+
+                <div class="space-y-5">
+                  <div>
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                      <p class="text-sm font-semibold">Tín chỉ tích lũy</p>
+                      <p class="text-xs font-semibold">{{ orientation_eligibility_card.earned_credits }}/{% if orientation_eligibility_card.required_credits|default:0 > 0 %}{{ orientation_eligibility_card.required_credits }}{% else %}--{% endif %} TC</p>
+                    </div>
+                    <div class="h-2 rounded-full bg-[#eef2f6] dark:bg-[#2a3038] overflow-hidden">
+                      <div
+                        class="h-full rounded-full {% if apply_post_result_normalization %}bg-[#cfd8e3] dark:bg-[#4b5563]{% else %}bg-primary{% endif %}"
+                        data-progress-fill
+                        data-progress-value="{{ orientation_eligibility_card.credits_progress_percent }}"
+                      ></div>
+                    </div>
+                    <p class="text-xs mt-2 {% if apply_post_result_normalization %}text-red-600{% elif orientation_eligibility_card.credits_passed %}text-green-600{% else %}text-red-600{% endif %}">
+                      {% if apply_post_result_normalization %}Chưa đủ điều kiện{% elif orientation_eligibility_card.credits_passed %}Đủ điều kiện{% else %}Chưa đủ điều kiện{% endif %}
+                    </p>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                      <p class="text-sm font-semibold">Cơ sở ngành</p>
+                      <p class="text-xs font-semibold">{{ orientation_eligibility_card.current_gpa_display }}/{{ orientation_eligibility_card.min_gpa_display }} GPA</p>
+                    </div>
+                    <div class="h-2 rounded-full bg-[#eef2f6] dark:bg-[#2a3038] overflow-hidden">
+                      <div
+                        class="h-full rounded-full {% if apply_post_result_normalization %}bg-[#cfd8e3] dark:bg-[#4b5563]{% else %}bg-primary{% endif %}"
+                        data-progress-fill
+                        data-progress-value="{{ orientation_eligibility_card.gpa_progress_percent }}"
+                      ></div>
+                    </div>
+                    <p class="text-xs mt-2 {% if apply_post_result_normalization %}text-red-600{% elif orientation_eligibility_card.gpa_status == 'ok_pass' %}text-green-600{% else %}text-red-600{% endif %}">
+                      {% if apply_post_result_normalization %}Chưa đủ điều kiện{% elif orientation_eligibility_card.gpa_status == 'ok_pass' %}Đủ điều kiện{% else %}Chưa đủ điều kiện{% endif %}
+                    </p>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                      <p class="text-sm font-semibold">Hoàn thành giai đoạn cơ sở ngành</p>
+                      <p class="text-xs font-semibold">{{ eligibility_checks.foundation_phase.value }}/{{ eligibility_checks.foundation_phase.total_required_credits }} TC</p>
+                    </div>
+                    <div class="h-2 rounded-full bg-[#eef2f6] dark:bg-[#2a3038] overflow-hidden">
+                      <div
+                        class="h-full rounded-full bg-primary"
+                        data-progress-fill
+                        data-progress-value="{{ eligibility_checks.foundation_phase.progress_percent }}"
+                      ></div>
+                    </div>
+                    <p class="text-xs mt-2 {% if eligibility_checks.foundation_phase.passed %}text-green-600{% else %}text-red-600{% endif %}">
+                      {% if eligibility_checks.foundation_phase.passed %}Đủ điều kiện{% else %}Chưa đủ điều kiện{% endif %}
+                    </p>
+                  </div>
+
+                </div>
+
+                <div class="mt-5 rounded-lg border border-[#dbe7ff] dark:border-[#25406f] bg-[#f5f9ff] dark:bg-[#122338] p-3">
+                  <p class="text-sm text-[#3b5f8e] dark:text-[#a8c4e8]">{{ orientation_eligibility_card.note }}</p>
+                </div>
+              </article>
+
+              <article class="xl:col-span-8 bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+                <h2 class="text-lg font-bold mb-4">Chỉ tiêu &amp; Tình hình đăng ký</h2>
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[680px] text-left">
+                    <thead>
+                      <tr class="border-b border-[#dbe0e6] dark:border-[#2a3038]">
+                        <th class="py-3 pr-3 text-xs uppercase text-[#617289]">Chuyên ngành</th>
+                        <th class="py-3 px-3 text-xs uppercase text-[#617289] text-center">Chỉ tiêu</th>
+                        <th class="py-3 px-3 text-xs uppercase text-[#617289] text-center">Đã đăng ký</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in major_capacities %}
+                      <tr class="border-b border-[#f0f2f4] dark:border-[#2a3038]">
+                        <td class="py-3 pr-3 text-sm font-medium">{{ row.major }}</td>
+                        <td class="py-3 px-3 text-sm text-center">{{ row.quota }}</td>
+                        <td class="py-3 px-3 text-sm text-center">{{ row.registered }}</td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </section>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6" id="ai-goi-y">
+              <div class="mb-4">
+                <h2 class="text-xl font-bold">Gợi ý chuyên ngành cho lộ trình của bạn</h2>
+              </div>
+              {% if ai_debug_enabled %}
+              <div class="mb-4 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] bg-[#f8fafc] dark:bg-[#111822] px-3 py-2.5 text-xs text-[#334155] dark:text-[#cbd5e1] space-y-2">
+                <p class="font-semibold">AI debug</p>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span>Matched by code: <strong>{{ ai_debug_info.matched_by_code_count|default:0 }}</strong></span>
+                  <span>Fallback by name: <strong>{{ ai_debug_info.matched_by_name_fallback_count|default:0 }}</strong></span>
+                  <span>Unmatched: <strong>{{ ai_debug_info.unmatched_subjects|length }}</strong></span>
+                </div>
+                {% if ai_debug_info.per_major_match_stats %}
+                <details class="rounded-md border border-[#e5e7eb] dark:border-[#2a3038] bg-white/70 dark:bg-[#0f172a] px-2 py-1.5">
+                  <summary class="cursor-pointer font-semibold">Theo từng ngành</summary>
+                  <div class="mt-2 space-y-1.5">
+                    {% for row in ai_debug_info.per_major_match_stats %}
+                    <p>
+                      <strong>{{ row.major_name }}</strong>:
+                      code={{ row.matched_by_code_count|default:0 }},
+                      fallback={{ row.matched_by_name_fallback_count|default:0 }}
+                    </p>
+                    {% endfor %}
+                  </div>
+                </details>
+                {% endif %}
+              </div>
+              {% endif %}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {% for item in ai_recommendation_cards %}
+                <article class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4 flex flex-col">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary shrink-0">
+                        <span class="material-symbols-outlined text-[18px]">{{ item.icon }}</span>
+                      </span>
+                      <div class="min-w-0">
+                        <h3 class="text-base font-bold leading-tight truncate">{{ item.major_name }}</h3>
+                        <p class="text-[11px] text-[#617289] dark:text-[#97a5b6] mt-0.5">{{ item.gpa_summary }}</p>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap {{ item.fit_badge_class }}">
+                      {% if item.status == "ok" and item.fit_percent != None %}
+                        {{ item.fit_label }} {{ item.fit_percent }}%
+                      {% else %}
+                        {{ item.fit_label }}
+                      {% endif %}
+                    </span>
+                  </div>
+
+                  {% if item.status != "no_data" %}
+                  <div
+                    class="mt-3 mb-3 rounded-lg border border-[#edf1f4] dark:border-[#2a3038] bg-[#fafbfd] dark:bg-[#141d28] px-3 py-2.5"
+                    data-major-radar
+                    data-major-radar-source-id="major-subjects-{{ forloop.counter }}"
+                    data-major-radar-id="{{ forloop.counter }}"
+                    data-major-radar-fallback-points="{{ item.visual_points|default:'' }}"
+                  >
+                    <div class="major-radar-canvas h-[120px]"></div>
+                  </div>
+                  {% endif %}
+
+                  <p class="text-xs italic text-[#617289] dark:text-[#97a5b6] min-h-[44px]">{{ item.short_reason }}</p>
+                  <div id="major-subjects-{{ forloop.counter }}" class="hidden">
+                    {% for subject in item.matched_subjects %}
+                    <div
+                      data-subject-code="{{ subject.code }}"
+                      data-subject-name="{{ subject.name }}"
+                      data-subject-gpa="{{ subject.gpa }}"
+                      data-subject-credits="{{ subject.credits }}"
+                    ></div>
+                    {% endfor %}
+                  </div>
+                  <button
+                    type="button"
+                    class="mt-4 inline-flex items-center justify-center h-9 rounded-lg bg-[#f0f2f4] dark:bg-[#2a3038] text-primary text-sm font-semibold hover:bg-[#e8edf3] dark:hover:bg-[#334052] transition"
+                    data-major-detail-trigger
+                    data-major-name="{{ item.major_name }}"
+                    data-fit-label="{{ item.fit_label }}"
+                    data-fit-percent="{% if item.fit_percent != None %}{{ item.fit_percent }}{% endif %}"
+                    data-status="{{ item.status }}"
+                    data-gpa-summary="{{ item.gpa_summary }}"
+                    data-description="{{ item.short_reason }}"
+                    data-subject-source-id="major-subjects-{{ forloop.counter }}"
+                  >
+                    Chi tiết ngành
+                  </button>
+                </article>
+                {% endfor %}
+              </div>
+            </section>
+
+            <div id="majorDetailModal" class="fixed inset-0 z-50 hidden items-start justify-center p-4 pt-20 sm:pt-24">
+              <div class="absolute inset-0 bg-black/40" data-major-modal-close></div>
+              <div id="majorDetailModalPanel" class="relative z-10 w-full max-w-2xl rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] shadow-xl max-h-[85vh] overflow-y-auto">
+                <div class="sticky top-0 bg-white dark:bg-[#1a222c] border-b border-[#eef2f6] dark:border-[#2a3038] px-5 py-4 flex items-start justify-between gap-3">
+                  <div>
+                    <h3 id="majorDetailTitle" class="text-lg font-bold"></h3>
+                    <p id="majorDetailBadgeWrap" class="mt-2">
+                      <span id="majorDetailBadge" class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold"></span>
+                    </p>
+                  </div>
+                  <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md hover:bg-[#f0f2f4] dark:hover:bg-[#2a3038]" data-major-modal-close aria-label="Đóng">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+                <div class="px-5 py-4 space-y-4">
+                  <div class="rounded-lg border border-[#e8edf3] dark:border-[#2a3038] bg-[#fafbfd] dark:bg-[#111822] p-3">
+                    <p id="majorDetailGpa" class="text-sm font-semibold"></p>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold mb-2">Các môn ảnh hưởng chính</p>
+                    <div id="majorDetailSubjectsEmpty" class="text-sm text-[#617289] dark:text-[#97a5b6] hidden">
+                      Chưa đủ dữ liệu môn học để phân tích chi tiết.
+                    </div>
+                    <div id="majorDetailSubjectsList" class="space-y-2"></div>
+                  </div>
+                  <div class="rounded-lg border border-[#dbe7ff] dark:border-[#25406f] bg-[#f5f9ff] dark:bg-[#122338] p-3">
+                    <p class="text-sm font-semibold mb-1 text-[#3b5f8e] dark:text-[#a8c4e8]">Gợi ý định hướng</p>
+                    <p id="majorDetailGuidance" class="text-sm text-[#3b5f8e] dark:text-[#a8c4e8]"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6" id="dang-ky-nguyen-vong">
+              <h2 class="text-lg font-bold mb-4">Đăng ký nguyện vọng</h2>
+              <div class="fixed top-20 right-4 sm:right-6 z-50 flex w-[min(92vw,42rem)] flex-col gap-2 pointer-events-none">
+                {% if major_preference_saved %}
+                <div
+                  id="majorPreferenceSuccessAlert"
+                  data-auto-dismiss="2600"
+                  class="pointer-events-auto ml-auto w-fit max-w-full min-h-11 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300 dark:border-emerald-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+                >
+                  <div class="flex items-center justify-between gap-3">
+                    <span>Đã gửi đăng ký nguyện vọng chuyên ngành.</span>
+                    <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-emerald-600 hover:text-emerald-700 dark:text-emerald-300 dark:hover:text-emerald-200" title="Đóng thông báo">
+                      <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                  </div>
+                </div>
+                {% endif %}
+                {% if major_preference_error %}
+                <div
+                  data-auto-dismiss="3200"
+                  class="pointer-events-auto ml-auto w-fit max-w-full min-h-11 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-700 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+                >
+                  <div class="flex items-center justify-between gap-3">
+                    <span>{{ major_preference_error }}</span>
+                    <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-rose-600 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200" title="Đóng thông báo">
+                      <span class="material-symbols-outlined text-[18px]">close</span>
+                    </button>
+                  </div>
+                </div>
+                {% endif %}
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+                <article class="lg:col-span-4 rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4 sm:p-5">
+                  <h3 class="text-lg sm:text-xl font-bold text-primary leading-tight">Phiếu Đăng ký Chuyên ngành</h3>
+                  <p class="text-xs sm:text-sm text-[#617289] dark:text-[#97a5b6] mt-3">
+                    {{ registration_form_info.description_text }}
+                  </p>
+                  <div
+                    id="majorRegistrationTimerBlock"
+                    class="mt-3.5 rounded-lg bg-[#f5f6f8] dark:bg-[#2a3038] px-2.5 py-1.5 inline-flex items-center gap-2"
+                    data-countdown-active="{% if registration_form_info.countdown_active %}1{% else %}0{% endif %}"
+                    data-close-at="{{ registration_form_info.close_at_iso|default:'' }}"
+                  >
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-white">
+                      <span class="material-symbols-outlined text-[14px]">timer</span>
+                    </span>
+                    <div>
+                      <p id="majorRegistrationTimerTitle" class="text-[9px] tracking-wide font-bold text-[#617289] dark:text-[#97a5b6] uppercase">{{ registration_form_info.timer_title_text|default:"THỜI GIAN CÒN LẠI" }}</p>
+                      <p id="majorRegistrationTimerValue" class="text-xs sm:text-sm font-semibold">{{ registration_form_info.remaining_time_text }}</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="lg:col-span-8 rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4 sm:p-5">
+                  <form class="grid grid-cols-1 md:grid-cols-2 gap-4" id="majorPreferenceForm" action="{% url 'student:major-orientation-submit' %}" method="post">
+                    {% csrf_token %}
+                    <div>
+                      <label for="preference1" class="block text-[11px] tracking-wide font-bold text-[#617289] dark:text-[#97a5b6] uppercase mb-2">Nguyện vọng 1</label>
+                      <div class="major-pref-select-wrap relative" data-pref-select-wrap>
+                        <select id="preference1" name="preference1" class="sr-only" required {% if not registration_form_info.can_edit_preferences %}disabled{% endif %}>
+                          <option value="">Chọn chuyên ngành ưu tiên...</option>
+                          {% for major in major_options %}
+                          <option value="{{ major }}" {% if registered_preferences.0 == major %}selected{% endif %}>{{ major }}</option>
+                          {% endfor %}
+                        </select>
+                        <button
+                          type="button"
+                          class="major-pref-trigger w-full rounded-lg border border-[#bfdbfe] dark:border-[#2d4f7d] bg-white dark:bg-[#111822] h-12 px-4 text-left text-sm text-primary font-semibold flex items-center justify-between gap-2 hover:bg-[#f8fbff] dark:hover:bg-[#162234] transition disabled:opacity-60 disabled:cursor-not-allowed"
+                          data-pref-trigger
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                          {% if not registration_form_info.can_edit_preferences %}disabled{% endif %}
+                        >
+                          <span data-pref-trigger-text class="truncate">Chọn chuyên ngành ưu tiên...</span>
+                          <span class="material-symbols-outlined text-[20px] text-[#334155] dark:text-[#cbd5e1]">expand_more</span>
+                        </button>
+                        <div
+                          class="major-pref-menu hidden absolute left-0 right-0 mt-2 rounded-lg border border-[#dbe7f5] dark:border-[#2a3038] bg-white dark:bg-[#111822] shadow-lg z-30 max-h-72 overflow-y-auto p-1"
+                          data-pref-menu
+                          role="listbox"
+                        ></div>
+                      </div>
+                    </div>
+                    <div>
+                      <label for="preference2" class="block text-[11px] tracking-wide font-bold text-[#617289] dark:text-[#97a5b6] uppercase mb-2">Nguyện vọng 2</label>
+                      <div class="major-pref-select-wrap relative" data-pref-select-wrap>
+                        <select id="preference2" name="preference2" class="sr-only" required {% if not registration_form_info.can_edit_preferences %}disabled{% endif %}>
+                          <option value="">Chọn chuyên ngành dự phòng...</option>
+                          {% for major in major_options %}
+                          <option value="{{ major }}" {% if registered_preferences.1 == major %}selected{% endif %}>{{ major }}</option>
+                          {% endfor %}
+                        </select>
+                        <button
+                          type="button"
+                          class="major-pref-trigger w-full rounded-lg border border-[#bfdbfe] dark:border-[#2d4f7d] bg-white dark:bg-[#111822] h-12 px-4 text-left text-sm text-primary font-semibold flex items-center justify-between gap-2 hover:bg-[#f8fbff] dark:hover:bg-[#162234] transition disabled:opacity-60 disabled:cursor-not-allowed"
+                          data-pref-trigger
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                          {% if not registration_form_info.can_edit_preferences %}disabled{% endif %}
+                        >
+                          <span data-pref-trigger-text class="truncate">Chọn chuyên ngành dự phòng...</span>
+                          <span class="material-symbols-outlined text-[20px] text-[#334155] dark:text-[#cbd5e1]">expand_more</span>
+                        </button>
+                        <div
+                          class="major-pref-menu hidden absolute left-0 right-0 mt-2 rounded-lg border border-[#dbe7f5] dark:border-[#2a3038] bg-white dark:bg-[#111822] shadow-lg z-30 max-h-72 overflow-y-auto p-1"
+                          data-pref-menu
+                          role="listbox"
+                        ></div>
+                      </div>
+                    </div>
+                    <!-- Giờ support NV3 cho backend/context nhưng không hiển thị ở UI hiện tại -->
+                    <select id="preference3" name="preference3" class="hidden">
+                      <option value="">-- Chọn chuyên ngành --</option>
+                      {% for major in major_options %}
+                      <option value="{{ major }}" {% if registered_preferences.2 == major %}selected{% endif %}>{{ major }}</option>
+                      {% endfor %}
+                    </select>
+                    <div class="md:col-span-2 flex items-start gap-2 mt-1">
+                      <input type="checkbox" id="confirmInfo" class="mt-0.5 rounded border-[#dbe0e6] dark:border-[#2a3038]" required {% if not registration_form_info.can_edit_preferences %}disabled{% endif %} />
+                      <label for="confirmInfo" class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                        Tôi xác nhận rằng các lựa chọn trên là tự nguyện và tôi đã tìm hiểu kỹ về chương trình đào tạo của từng chuyên ngành.
+                      </label>
+                    </div>
+                    <div class="md:col-span-2">
+                      <button type="submit" class="inline-flex items-center gap-2 px-10 h-11 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-blue-700 transition disabled:opacity-60 disabled:cursor-not-allowed" {% if not is_eligible or not registration_form_info.can_edit_preferences %}disabled{% endif %}>
+                        <span>Gửi đăng ký chuyên ngành</span>
+                        <span class="material-symbols-outlined text-base">arrow_forward</span>
+                      </button>
+                    </div>
+                  </form>
+                </article>
+              </div>
+            </section>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6" id="ket-qua-xet">
+              <h2 class="text-lg font-bold mb-4">{% if selection_result.is_published %}Kết quả xét{% else %}Chuyên ngành định hướng ban đầu{% endif %}</h2>
+              {% if selection_result.is_published %}
+              <div class="rounded-xl border border-green-200 bg-green-50 dark:bg-green-900/20 p-4">
+                <p class="text-sm">Chuyên ngành trúng tuyển: <span class="font-semibold">{{ selection_result.major }}</span></p>
+                <p class="text-sm mt-1">Thời điểm công bố: {{ selection_result.published_at }}</p>
+                {% if selection_result.note %}<p class="text-sm mt-1">Ghi chú: {{ selection_result.note }}</p>{% endif %}
+              </div>
+              {% else %}
+              <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4 text-sm text-[#617289] dark:text-[#97a5b6] space-y-1.5">
+                {% if major_selection_status.is_closed_or_reviewing %}
+                <p>Kết quả xét chuyên ngành chưa được công bố.</p>
+                {% elif major_selection_status.is_open_registration and major_selection_status.has_submitted_preferences %}
+                <p>Đã gửi nguyện vọng, chờ xét duyệt.</p>
+                {% else %}
+                <p>Sinh viên hiện đang học theo chuyên ngành định hướng ban đầu của nhà trường.</p>
+                {% endif %}
+                {% if orientation_major %}
+                <p>Chuyên ngành định hướng: <span class="font-semibold text-[#111418] dark:text-white">{{ orientation_major }}</span></p>
+                {% endif %}
+                <p>Kết quả xét chuyên ngành chính thức sẽ được hiển thị sau khi nhà trường mở đợt xét và công bố kết quả.</p>
+              </div>
+              {% endif %}
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <style>
+      #majorDetailModalPanel {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      #majorDetailModalPanel::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+        display: none;
+      }
+      .major-pref-menu-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 42px;
+        border-radius: 12px;
+        padding: 9px 12px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1e293b;
+        text-align: left;
+        transition: background-color .15s ease, color .15s ease;
+      }
+      .major-pref-menu-item:hover {
+        background: #eff6ff;
+      }
+      .major-pref-menu-item.is-selected {
+        color: #136dec;
+        background: #eff6ff;
+      }
+      html.dark .major-pref-menu-item {
+        color: #e2e8f0;
+      }
+      html.dark .major-pref-menu-item:hover {
+        background: #1e293b;
+      }
+      html.dark .major-pref-menu-item.is-selected {
+        color: #7fb1ff;
+        background: #1e3a5f;
+      }
+      .major-pref-menu {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .major-pref-menu::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+        display: none;
+      }
+      .major-radar-canvas svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+    <script>
+      (function () {
+        const SCROLL_KEY = `majorOrientation:scroll:${window.location.pathname}`;
+        const scrollContainer =
+          document.querySelector("main.flex-1.min-w-0.overflow-y-auto") ||
+          document.querySelector("main.overflow-y-auto");
+
+        function saveScrollPosition() {
+          try {
+            if (scrollContainer) {
+              sessionStorage.setItem(SCROLL_KEY, String(scrollContainer.scrollTop || 0));
+            } else {
+              sessionStorage.setItem(SCROLL_KEY, String(window.scrollY || 0));
+            }
+          } catch (error) {
+            // Bỏ qua lỗi storage để không ảnh hưởng các thao tác khác.
+          }
+        }
+
+        function restoreScrollPosition() {
+          let saved = "";
+          try {
+            saved = sessionStorage.getItem(SCROLL_KEY) || "";
+          } catch (error) {
+            saved = "";
+          }
+          if (!saved) return;
+          const parsed = Number(saved);
+          if (!Number.isFinite(parsed) || parsed < 0) return;
+          if (scrollContainer) {
+            scrollContainer.scrollTop = parsed;
+          } else {
+            window.scrollTo(0, parsed);
+          }
+        }
+
+        if ("scrollRestoration" in window.history) {
+          window.history.scrollRestoration = "manual";
+        }
+
+        restoreScrollPosition();
+        window.addEventListener("beforeunload", saveScrollPosition, { passive: true });
+        document.addEventListener("submit", saveScrollPosition, true);
+        document.addEventListener("click", function (event) {
+          const target = event.target;
+          if (!target || !(target instanceof Element)) return;
+          const actionable = target.closest("a, button");
+          if (!actionable) return;
+          saveScrollPosition();
+        }, true);
+
+        if (scrollContainer) {
+          let ticking = false;
+          scrollContainer.addEventListener(
+            "scroll",
+            function () {
+              if (ticking) return;
+              ticking = true;
+              window.requestAnimationFrame(function () {
+                saveScrollPosition();
+                ticking = false;
+              });
+            },
+            { passive: true }
+          );
+        } else {
+          let ticking = false;
+          window.addEventListener(
+            "scroll",
+            function () {
+              if (ticking) return;
+              ticking = true;
+              window.requestAnimationFrame(function () {
+                saveScrollPosition();
+                ticking = false;
+              });
+            },
+            { passive: true }
+          );
+        }
+
+        const majorGuidanceByName = {
+          "Robotics & Trí tuệ nhân tạo": "Ngành này phù hợp với sinh viên có nền tảng tốt về thuật toán, AI và tư duy hệ thống thiết bị.",
+          "Khoa học dữ liệu": "Ngành này phù hợp với sinh viên mạnh về dữ liệu, phân tích và mô hình hóa bài toán thực tế.",
+          "Kỹ thuật phần mềm": "Ngành này phù hợp với sinh viên có nền tảng lập trình, tư duy kiến trúc hệ thống và phát triển sản phẩm.",
+          "Thiết kế đồ họa": "Ngành này phù hợp với sinh viên quan tâm UI/UX, thiết kế trực quan và sản phẩm số tương tác.",
+          "Mạng máy tính & An toàn thông tin": "Ngành này phù hợp với sinh viên có nền tảng mạng, hệ điều hành và tư duy bảo mật.",
+          "Hệ thống thông tin": "Ngành này phù hợp với sinh viên định hướng phân tích nghiệp vụ, cơ sở dữ liệu và xây dựng giải pháp doanh nghiệp.",
+        };
+
+        const badgeClassByLabel = {
+          "Phù hợp": "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
+          "Tiềm năng": "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
+          "Cân nhắc": "bg-slate-100 text-slate-700 dark:bg-slate-700/50 dark:text-slate-200",
+          "Chưa đủ dữ liệu": "bg-slate-100 text-slate-700 dark:bg-slate-700/50 dark:text-slate-200",
+        };
+
+        function setPreferenceMenuOpen(wrap, open) {
+          if (!wrap) return;
+          const trigger = wrap.querySelector("[data-pref-trigger]");
+          const menu = wrap.querySelector("[data-pref-menu]");
+          const icon = trigger ? trigger.querySelector(".material-symbols-outlined") : null;
+          if (!trigger || !menu) return;
+          menu.classList.toggle("hidden", !open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          if (icon) icon.textContent = open ? "expand_less" : "expand_more";
+        }
+
+        function closePreferenceMenus(exceptWrap) {
+          document.querySelectorAll("[data-pref-select-wrap]").forEach(function (wrap) {
+            if (exceptWrap && wrap === exceptWrap) return;
+            setPreferenceMenuOpen(wrap, false);
+          });
+        }
+
+        function renderPreferenceDropdown(wrap) {
+          if (!wrap) return;
+          const select = wrap.querySelector("select");
+          const trigger = wrap.querySelector("[data-pref-trigger]");
+          const triggerText = wrap.querySelector("[data-pref-trigger-text]");
+          const menu = wrap.querySelector("[data-pref-menu]");
+          if (!select || !trigger || !triggerText || !menu) return;
+
+          const selectedValue = String(select.value || "");
+          const selectedOption = Array.from(select.options || []).find(function (option) {
+            return String(option.value || "") === selectedValue;
+          });
+          triggerText.textContent = String(
+            (selectedOption && selectedOption.textContent) ||
+              (select.options[0] ? select.options[0].textContent : "")
+          ).trim();
+
+          menu.innerHTML = Array.from(select.options || [])
+            .map(function (option) {
+              const value = String(option.value || "");
+              const label = String(option.textContent || "").trim();
+              const isSelected = value === selectedValue;
+              return (
+                '<button type="button" class="major-pref-menu-item' +
+                (isSelected ? " is-selected" : "") +
+                '" data-pref-value="' +
+                value.replace(/"/g, "&quot;") +
+                '">' +
+                label +
+                "</button>"
+              );
+            })
+            .join("");
+
+          menu.querySelectorAll("[data-pref-value]").forEach(function (item) {
+            item.addEventListener("click", function () {
+              const value = String(item.getAttribute("data-pref-value") || "");
+              if (String(select.value || "") !== value) {
+                select.value = value;
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+              closePreferenceMenus();
+            });
+          });
+        }
+
+        document.querySelectorAll("[data-pref-select-wrap]").forEach(function (wrap) {
+          const select = wrap.querySelector("select");
+          const trigger = wrap.querySelector("[data-pref-trigger]");
+          if (!select || !trigger) return;
+          renderPreferenceDropdown(wrap);
+          setPreferenceMenuOpen(wrap, false);
+
+          trigger.addEventListener("click", function () {
+            if (trigger.disabled) return;
+            const isOpen = trigger.getAttribute("aria-expanded") === "true";
+            closePreferenceMenus(isOpen ? null : wrap);
+            setPreferenceMenuOpen(wrap, !isOpen);
+          });
+
+          select.addEventListener("change", function () {
+            renderPreferenceDropdown(wrap);
+          });
+        });
+
+        document.addEventListener("click", function (event) {
+          const target = event.target;
+          if (!target || !(target instanceof Element)) return;
+          if (target.closest("[data-pref-select-wrap]")) return;
+          closePreferenceMenus();
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closePreferenceMenus();
+        });
+
+        document.querySelectorAll("[data-progress-fill]").forEach(function (item) {
+          var rawText = String(item.getAttribute("data-progress-value") || "").trim();
+          var normalizedText = rawText.replace(",", ".");
+          var rawValue = Number(normalizedText || 0);
+          var normalized = Number.isFinite(rawValue) ? Math.max(0, Math.min(rawValue, 100)) : 0;
+          item.style.width = normalized + "%";
+        });
+
+        function createSvgElement(tagName, attrs) {
+          const element = document.createElementNS("http://www.w3.org/2000/svg", tagName);
+          Object.keys(attrs || {}).forEach(function (key) {
+            element.setAttribute(key, String(attrs[key]));
+          });
+          return element;
+        }
+
+        function toCartesian(cx, cy, radius, angleRad) {
+          return {
+            x: cx + radius * Math.cos(angleRad),
+            y: cy + radius * Math.sin(angleRad),
+          };
+        }
+
+        function buildPolygonPoints(cx, cy, radius, axisCount, valueRatios) {
+          const points = [];
+          for (let index = 0; index < axisCount; index += 1) {
+            const ratio = Math.max(0, Math.min(1, Number(valueRatios[index] || 0)));
+            const angle = -Math.PI / 2 + (2 * Math.PI * index) / axisCount;
+            const point = toCartesian(cx, cy, radius * ratio, angle);
+            points.push(`${point.x.toFixed(2)},${point.y.toFixed(2)}`);
+          }
+          return points.join(" ");
+        }
+
+        function renderFallbackRadar(canvasEl, fallbackPoints) {
+          if (!canvasEl) return;
+          if (!fallbackPoints) {
+            canvasEl.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-[#94a3b8]">Chưa có dữ liệu biểu đồ.</div>';
+            return;
+          }
+          canvasEl.innerHTML = `
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <circle cx="60" cy="50" r="34" fill="none" stroke="#e8edf3" stroke-width="1"></circle>
+              <polygon points="${fallbackPoints}" fill="rgba(19,109,236,0.22)" stroke="#136dec" stroke-width="1.2"></polygon>
+            </svg>
+          `;
+        }
+
+        function initMajorRadarCharts() {
+            const chartBlocks = document.querySelectorAll("[data-major-radar]");
+            chartBlocks.forEach(function (block) {
+              const canvasEl = block.querySelector(".major-radar-canvas");
+              const sourceId = String(block.getAttribute("data-major-radar-source-id") || "");
+              const sourceEl = sourceId ? document.getElementById(sourceId) : null;
+              const fallbackPoints = String(block.getAttribute("data-major-radar-fallback-points") || "").trim();
+              const chartId = String(block.getAttribute("data-major-radar-id") || "");
+
+              if (!canvasEl || !sourceEl) {
+                renderFallbackRadar(canvasEl, fallbackPoints);
+                return;
+              }
+
+            const subjectRows = Array.from(sourceEl.querySelectorAll("[data-subject-name]")).map(function (row) {
+              const name = String(row.getAttribute("data-subject-name") || "").trim();
+              const gpa = Number.parseFloat(String(row.getAttribute("data-subject-gpa") || "").replace(",", "."));
+              const credits = Number.parseInt(String(row.getAttribute("data-subject-credits") || ""), 10);
+              return {
+                name: name || "Môn học",
+                gpa: Number.isFinite(gpa) ? Math.max(0, Math.min(gpa, 4)) : NaN,
+                credits: Number.isFinite(credits) ? Math.max(0, credits) : 0,
+              };
+            });
+
+            const scoredSubjects = subjectRows.filter(function (item) {
+              return Number.isFinite(item.gpa);
+            });
+            if (!scoredSubjects.length) {
+              renderFallbackRadar(canvasEl, fallbackPoints);
+              return;
+            }
+
+            const sortedSubjects = scoredSubjects
+              .slice()
+              .sort(function (a, b) {
+                if (b.credits !== a.credits) return b.credits - a.credits;
+                return b.gpa - a.gpa;
+              });
+            const axisSubjects = sortedSubjects.slice(0, 5);
+            const axisCount = Math.max(3, axisSubjects.length);
+            while (axisSubjects.length < axisCount) {
+              axisSubjects.push({ name: "Chưa có dữ liệu", gpa: 0, credits: 0 });
+            }
+
+            const svg = createSvgElement("svg", { viewBox: "0 0 220 130", "aria-hidden": "true" });
+            const defs = createSvgElement("defs", {});
+            const gradientId = `majorRadarGradient-${chartId || Math.random().toString(36).slice(2, 8)}`;
+            const gradient = createSvgElement("linearGradient", {
+              id: gradientId,
+              x1: "0%",
+              y1: "0%",
+              x2: "0%",
+              y2: "100%",
+            });
+            gradient.appendChild(createSvgElement("stop", { offset: "0%", "stop-color": "#136dec", "stop-opacity": "0.34" }));
+            gradient.appendChild(createSvgElement("stop", { offset: "100%", "stop-color": "#136dec", "stop-opacity": "0.12" }));
+            defs.appendChild(gradient);
+            svg.appendChild(defs);
+
+            const cx = 110;
+            const cy = 62;
+            const radius = 44;
+
+            for (let ring = 1; ring <= 4; ring += 1) {
+              const ringRatio = ring / 4;
+              const ringValues = new Array(axisCount).fill(ringRatio);
+              svg.appendChild(
+                createSvgElement("polygon", {
+                  points: buildPolygonPoints(cx, cy, radius, axisCount, ringValues),
+                  fill: "none",
+                  stroke: "#e7edf5",
+                  "stroke-width": "1",
+                })
+              );
+            }
+
+            for (let index = 0; index < axisCount; index += 1) {
+              const angle = -Math.PI / 2 + (2 * Math.PI * index) / axisCount;
+              const edge = toCartesian(cx, cy, radius, angle);
+              svg.appendChild(
+                createSvgElement("line", {
+                  x1: cx,
+                  y1: cy,
+                  x2: edge.x.toFixed(2),
+                  y2: edge.y.toFixed(2),
+                  stroke: "#d9e4f2",
+                  "stroke-width": "1",
+                })
+              );
+            }
+
+            const finalRatios = axisSubjects.map(function (subject) {
+              return Number(subject.gpa || 0) / 4;
+            });
+            const polygon = createSvgElement("polygon", {
+              points: buildPolygonPoints(cx, cy, radius, axisCount, new Array(axisCount).fill(0)),
+              fill: `url(#${gradientId})`,
+              stroke: "#136dec",
+              "stroke-width": "1.8",
+              "stroke-linejoin": "round",
+            });
+            svg.appendChild(polygon);
+
+            const dotElements = axisSubjects.map(function () {
+              const dot = createSvgElement("circle", {
+                cx: cx,
+                cy: cy,
+                r: "2.5",
+                fill: "#136dec",
+                "fill-opacity": "0.94",
+                stroke: "#ffffff",
+                "stroke-width": "1",
+              });
+              svg.appendChild(dot);
+              return dot;
+            });
+
+            canvasEl.innerHTML = "";
+            canvasEl.appendChild(svg);
+
+            const animationStart = performance.now();
+            const animationDuration = 680;
+            const easeOutCubic = function (t) {
+              return 1 - Math.pow(1 - t, 3);
+            };
+
+            const animate = function (now) {
+              const elapsed = now - animationStart;
+              const progress = Math.max(0, Math.min(1, elapsed / animationDuration));
+              const eased = easeOutCubic(progress);
+              const currentValues = finalRatios.map(function (ratio) {
+                return ratio * eased;
+              });
+              polygon.setAttribute("points", buildPolygonPoints(cx, cy, radius, axisCount, currentValues));
+
+              currentValues.forEach(function (ratio, index) {
+                const angle = -Math.PI / 2 + (2 * Math.PI * index) / axisCount;
+                const point = toCartesian(cx, cy, radius * ratio, angle);
+                dotElements[index].setAttribute("cx", point.x.toFixed(2));
+                dotElements[index].setAttribute("cy", point.y.toFixed(2));
+              });
+
+              if (progress < 1) {
+                window.requestAnimationFrame(animate);
+              }
+            };
+            window.requestAnimationFrame(animate);
+          });
+        }
+
+        initMajorRadarCharts();
+
+        const timerBlock = document.getElementById("majorRegistrationTimerBlock");
+        const timerTitle = document.getElementById("majorRegistrationTimerTitle");
+        const timerValue = document.getElementById("majorRegistrationTimerValue");
+        if (timerBlock && timerTitle && timerValue && timerBlock.dataset.countdownActive === "1") {
+          const closeAtRaw = String(timerBlock.dataset.closeAt || "").trim();
+          const closeAtMs = Date.parse(closeAtRaw);
+          if (Number.isFinite(closeAtMs)) {
+            const renderCountdown = function () {
+              const nowMs = Date.now();
+              const deltaMs = closeAtMs - nowMs;
+              if (deltaMs <= 0) {
+                timerTitle.textContent = "TRẠNG THÁI ĐĂNG KÝ";
+                timerValue.textContent = "Đã kết thúc";
+                return false;
+              }
+              const totalMinutes = Math.floor(deltaMs / 60000);
+              const days = Math.floor(totalMinutes / (24 * 60));
+              const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+              const minutes = totalMinutes % 60;
+              timerTitle.textContent = "THỜI GIAN CÒN LẠI";
+              timerValue.textContent = `${days} Ngày : ${String(hours).padStart(2, "0")} Giờ : ${String(minutes).padStart(2, "0")} Phút`;
+              return true;
+            };
+            renderCountdown();
+            const timerId = window.setInterval(function () {
+              const alive = renderCountdown();
+              if (!alive) window.clearInterval(timerId);
+            }, 30000);
+          }
+        }
+
+        const modal = document.getElementById("majorDetailModal");
+        const title = document.getElementById("majorDetailTitle");
+        const badge = document.getElementById("majorDetailBadge");
+        const gpa = document.getElementById("majorDetailGpa");
+        const subjectsList = document.getElementById("majorDetailSubjectsList");
+        const subjectsEmpty = document.getElementById("majorDetailSubjectsEmpty");
+        const guidance = document.getElementById("majorDetailGuidance");
+
+        function closeMajorModal() {
+          if (!modal) return;
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          document.body.classList.remove("overflow-hidden");
+        }
+
+        function openMajorModal(trigger) {
+          if (!modal) return;
+          const majorName = String(trigger.getAttribute("data-major-name") || "");
+          const fitLabel = String(trigger.getAttribute("data-fit-label") || "Chưa đủ dữ liệu");
+          const fitPercent = String(trigger.getAttribute("data-fit-percent") || "").trim();
+          const status = String(trigger.getAttribute("data-status") || "");
+          const gpaSummary = String(trigger.getAttribute("data-gpa-summary") || "GPA môn cơ sở: -- / 4.0");
+          const sourceId = String(trigger.getAttribute("data-subject-source-id") || "");
+          const source = sourceId ? document.getElementById(sourceId) : null;
+          const subjectRows = source ? Array.from(source.querySelectorAll("[data-subject-name]")) : [];
+
+          title.textContent = majorName;
+          const badgeText = status === "ok" && fitPercent ? `${fitLabel} ${fitPercent}%` : fitLabel;
+          badge.textContent = badgeText;
+          badge.className = `inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${badgeClassByLabel[fitLabel] || badgeClassByLabel["Chưa đủ dữ liệu"]}`;
+
+          if (status === "no_data") {
+            gpa.textContent = "GPA môn cơ sở: -- / 4.0";
+            subjectsList.innerHTML = "";
+            subjectsEmpty.classList.remove("hidden");
+          } else {
+            gpa.textContent = gpaSummary;
+            subjectsList.innerHTML = "";
+            if (subjectRows.length === 0) {
+              subjectsEmpty.classList.remove("hidden");
+            } else {
+              subjectsEmpty.classList.add("hidden");
+              subjectRows.forEach(function (row) {
+                const code = String(row.getAttribute("data-subject-code") || "").trim();
+                const name = String(row.getAttribute("data-subject-name") || "");
+                const subjectGpa = String(row.getAttribute("data-subject-gpa") || "--");
+                const credits = String(row.getAttribute("data-subject-credits") || "--");
+                const title = code ? `${code} - ${name}` : name;
+                const item = document.createElement("div");
+                item.className = "flex items-center justify-between rounded-lg border border-[#eef2f6] dark:border-[#2a3038] px-3 py-2";
+                item.innerHTML = `
+                  <p class="text-sm font-medium">${title}</p>
+                  <p class="text-xs text-[#617289] dark:text-[#97a5b6]">GPA: ${subjectGpa} · ${credits} TC</p>
+                `;
+                subjectsList.appendChild(item);
+              });
+            }
+          }
+
+          guidance.textContent =
+            majorGuidanceByName[majorName] ||
+            "Ngành này phù hợp với định hướng học tập khi bạn tiếp tục cải thiện nhóm môn liên quan.";
+
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          document.body.classList.add("overflow-hidden");
+        }
+
+        document.querySelectorAll("[data-major-detail-trigger]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            openMajorModal(button);
+          });
+        });
+
+        document.querySelectorAll("[data-major-modal-close]").forEach(function (closer) {
+          closer.addEventListener("click", closeMajorModal);
+        });
+
+        if (modal) {
+          modal.addEventListener("click", function (event) {
+            if (event.target === modal) closeMajorModal();
+          });
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMajorModal();
+        });
+
+        const form = document.getElementById("majorPreferenceForm");
+        if (form) {
+          form.addEventListener("submit", function (event) {
+            const values = ["preference1", "preference2"]
+              .map((fieldId) => {
+                const field = document.getElementById(fieldId);
+                return field ? String(field.value || "").trim() : "";
+              })
+              .filter(Boolean);
+            const unique = new Set(values);
+            if (unique.size !== values.length) {
+              event.preventDefault();
+              window.alert("Nguyện vọng không được trùng nhau.");
+            }
+          });
+        }
+
+        const dismissNotice = function (noticeEl) {
+          if (!noticeEl || noticeEl.dataset.isDismissing === "1") return;
+          noticeEl.dataset.isDismissing = "1";
+          noticeEl.style.opacity = "0";
+          noticeEl.style.maxHeight = "0px";
+          noticeEl.style.marginBottom = "0px";
+          noticeEl.style.marginTop = "0px";
+          noticeEl.style.paddingTop = "0px";
+          noticeEl.style.paddingBottom = "0px";
+          window.setTimeout(function () {
+            noticeEl.remove();
+          }, 520);
+        };
+
+        document.querySelectorAll("[data-auto-dismiss]").forEach(function (noticeEl) {
+          noticeEl.style.maxHeight = noticeEl.scrollHeight + "px";
+          const delayMs = Number.parseInt(String(noticeEl.getAttribute("data-auto-dismiss") || "3200"), 10);
+          const safeDelayMs = Number.isFinite(delayMs) && delayMs > 0 ? delayMs : 3200;
+          const timerId = window.setTimeout(function () {
+            dismissNotice(noticeEl);
+          }, safeDelayMs);
+          const closeBtn = noticeEl.querySelector("[data-dismiss-notice]");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", function () {
+              window.clearTimeout(timerId);
+              dismissNotice(noticeEl);
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,4 @@
+student_code,full_name,gmail,date_of_birth,class_name,major,account_status,cumulative_gpa,earned_credits,required_credits
+20230001,Nguyen Van A,20230001@bdu.edu.vn,2005-01-15,K23-CNTT01,Cong nghe thong tin,active,3.10,75,140
+20230002,Tran Thi B,20230002@bdu.edu.vn,2005-09-21,K23-KTPM01,Ky thuat phan mem,pending,2.75,60,140
+20230003,Le Van C,20230003@bdu.edu.vn,2004-12-05,K22-HTTT01,He thong thong tin,locked,1.95,40,140

@@ -1,0 +1,45 @@
+﻿html.train-program-hydrating #trainProgramProgressCard,
+html.train-program-hydrating #trainProgramSections,
+html.train-program-hydrating #trainProgramFooterSummary,
+html.train-program-hydrating #trainProgramMetaLabel {
+  visibility: hidden;
+}
+
+#trainProgramSections[data-busy="true"] {
+  opacity: 0.75;
+}
+
+.train-program-empty {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px dashed #dbe0e6;
+  color: #617289;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.dark .train-program-empty {
+  border-color: #2d3748;
+  color: #97a5b6;
+  background: #1a202c;
+}
+
+.train-program-group {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.train-program-group + .train-program-group {
+  margin-top: 4px;
+}
+
+.train-program-group__header {
+  align-items: center;
+}
+
+.train-program-group__toggle {
+  align-self: center;
+}
+
+.train-program-group__toggle .material-icons {
+  display: block;
+}

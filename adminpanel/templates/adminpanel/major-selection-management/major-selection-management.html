@@ -1,0 +1,1354 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Xét chuyên ngành</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+  </head>
+
+  <body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200">
+    <div class="flex h-screen flex-col overflow-hidden">
+      <header class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20">
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img src="{% static 'adminpanel/images/logo_bdu3.png' %}" alt="Logo BDU" class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0" />
+            <button onclick="toggleSidebar()" class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300">
+              <span id="sidebarIcon" class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110">dock_to_left</span>
+            </button>
+          </div>
+          <img id="logoText" src="{% static 'adminpanel/images/logo_bdu4.png' %}" alt="Logo BDU" class="h-11 w-auto transition-all duration-300" />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <a href="#" class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="material-symbols-outlined">notifications</span>
+            </a>
+            <a href="{% url 'adminpanel:general' %}" class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'adminpanel:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white">{{ request.user.get_full_name|default:request.user.username }}</p>
+                </div>
+                <img class="rounded-full w-11 h-11" src="{% static 'adminpanel/images/avatar.svg' %}" alt="Avatar admin" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside id="sidebar" class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl">
+          <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:home-admin' %}">
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:training-management' %}">
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:subject-management' %}">
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal">Danh mục môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:student-management' %}">
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý sinh viên</span>
+            </a>
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:open-course-management' %}">
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold" href="{% url 'adminpanel:major-selection-management' %}">
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-semibold">Xét chuyên ngành</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:alert-management' %}">
+              <span class="material-symbols-outlined">notifications_active</span>
+              <span class="sidebar-text text-sm font-normal">Cảnh báo học tập</span>
+            </a>
+          </nav>
+        </aside>
+
+        <main class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
+          <div class="max-w-[1400px] mx-auto space-y-6">
+            <div class="fixed top-20 right-4 sm:right-6 z-[70] flex w-[min(92vw,42rem)] flex-col gap-2 pointer-events-none">
+              {% if major_selection_save_success %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300 dark:border-emerald-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>Đã lưu cấu hình đợt xét chuyên ngành.</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-emerald-600 hover:text-emerald-700 dark:text-emerald-300 dark:hover:text-emerald-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if selection_reopen_success %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>Đã mở lại đăng ký nguyện vọng chuyên ngành.</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-blue-600 hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if selection_close_success %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700 dark:bg-amber-900/20 dark:text-amber-300 dark:border-amber-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>Đã đóng đăng ký nguyện vọng chuyên ngành.</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-amber-600 hover:text-amber-700 dark:text-amber-300 dark:hover:text-amber-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if selection_error_message %}
+              <div
+                id="selectionErrorNotice"
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>{{ selection_error_message }}</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-rose-600 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if major_selection_form_errors %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    {% for error in major_selection_form_errors %}
+                    <p>{{ error }}</p>
+                    {% endfor %}
+                  </div>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-rose-600 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if review_error_message %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>{{ review_error_message }}</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-rose-600 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if auto_assign_success %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300 dark:border-indigo-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>Đã phân ngành cho {{ auto_assign_assigned }} hồ sơ.</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-indigo-600 hover:text-indigo-700 dark:text-indigo-300 dark:hover:text-indigo-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if auto_assign_error_message %}
+              <div
+                id="autoAssignErrorNotice"
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:bg-rose-900/20 dark:text-rose-300 dark:border-rose-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>{{ auto_assign_error_message }}</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-rose-600 hover:text-rose-700 dark:text-rose-300 dark:hover:text-rose-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+              {% if selection_publish_success %}
+              <div
+                data-auto-dismiss="3200"
+                class="pointer-events-auto ml-auto w-fit max-w-full rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300 dark:border-emerald-900/40 shadow-sm overflow-hidden transition-[opacity,max-height,margin,padding] duration-500 ease-out"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <span>Đã công bố kết quả xét chuyên ngành cho đợt hiện tại.</span>
+                  <button type="button" data-dismiss-notice class="inline-flex items-center justify-center rounded-md text-emerald-600 hover:text-emerald-700 dark:text-emerald-300 dark:hover:text-emerald-200" title="Đóng thông báo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+              <div class="flex flex-wrap gap-3 items-center justify-between">
+                <div>
+                  <h1 class="text-xl sm:text-2xl font-bold">Xét chuyên ngành</h1>
+                  <p class="text-sm text-[#617289] dark:text-[#97a5b6] mt-1">Thiết lập đợt xét, quản lý nguyện vọng và công bố kết quả phân ngành.</p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary text-sm font-semibold">
+                  <span class="material-symbols-outlined text-base">event</span>
+                  <span>Trạng thái: {{ current_phase_status }}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4">
+                  <div class="flex items-start justify-between mb-2">
+                    <p class="text-xs text-[#617289]">Tổng hồ sơ</p>
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300">
+                      <span class="material-symbols-outlined text-[20px]">group</span>
+                    </span>
+                  </div>
+                  <p class="text-2xl font-bold mt-1">{{ overview.total_profiles }}</p>
+                </div>
+                <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4">
+                  <div class="flex items-start justify-between mb-2">
+                    <p class="text-xs text-[#617289]">Đủ điều kiện</p>
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300">
+                      <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                    </span>
+                  </div>
+                  <p class="text-2xl font-bold mt-1 text-green-600">{{ overview.eligible_count }}</p>
+                </div>
+                <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4">
+                  <div class="flex items-start justify-between mb-2">
+                    <p class="text-xs text-[#617289]">Chưa đủ điều kiện</p>
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300">
+                      <span class="material-symbols-outlined text-[20px]">cancel</span>
+                    </span>
+                  </div>
+                  <p class="text-2xl font-bold mt-1 text-red-600">{{ overview.ineligible_count }}</p>
+                </div>
+                <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4">
+                  <div class="flex items-start justify-between mb-2">
+                    <p class="text-xs text-[#617289]">Ngành vượt chỉ tiêu</p>
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300">
+                      <span class="material-symbols-outlined text-[20px]">warning</span>
+                    </span>
+                  </div>
+                  <p class="text-2xl font-bold mt-1">{{ overview.over_quota_count }}</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+              <h2 class="text-lg font-bold mb-4">Thiết lập đợt xét</h2>
+              <form action="{% url 'adminpanel:major-selection-management' %}" method="post" class="space-y-4">
+                {% csrf_token %}
+                <div class="flex flex-wrap items-end gap-x-6 gap-y-3">
+                  <div class="w-full sm:w-[7.25rem]"><label class="block text-sm font-semibold mb-2">Năm học</label><input id="majorSelectionAcademicYearInput" type="text" name="academic_year" class="w-full px-3 py-2.5 rounded-lg border border-primary/20 bg-primary/5 text-primary text-sm font-medium" value="{{ major_selection_form_values.academic_year }}" placeholder="yyyy-yyyy" autocomplete="off" inputmode="numeric" maxlength="9" /></div>
+                  <div class="w-full sm:w-[6.5rem]">
+                    <label class="block text-sm font-semibold mb-2">Học kỳ</label>
+                    <div id="majorSelectionSemesterDropdown" class="relative">
+                    <select
+                      id="majorSelectionSemesterInput"
+                      name="semester"
+                      class="hidden"
+                    >
+                      <option value="1" {% if major_selection_form_values.semester == 1 %}selected{% endif %}>HK1</option>
+                      <option value="2" {% if major_selection_form_values.semester == 2 %}selected{% endif %}>HK2</option>
+                      <option value="3" {% if major_selection_form_values.semester == 3 %}selected{% endif %}>HK3</option>
+                    </select>
+                    <button
+                      id="majorSelectionSemesterBtn"
+                      type="button"
+                      class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                      aria-expanded="false"
+                    >
+                      <span id="majorSelectionSemesterText" class="min-w-0 truncate whitespace-nowrap text-primary">Chọn học kỳ</span>
+                      <span id="majorSelectionSemesterArrow" class="material-symbols-outlined text-[20px] transition-transform">expand_more</span>
+                    </button>
+                    <ul
+                      id="majorSelectionSemesterMenu"
+                      class="absolute left-0 mt-2 w-full rounded-2xl border border-slate-200 bg-white shadow-md text-sm hidden overflow-hidden z-50"
+                    ></ul>
+                    </div>
+                  </div>
+                  <div class="w-full sm:w-[9rem]">
+                    <label class="block text-sm font-semibold mb-2">Lớp/khóa</label>
+                    <div id="majorSelectionClassDropdown" class="relative">
+                    <select
+                      id="majorSelectionClassInput"
+                      name="class_name"
+                      class="hidden"
+                      required
+                    >
+                      <option value="">Chọn lớp/khóa</option>
+                      {% for class_name in major_selection_class_options %}
+                      <option value="{{ class_name }}" {% if major_selection_form_values.class_name == class_name %}selected{% endif %}>{{ class_name }}</option>
+                      {% endfor %}
+                    </select>
+                    <button
+                      id="majorSelectionClassBtn"
+                      type="button"
+                      class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                      aria-expanded="false"
+                    >
+                      <span id="majorSelectionClassText" class="min-w-0 truncate whitespace-nowrap text-primary">Chọn lớp/khóa</span>
+                      <span id="majorSelectionClassArrow" class="material-symbols-outlined text-[20px] transition-transform">expand_more</span>
+                    </button>
+                    <ul
+                      id="majorSelectionClassMenu"
+                      class="absolute left-0 mt-2 w-full rounded-2xl border border-slate-200 bg-white shadow-md text-sm hidden overflow-hidden z-50 max-h-64 overflow-y-auto"
+                    ></ul>
+                    </div>
+                  </div>
+                  <div class="w-full sm:w-[11.5rem] min-w-0">
+                    <label class="block text-sm font-semibold mb-2">Thời gian mở đăng ký</label>
+                    <input
+                      type="date"
+                      name="registration_open_at"
+                      value="{{ major_selection_form_values.registration_open_at }}"
+                      class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                      title="Thời gian mở đăng ký"
+                      required
+                    />
+                  </div>
+                  <div class="w-full sm:w-[11.5rem] min-w-0">
+                    <label class="block text-sm font-semibold mb-2">Thời gian đóng đăng ký</label>
+                    <input
+                      type="date"
+                      name="registration_close_at"
+                      value="{{ major_selection_form_values.registration_close_at }}"
+                      class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                      title="Thời gian đóng đăng ký"
+                      required
+                    />
+                  </div>
+                  <div class="w-full sm:w-[7.5rem]"><label class="block text-sm font-semibold mb-2">Ngưỡng GPA</label><input type="text" inputmode="decimal" name="min_gpa" class="w-full px-3 py-2.5 rounded-lg border-[#dbe0e6] dark:border-[#2a3038] dark:bg-[#111822] text-sm" value="{{ major_selection_form_values.min_gpa }}" placeholder="2.00" /></div>
+                  <div class="w-full sm:w-[7.5rem]"><label class="block text-sm font-semibold mb-2">Ngưỡng tín chỉ</label><input type="number" min="0" name="min_credits" class="w-full px-3 py-2.5 rounded-lg border-[#dbe0e6] dark:border-[#2a3038] dark:bg-[#111822] text-sm" value="{{ major_selection_form_values.min_credits }}" /></div>
+                  <div class="w-full flex flex-wrap items-end justify-end gap-3 pt-1">
+                    {% if phase_config.status_key == "open" %}
+                    <button type="submit" name="selection_action" value="close" formnovalidate class="inline-flex items-center gap-2 px-4 h-10 rounded-lg border border-amber-200 text-amber-700 dark:border-amber-900/40 dark:text-amber-300 text-sm font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">lock</span>
+                      <span>Đóng đăng ký</span>
+                    </button>
+                    {% else %}
+                    <button
+                      type="submit"
+                      name="selection_action"
+                      value="reopen"
+                      formnovalidate
+                      {% if period_reopen_locked %}disabled{% endif %}
+                      title="{% if period_reopen_locked %}{{ period_reopen_locked_reason }}{% endif %}"
+                      class="inline-flex items-center gap-2 px-4 h-10 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6] text-sm font-semibold {% if period_reopen_locked %}opacity-60 cursor-not-allowed pointer-events-none{% endif %}"
+                    >
+                      <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                      <span>Mở lại đăng ký</span>
+                    </button>
+                    {% endif %}
+                    <button
+                      type="submit"
+                      {% if period_config_locked %}disabled{% endif %}
+                      title="{% if period_config_locked %}{{ period_config_locked_reason }}{% endif %}"
+                      class="inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-primary text-white text-sm font-semibold {% if period_config_locked %}opacity-60 cursor-not-allowed{% endif %}"
+                    >
+                      <span class="material-symbols-outlined text-base">save</span>
+                      <span>Lưu cấu hình</span>
+                    </button>
+                    {% if period_config_locked and period_config_locked_reason %}
+                    <p class="w-full text-right text-xs font-medium text-amber-700 dark:text-amber-300">
+                      {{ period_config_locked_reason }}
+                    </p>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="border-t border-[#dbe0e6] dark:border-[#2a3038] pt-4">
+                  <div class="mb-3 flex items-center justify-between gap-3">
+                    <p class="text-sm font-semibold">Cấu hình chỉ tiêu từng ngành</p>
+                    <button
+                      type="button"
+                      class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]"
+                      data-collapsible-trigger="quota-config"
+                      aria-expanded="true"
+                      aria-controls="collapsibleQuotaConfig"
+                      title="Thu gọn/Mở rộng"
+                    >
+                      <span class="material-symbols-outlined text-[18px] transition-transform" data-collapsible-icon>expand_more</span>
+                    </button>
+                  </div>
+                  <div id="collapsibleQuotaConfig" data-collapsible-content>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {% for row in capacity_rows %}
+                    <div class="grid grid-cols-[minmax(0,1fr)_7rem] items-center gap-2">
+                      <label class="text-sm text-[#617289] dark:text-[#97a5b6]">{{ row.major }}</label>
+                      <input
+                        type="number"
+                        min="0"
+                        name="quota_{{ row.major_key }}"
+                        class="w-full rounded-lg border-[#dbe0e6] dark:border-[#2a3038] dark:bg-[#111822] text-sm"
+                        placeholder="0"
+                      />
+                    </div>
+                    {% endfor %}
+                  </div>
+                  </div>
+                </div>
+              </form>
+            </section>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <h2 class="text-lg font-bold">Chỉ tiêu &amp; Tình hình đăng ký</h2>
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]"
+                  data-collapsible-trigger="quota-status"
+                  aria-expanded="true"
+                  aria-controls="collapsibleQuotaStatus"
+                  title="Thu gọn/Mở rộng"
+                >
+                  <span class="material-symbols-outlined text-[18px] transition-transform" data-collapsible-icon>expand_more</span>
+                </button>
+              </div>
+              <div id="collapsibleQuotaStatus" data-collapsible-content>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[760px] text-left">
+                  <thead><tr class="border-b border-[#dbe0e6] dark:border-[#2a3038]"><th class="py-3 pr-3 text-xs uppercase text-[#617289] w-[45%]">Chuyên ngành</th><th class="py-3 px-3 text-xs uppercase text-[#617289] text-center w-[15%]">Chỉ tiêu</th><th class="py-3 px-3 text-xs uppercase text-[#617289] text-center w-[18%]">Đăng ký hiện tại</th><th class="py-3 pl-3 text-xs uppercase text-[#617289] text-center w-[22%]">Tình trạng</th></tr></thead>
+                  <tbody>
+                    {% for row in capacity_rows %}
+                    <tr class="border-b border-[#f0f2f4] dark:border-[#2a3038]"><td class="py-3 pr-3 text-sm font-medium">{{ row.major }}</td><td class="py-3 px-3 text-sm text-center">{{ row.quota }}</td><td class="py-3 px-3 text-sm text-center">{{ row.registered }}</td><td class="py-3 pl-3 text-sm text-center"><span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap {{ row.status_badge_class }}">{{ row.status_label }}</span></td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] overflow-hidden">
+                <div class="px-5 py-4 border-b border-[#dbe0e6] dark:border-[#2a3038] flex items-center justify-between gap-3">
+                  <h2 class="text-lg font-bold">Hồ sơ đăng ký</h2>
+                  <div class="flex items-center gap-3">
+                    <form action="{% url 'adminpanel:major-selection-management' %}" method="post" class="inline-flex">
+                      {% csrf_token %}
+                      <input type="hidden" name="academic_year" value="{{ major_selection_form_values.academic_year }}" />
+                      <input type="hidden" name="semester" value="{{ major_selection_form_values.semester }}" />
+                      <input type="hidden" name="class_name" value="{{ major_selection_form_values.class_name }}" />
+                      <button
+                        type="submit"
+                        name="assignment_action"
+                        value="auto_assign"
+                        class="inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-primary text-white text-sm font-semibold {% if not auto_assign_enabled %}opacity-60 cursor-not-allowed{% endif %}"
+                        {% if not auto_assign_enabled %}disabled title="{{ auto_assign_disabled_title }}"{% endif %}
+                      >
+                        <span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                        <span>Phân ngành</span>
+                      </button>
+                    </form>
+                    <form action="{% url 'adminpanel:major-selection-management' %}" method="post" class="inline-flex">
+                      {% csrf_token %}
+                      <input type="hidden" name="academic_year" value="{{ major_selection_form_values.academic_year }}" />
+                      <input type="hidden" name="semester" value="{{ major_selection_form_values.semester }}" />
+                      <input type="hidden" name="class_name" value="{{ major_selection_form_values.class_name }}" />
+                      <button
+                        type="submit"
+                        name="selection_action"
+                        value="publish"
+                        class="inline-flex items-center gap-2 h-9 px-3 rounded-lg bg-emerald-600 text-white text-sm font-semibold {% if not publish_results_enabled %}opacity-60 cursor-not-allowed{% endif %}"
+                        {% if not publish_results_enabled %}disabled title="{{ publish_results_disabled_title }}"{% endif %}
+                      >
+                        <span class="material-symbols-outlined text-[18px]">campaign</span>
+                        <span>Công bố kết quả</span>
+                      </button>
+                    </form>
+                    <div class="inline-flex items-center p-1 rounded-lg bg-[#f3f5fa] dark:bg-[#242f3d]">
+                      {% for tab in registration_profile_tabs %}
+                      <a href="?academic_year={{ major_selection_form_values.academic_year|urlencode }}&semester={{ major_selection_form_values.semester }}&class_name={{ major_selection_form_values.class_name|urlencode }}&registration_tab={{ tab.key }}" data-registration-tab-link data-registration-tab-key="{{ tab.key }}" class="px-3 h-8 rounded-md text-sm font-semibold inline-flex items-center {% if tab.is_active %}bg-white dark:bg-[#1a222c] text-primary{% else %}text-[#617289] dark:text-[#97a5b6]{% endif %}">
+                        {{ tab.label }}
+                      </a>
+                      {% endfor %}
+                    </div>
+                    <button
+                      type="button"
+                      class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]"
+                      data-collapsible-trigger="registration-profiles"
+                      aria-expanded="true"
+                      aria-controls="collapsibleRegistrationProfiles"
+                      title="Thu gọn/Mở rộng"
+                    >
+                      <span class="material-symbols-outlined text-[18px] transition-transform" data-collapsible-icon>expand_more</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="collapsibleRegistrationProfiles" data-collapsible-content>
+                <div id="majorRegistrationTableScroll" class="overflow-x-auto pb-1">
+                  <table class="w-full min-w-[1280px] text-left">
+                    <thead class="bg-[#f7f9fc] dark:bg-[#202a37]">
+                      <tr class="border-b border-[#dbe0e6] dark:border-[#2a3038]">
+                        <th class="py-3 px-5 text-xs uppercase tracking-wide text-[#617289] whitespace-nowrap">MSSV</th>
+                        <th class="py-3 px-3 text-xs uppercase tracking-wide text-[#617289] whitespace-nowrap">Họ và tên</th>
+                        <th class="py-3 px-3 text-xs uppercase tracking-wide text-[#617289] text-center whitespace-nowrap min-w-[100px]">Điểm GPA</th>
+                        <th class="py-3 px-3 text-xs uppercase tracking-wide text-[#617289] whitespace-nowrap">Nguyện vọng 1</th>
+                        <th class="py-3 px-3 text-xs uppercase tracking-wide text-[#617289] whitespace-nowrap">Nguyện vọng 2</th>
+                        <th class="py-3 px-3 text-xs uppercase tracking-wide text-[#617289] whitespace-nowrap">Trạng thái</th>
+                        <th class="py-3 px-5 text-xs uppercase tracking-wide text-[#617289] text-center whitespace-nowrap">Hành động</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in registration_rows %}
+                      <tr class="border-b border-[#f0f2f4] dark:border-[#2a3038]">
+                        <td class="py-4 px-5 text-sm font-semibold whitespace-nowrap">{{ row.student_code }}</td>
+                        <td class="py-4 px-3 text-sm font-semibold whitespace-nowrap">{{ row.full_name }}</td>
+                        <td class="py-4 px-3 text-center">
+                          <span class="inline-flex items-center rounded-md px-2 py-1 text-sm font-bold {{ row.gpa_badge_class }}">{{ row.gpa }}</span>
+                        </td>
+                        <td class="py-4 px-3 text-sm whitespace-nowrap">{{ row.nv1 }}</td>
+                        <td class="py-4 px-3 text-sm whitespace-nowrap">{{ row.nv2 }}</td>
+                        <td class="py-4 px-3 text-sm">
+                          <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap {{ row.review_status_badge_class }}">
+                            <span class="leading-none">{{ row.review_status_label }}</span>
+                          </span>
+                        </td>
+                        <td class="py-4 px-5 text-center">
+                          <form action="{% url 'adminpanel:major-selection-management' %}" method="post" class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                            {% csrf_token %}
+                            <input type="hidden" name="academic_year" value="{{ major_selection_form_values.academic_year }}" />
+                            <input type="hidden" name="semester" value="{{ major_selection_form_values.semester }}" />
+                            <input type="hidden" name="class_name" value="{{ major_selection_form_values.class_name }}" />
+                            <input type="hidden" name="student_id" value="{{ row.student_id }}" />
+                            <button type="submit" name="review_action" value="mark_pending" class="inline-flex items-center justify-center h-8 px-2 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-xs font-semibold text-[#617289] dark:text-[#97a5b6] hover:bg-[#f7f9fc] dark:hover:bg-[#202a37] disabled:opacity-60 disabled:cursor-not-allowed" {% if is_results_published %}disabled title="Đợt xét đã công bố kết quả"{% endif %}>
+                              Chờ duyệt
+                            </button>
+                            <button type="submit" name="review_action" value="mark_approved" class="inline-flex items-center justify-center h-8 px-2 rounded-md border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 dark:border-emerald-900/40 dark:text-emerald-300 dark:hover:bg-emerald-900/20 disabled:opacity-60 disabled:cursor-not-allowed" {% if is_results_published %}disabled title="Đợt xét đã công bố kết quả"{% endif %}>
+                              Duyệt
+                            </button>
+                            <button type="submit" name="review_action" value="mark_rejected" class="inline-flex items-center justify-center h-8 px-2 rounded-md border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-50 dark:border-rose-900/40 dark:text-rose-300 dark:hover:bg-rose-900/20 disabled:opacity-60 disabled:cursor-not-allowed" {% if is_results_published %}disabled title="Đợt xét đã công bố kết quả"{% endif %}>
+                              Từ chối
+                            </button>
+                          </form>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                  <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                    Hiển thị {{ registration_pagination.start_index }} - {{ registration_pagination.end_index }} trong tổng số {{ registration_pagination.total }} hồ sơ
+                  </p>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]">
+                      <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                    </button>
+                    {% for page_num in registration_pagination.pages %}
+                    <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-sm font-semibold {% if page_num == registration_pagination.current_page %}bg-primary text-white border-primary{% else %}text-[#617289] dark:text-[#97a5b6]{% endif %}">
+                      {{ page_num }}
+                    </button>
+                    {% endfor %}
+                    <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]">
+                      <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-5 sm:p-6">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <h2 class="text-lg font-bold">Kết quả xét</h2>
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]"
+                  data-collapsible-trigger="selection-results"
+                  aria-expanded="true"
+                  aria-controls="collapsibleSelectionResults"
+                  title="Thu gọn/Mở rộng"
+                >
+                  <span class="material-symbols-outlined text-[18px] transition-transform" data-collapsible-icon>expand_more</span>
+                </button>
+              </div>
+              <div id="collapsibleSelectionResults" data-collapsible-content>
+              {% if has_real_selection_results %}
+              <p class="text-xs text-[#617289] dark:text-[#97a5b6] mb-4">
+                Bảng kết quả xét chuyên ngành từ dữ liệu đã duyệt của đợt hiện tại.
+              </p>
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[960px] text-left">
+                  <thead><tr class="border-b border-[#dbe0e6] dark:border-[#2a3038]"><th class="py-3 pr-3 text-xs uppercase text-[#617289]">MSSV</th><th class="py-3 px-3 text-xs uppercase text-[#617289]">Họ tên</th><th class="py-3 px-3 text-xs uppercase text-[#617289]">Chuyên ngành đậu</th><th class="py-3 px-3 text-xs uppercase text-[#617289] text-center">Theo nguyện vọng</th><th class="py-3 px-3 text-xs uppercase text-[#617289] text-center">Xếp hạng ngành</th><th class="py-3 pl-3 text-xs uppercase text-[#617289]">Trạng thái công bố</th></tr></thead>
+                  <tbody>
+                    {% for row in selection_result_rows %}
+                    <tr class="border-b border-[#f0f2f4] dark:border-[#2a3038]"><td class="py-3 pr-3 text-sm">{{ row.student_code }}</td><td class="py-3 px-3 text-sm">{{ row.full_name }}</td><td class="py-3 px-3 text-sm">{{ row.assigned_major }}</td><td class="py-3 px-3 text-sm text-center">{{ row.assigned_preference }}</td><td class="py-3 px-3 text-sm text-center">{{ row.rank_in_major }}</td><td class="py-3 pl-3 text-sm">{% if is_results_published %}Đã công bố{% else %}Chưa công bố{% endif %}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                  Hiển thị {{ selection_results_pagination.start_index }} - {{ selection_results_pagination.end_index }} trong tổng số {{ selection_results_pagination.total }} kết quả xét
+                </p>
+                <div class="flex items-center gap-1.5">
+                  {% if selection_results_pagination.has_previous %}
+                  <a href="?academic_year={{ major_selection_form_values.academic_year|urlencode }}&semester={{ major_selection_form_values.semester }}&class_name={{ major_selection_form_values.class_name|urlencode }}&registration_tab={{ registration_active_tab|urlencode }}&selection_page={{ selection_results_pagination.previous_page }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]">
+                    <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                  </a>
+                  {% else %}
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-slate-300 dark:text-slate-600 cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                  </span>
+                  {% endif %}
+                  {% for item in selection_results_pagination.page_items %}
+                  {% if item == "..." %}
+                  <span class="inline-flex items-center justify-center w-8 h-8 text-sm font-semibold text-[#97a5b6]">...</span>
+                  {% elif item == selection_results_pagination.current_page %}
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-primary bg-primary text-white text-sm font-semibold">{{ item }}</span>
+                  {% else %}
+                  <a href="?academic_year={{ major_selection_form_values.academic_year|urlencode }}&semester={{ major_selection_form_values.semester }}&class_name={{ major_selection_form_values.class_name|urlencode }}&registration_tab={{ registration_active_tab|urlencode }}&selection_page={{ item }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-sm font-semibold text-[#617289] dark:text-[#97a5b6]">
+                    {{ item }}
+                  </a>
+                  {% endif %}
+                  {% endfor %}
+                  {% if selection_results_pagination.has_next %}
+                  <a href="?academic_year={{ major_selection_form_values.academic_year|urlencode }}&semester={{ major_selection_form_values.semester }}&class_name={{ major_selection_form_values.class_name|urlencode }}&registration_tab={{ registration_active_tab|urlencode }}&selection_page={{ selection_results_pagination.next_page }}" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-[#617289] dark:text-[#97a5b6]">
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </a>
+                  {% else %}
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#dbe0e6] dark:border-[#2a3038] text-slate-300 dark:text-slate-600 cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </span>
+                  {% endif %}
+                </div>
+              </div>
+              {% else %}
+              <div class="rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] p-4 text-sm text-[#617289] dark:text-[#97a5b6]">
+                Chưa có kết quả xét chuyên ngành cho đợt hiện tại.
+              </div>
+              {% endif %}
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <script>
+      (function () {
+        const pageKey = "adminpanel.major-selection-management";
+        const formStateKey = `${pageKey}.form-state`;
+        const scrollStateKey = `${pageKey}.scroll-state`;
+
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+
+        const getNavigationType = () => {
+          try {
+            const navEntries = performance.getEntriesByType("navigation");
+            if (navEntries && navEntries.length > 0) {
+              return String(navEntries[0].type || "");
+            }
+          } catch (error) {}
+          try {
+            if (performance && performance.navigation) {
+              if (performance.navigation.type === 1) return "reload";
+            }
+          } catch (error) {}
+          return "";
+        };
+
+        const navigationType = getNavigationType();
+        const isReloadNavigation = navigationType === "reload";
+        const isBackForwardNavigation = navigationType === "back_forward";
+        const isSamePageReferrer = (() => {
+          try {
+            if (!document.referrer) return false;
+            const refUrl = new URL(document.referrer);
+            return refUrl.origin === window.location.origin && refUrl.pathname === window.location.pathname;
+          } catch (error) {
+            return false;
+          }
+        })();
+        const shouldRestoreScroll = isReloadNavigation || isBackForwardNavigation || isSamePageReferrer;
+        const scrollContainer =
+          document.querySelector("main.flex-1.min-w-0.overflow-y-auto") || document.querySelector("main");
+        const registrationTableScroll = document.getElementById("majorRegistrationTableScroll");
+
+        const fields = Array.from(
+          document.querySelectorAll(
+            'main input[name]:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]), main select[name], main textarea[name]'
+          )
+        ).filter((field) => {
+          const fieldName = String(field.name || "").trim();
+          return fieldName && fieldName !== "csrfmiddlewaretoken";
+        });
+
+        const saveFieldState = () => {
+          const snapshot = {};
+          fields.forEach((field) => {
+            if (field.type === "checkbox" || field.type === "radio") {
+              snapshot[field.name] = Boolean(field.checked);
+            } else {
+              snapshot[field.name] = field.value;
+            }
+          });
+          try {
+            sessionStorage.setItem(formStateKey, JSON.stringify(snapshot));
+          } catch (error) {}
+        };
+
+        const restoreFieldState = () => {
+          if (!(isReloadNavigation || isBackForwardNavigation || isSamePageReferrer)) return;
+          let raw = "";
+          try {
+            raw = sessionStorage.getItem(formStateKey) || "";
+          } catch (error) {
+            raw = "";
+          }
+          if (!raw) return;
+
+          let snapshot = null;
+          try {
+            snapshot = JSON.parse(raw);
+          } catch (error) {
+            snapshot = null;
+          }
+          if (!snapshot || typeof snapshot !== "object") return;
+
+          fields.forEach((field) => {
+            if (!Object.prototype.hasOwnProperty.call(snapshot, field.name)) return;
+            if (field.type === "checkbox" || field.type === "radio") {
+              field.checked = Boolean(snapshot[field.name]);
+            } else {
+              field.value = String(snapshot[field.name] ?? "");
+            }
+          });
+        };
+
+        const saveScrollPosition = () => {
+          if (!scrollContainer) return;
+          const top = Number(scrollContainer.scrollTop || 0);
+          const tableLeft = Number(registrationTableScroll ? registrationTableScroll.scrollLeft || 0 : 0);
+          try {
+            sessionStorage.setItem(
+              scrollStateKey,
+              JSON.stringify({
+                path: window.location.pathname,
+                top,
+                table_left: tableLeft,
+              })
+            );
+          } catch (error) {}
+        };
+
+        const restoreScrollPosition = () => {
+          if (!shouldRestoreScroll || !scrollContainer) return;
+          let rawState = "";
+          try {
+            rawState = sessionStorage.getItem(scrollStateKey) || "";
+          } catch (error) {
+            rawState = "";
+          }
+          if (!rawState) return;
+          let state = null;
+          try {
+            state = JSON.parse(rawState);
+          } catch (error) {
+            state = null;
+          }
+          if (!state || String(state.path || "") !== window.location.pathname) return;
+          const top = Number.parseInt(String(state.top ?? ""), 10);
+          if (Number.isNaN(top) || top < 0) return;
+          const tableLeft = Number.parseInt(String(state.table_left ?? ""), 10);
+          window.requestAnimationFrame(() => {
+            scrollContainer.scrollTop = top;
+            if (registrationTableScroll && !Number.isNaN(tableLeft) && tableLeft >= 0) {
+              registrationTableScroll.scrollLeft = tableLeft;
+            }
+            window.requestAnimationFrame(() => {
+              scrollContainer.scrollTop = top;
+              if (registrationTableScroll && !Number.isNaN(tableLeft) && tableLeft >= 0) {
+                registrationTableScroll.scrollLeft = tableLeft;
+              }
+            });
+          });
+        };
+
+        const initAcademicYearMask = () => {
+          const yearInput = document.getElementById("majorSelectionAcademicYearInput");
+          if (!yearInput) return;
+
+          const slotPositions = [0, 1, 2, 3, 5, 6, 7, 8];
+          const maskFromDigits = (digits) => {
+            const safe = String(digits || "").replace(/\D/g, "").slice(0, 8);
+            const first = safe.slice(0, 4);
+            const second = safe.slice(4, 8);
+            return `${first}${"yyyy".slice(first.length)}-${second}${"yyyy".slice(second.length)}`;
+          };
+          const readDigits = () => String(yearInput.value || "").replace(/\D/g, "").slice(0, 8);
+          const toDigitIndexFromCaret = (caretPos) => {
+            const pos = Number.isFinite(caretPos) ? caretPos : 0;
+            let best = 0;
+            let minDiff = Number.MAX_SAFE_INTEGER;
+            slotPositions.forEach((slot, index) => {
+              const diff = Math.abs(slot - pos);
+              if (diff < minDiff) {
+                minDiff = diff;
+                best = index;
+              }
+            });
+            return best;
+          };
+          const setCaretByDigitIndex = (digitIndex) => {
+            const clamped = Math.max(0, Math.min(7, Number(digitIndex || 0)));
+            const pos = slotPositions[clamped];
+            window.requestAnimationFrame(() => {
+              yearInput.setSelectionRange(pos, pos + 1);
+            });
+          };
+          const syncYearValue = (nextDigits, nextCaretDigitIndex) => {
+            const safeDigits = String(nextDigits || "").replace(/\D/g, "").slice(0, 8);
+            yearInput.value = maskFromDigits(safeDigits);
+            if (typeof nextCaretDigitIndex === "number") {
+              setCaretByDigitIndex(nextCaretDigitIndex);
+            }
+          };
+          const jumpToSecondYear = () => setCaretByDigitIndex(4);
+
+          if (!readDigits()) {
+            yearInput.value = "yyyy-yyyy";
+          } else {
+            yearInput.value = maskFromDigits(readDigits());
+          }
+
+          yearInput.addEventListener("focus", () => {
+            if (!readDigits()) {
+              yearInput.value = "yyyy-yyyy";
+              setCaretByDigitIndex(0);
+            }
+          });
+
+          yearInput.addEventListener("click", () => {
+            const start = Number(yearInput.selectionStart || 0);
+            setCaretByDigitIndex(toDigitIndexFromCaret(start));
+          });
+
+          yearInput.addEventListener("paste", (event) => {
+            event.preventDefault();
+            const pasted = String(event.clipboardData?.getData("text") || "");
+            const start = Number(yearInput.selectionStart || 0);
+            const insertIndex = toDigitIndexFromCaret(start);
+            const currentDigits = readDigits().split("");
+            const incomingDigits = pasted.replace(/\D/g, "").slice(0, 8).split("");
+            if (!incomingDigits.length) return;
+            let writeIndex = insertIndex;
+            incomingDigits.forEach((digit) => {
+              if (writeIndex > 7) return;
+              currentDigits[writeIndex] = digit;
+              writeIndex += 1;
+            });
+            syncYearValue(currentDigits.join(""), Math.min(writeIndex, 7));
+          });
+
+          yearInput.addEventListener("keydown", (event) => {
+            const key = event.key;
+            const start = Number(yearInput.selectionStart || 0);
+            const currentIndex = toDigitIndexFromCaret(start);
+            const digits = readDigits().split("");
+
+            if ((event.ctrlKey || event.metaKey) && ["a", "c", "v", "x"].includes(String(key).toLowerCase())) return;
+
+            if ((key === "Tab" || key === "Enter") && readDigits().slice(0, 4).length === 4 && currentIndex < 4) {
+              event.preventDefault();
+              jumpToSecondYear();
+              return;
+            }
+
+            if (key === "ArrowLeft") {
+              event.preventDefault();
+              setCaretByDigitIndex(Math.max(0, currentIndex - 1));
+              return;
+            }
+            if (key === "ArrowRight") {
+              event.preventDefault();
+              setCaretByDigitIndex(Math.min(7, currentIndex + 1));
+              return;
+            }
+            if (key === "Home") {
+              event.preventDefault();
+              setCaretByDigitIndex(0);
+              return;
+            }
+            if (key === "End") {
+              event.preventDefault();
+              setCaretByDigitIndex(7);
+              return;
+            }
+
+            if (key === "Backspace") {
+              event.preventDefault();
+              const targetIndex = Math.max(0, currentIndex - 1);
+              digits.splice(targetIndex, 1);
+              syncYearValue(digits.join(""), targetIndex);
+              return;
+            }
+            if (key === "Delete") {
+              event.preventDefault();
+              digits.splice(currentIndex, 1);
+              syncYearValue(digits.join(""), currentIndex);
+              return;
+            }
+
+            if (/^\d$/.test(key)) {
+              event.preventDefault();
+              const nextDigits = digits;
+              if (currentIndex >= nextDigits.length) {
+                nextDigits.push(key);
+              } else {
+                nextDigits[currentIndex] = key;
+              }
+              const nextIndex = Math.min(7, currentIndex + 1);
+              syncYearValue(nextDigits.join(""), nextIndex);
+              return;
+            }
+
+            if (["-", " ", "_", "."].includes(key)) {
+              event.preventDefault();
+              return;
+            }
+
+            if (key.length === 1) {
+              event.preventDefault();
+            }
+          });
+
+          const bindFormSubmitValidation = () => {
+            const formEl = yearInput.closest("form");
+            if (!formEl) return;
+            formEl.addEventListener("submit", (event) => {
+              const digits = readDigits();
+              if (digits.length < 8) {
+                event.preventDefault();
+                yearInput.setCustomValidity("Vui lòng nhập đủ năm học theo định dạng YYYY-YYYY.");
+                yearInput.reportValidity();
+                return;
+              }
+              const startYear = Number.parseInt(digits.slice(0, 4), 10);
+              const endYear = Number.parseInt(digits.slice(4, 8), 10);
+              if (!Number.isFinite(startYear) || !Number.isFinite(endYear) || endYear !== startYear + 1) {
+                event.preventDefault();
+                yearInput.setCustomValidity("Năm sau phải bằng năm trước cộng 1.");
+                yearInput.reportValidity();
+                return;
+              }
+              yearInput.value = `${digits.slice(0, 4)}-${digits.slice(4, 8)}`;
+              yearInput.setCustomValidity("");
+            });
+          };
+
+          yearInput.addEventListener("input", () => {
+            yearInput.setCustomValidity("");
+            const caret = Number(yearInput.selectionStart || 0);
+            syncYearValue(readDigits(), toDigitIndexFromCaret(caret));
+          });
+
+          bindFormSubmitValidation();
+        };
+
+        restoreFieldState();
+        restoreScrollPosition();
+        initAcademicYearMask();
+
+        fields.forEach((field) => {
+          field.addEventListener("input", saveFieldState);
+          field.addEventListener("change", saveFieldState);
+        });
+        if (scrollContainer) {
+          scrollContainer.addEventListener("scroll", saveScrollPosition, { passive: true });
+        }
+        if (registrationTableScroll) {
+          registrationTableScroll.addEventListener("scroll", saveScrollPosition, { passive: true });
+        }
+        window.addEventListener("beforeunload", () => {
+          saveFieldState();
+          saveScrollPosition();
+        });
+        window.addEventListener("pagehide", saveScrollPosition);
+
+        const dismissNotice = (noticeEl) => {
+          if (!noticeEl || noticeEl.dataset.isDismissing === "1") return;
+          noticeEl.dataset.isDismissing = "1";
+          noticeEl.style.opacity = "0";
+          noticeEl.style.maxHeight = "0px";
+          noticeEl.style.marginBottom = "0px";
+          noticeEl.style.marginTop = "0px";
+          noticeEl.style.paddingTop = "0px";
+          noticeEl.style.paddingBottom = "0px";
+          window.setTimeout(() => {
+            noticeEl.classList.add("hidden");
+          }, 520);
+        };
+
+        document.querySelectorAll("[data-auto-dismiss]").forEach((noticeEl) => {
+          const delayMs = Number.parseInt(String(noticeEl.dataset.autoDismiss || "3200"), 10);
+          const safeDelayMs = Number.isFinite(delayMs) && delayMs > 0 ? delayMs : 3200;
+          noticeEl.style.maxHeight = `${noticeEl.scrollHeight}px`;
+          const timerId = window.setTimeout(() => dismissNotice(noticeEl), safeDelayMs);
+
+          const closeBtn = noticeEl.querySelector("[data-dismiss-notice]");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+              window.clearTimeout(timerId);
+              dismissNotice(noticeEl);
+            });
+          }
+        });
+
+        document.querySelectorAll("[data-collapsible-trigger]").forEach((triggerEl) => {
+          const targetId = String(triggerEl.getAttribute("aria-controls") || "").trim();
+          if (!targetId) return;
+          const contentEl = document.getElementById(targetId);
+          if (!contentEl) return;
+          const iconEl = triggerEl.querySelector("[data-collapsible-icon]");
+          const syncState = (expanded) => {
+            triggerEl.setAttribute("aria-expanded", expanded ? "true" : "false");
+            contentEl.classList.toggle("hidden", !expanded);
+            if (iconEl) {
+              iconEl.classList.toggle("rotate-180", expanded);
+            }
+          };
+          syncState(true);
+          triggerEl.addEventListener("click", () => {
+            const isExpanded = String(triggerEl.getAttribute("aria-expanded")) === "true";
+            syncState(!isExpanded);
+          });
+        });
+
+        const initCustomSelect = ({ selectId, buttonId, textId, arrowId, menuId, placeholder = "Chọn" }) => {
+          const selectEl = document.getElementById(selectId);
+          const buttonEl = document.getElementById(buttonId);
+          const textEl = document.getElementById(textId);
+          const arrowEl = document.getElementById(arrowId);
+          const menuEl = document.getElementById(menuId);
+          if (!selectEl || !buttonEl || !textEl || !arrowEl || !menuEl) return null;
+
+          const closeMenu = () => {
+            menuEl.classList.add("hidden");
+            arrowEl.classList.remove("rotate-180");
+            buttonEl.setAttribute("aria-expanded", "false");
+          };
+
+          const updateLabel = () => {
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            const selectedText = selectedOption ? String(selectedOption.textContent || "").trim() : "";
+            textEl.textContent = selectedText || placeholder;
+            if (selectedText) {
+              textEl.classList.add("text-primary");
+              textEl.classList.remove("text-[#617289]");
+            } else {
+              textEl.classList.add("text-[#617289]");
+              textEl.classList.remove("text-primary");
+            }
+          };
+
+          const renderMenu = () => {
+            menuEl.innerHTML = "";
+            Array.from(selectEl.options).forEach((option) => {
+              const optionButton = document.createElement("button");
+              optionButton.type = "button";
+              optionButton.className =
+                "flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm hover:bg-slate-50 transition";
+              if (option.selected) {
+                optionButton.classList.add("bg-primary/5", "text-primary", "font-semibold");
+              } else {
+                optionButton.classList.add("text-[#111418]");
+              }
+              optionButton.textContent = String(option.textContent || "").trim();
+              optionButton.addEventListener("click", () => {
+                selectEl.value = option.value;
+                Array.from(selectEl.options).forEach((opt) => {
+                  opt.selected = opt.value === option.value;
+                });
+                selectEl.dispatchEvent(new Event("input", { bubbles: true }));
+                selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+                updateLabel();
+                renderMenu();
+                closeMenu();
+              });
+              menuEl.appendChild(optionButton);
+            });
+          };
+
+          buttonEl.addEventListener("click", (event) => {
+            event.preventDefault();
+            const isHidden = menuEl.classList.contains("hidden");
+            document.querySelectorAll("#majorSelectionSemesterMenu, #majorSelectionClassMenu").forEach((el) => {
+              if (el !== menuEl) el.classList.add("hidden");
+            });
+            document.querySelectorAll("#majorSelectionSemesterArrow, #majorSelectionClassArrow").forEach((el) => {
+              if (el !== arrowEl) el.classList.remove("rotate-180");
+            });
+            if (isHidden) {
+              menuEl.classList.remove("hidden");
+              arrowEl.classList.add("rotate-180");
+              buttonEl.setAttribute("aria-expanded", "true");
+            } else {
+              closeMenu();
+            }
+          });
+
+          selectEl.addEventListener("change", () => {
+            updateLabel();
+            renderMenu();
+          });
+
+          updateLabel();
+          renderMenu();
+          return { closeMenu };
+        };
+
+        const semesterDropdown = initCustomSelect({
+          selectId: "majorSelectionSemesterInput",
+          buttonId: "majorSelectionSemesterBtn",
+          textId: "majorSelectionSemesterText",
+          arrowId: "majorSelectionSemesterArrow",
+          menuId: "majorSelectionSemesterMenu",
+          placeholder: "Chọn học kỳ",
+        });
+        const classDropdown = initCustomSelect({
+          selectId: "majorSelectionClassInput",
+          buttonId: "majorSelectionClassBtn",
+          textId: "majorSelectionClassText",
+          arrowId: "majorSelectionClassArrow",
+          menuId: "majorSelectionClassMenu",
+          placeholder: "Chọn lớp/khóa",
+        });
+
+        const buildNormalizedScope = () => {
+          const yearInput = document.getElementById("majorSelectionAcademicYearInput");
+          const semesterInput = document.getElementById("majorSelectionSemesterInput");
+          const classInput = document.getElementById("majorSelectionClassInput");
+          const rawYear = String(yearInput ? yearInput.value : "").trim();
+          const yearDigits = rawYear.replace(/\D/g, "").slice(0, 8);
+          const normalizedYear =
+            yearDigits.length === 8 ? `${yearDigits.slice(0, 4)}-${yearDigits.slice(4, 8)}` : rawYear;
+          const normalizedSemester = String(semesterInput ? semesterInput.value : "").trim();
+          const normalizedClass = String(classInput ? classInput.value : "").trim().toUpperCase();
+          return {
+            academicYear: normalizedYear,
+            semester: normalizedSemester,
+            className: normalizedClass,
+          };
+        };
+
+        const navigateWithCurrentScope = () => {
+          const scope = buildNormalizedScope();
+          if (!scope.academicYear || !scope.semester || !scope.className) return;
+          const url = new URL(window.location.href);
+          url.searchParams.set("academic_year", scope.academicYear);
+          url.searchParams.set("semester", scope.semester);
+          url.searchParams.set("class_name", scope.className);
+          const currentTab = String(url.searchParams.get("registration_tab") || "").trim().toLowerCase();
+          if (["all", "pending", "approved", "assigned"].includes(currentTab)) {
+            url.searchParams.set("registration_tab", currentTab);
+          } else {
+            url.searchParams.delete("registration_tab");
+          }
+          [
+            "saved",
+            "selection_preview",
+            "selection_run",
+            "selection_published",
+            "selection_reopened",
+            "selection_closed",
+            "selection_error",
+            "review_error",
+            "auto_assign",
+            "auto_assign_error",
+            "auto_assign_assigned",
+            "auto_assign_unassigned",
+            "selection_page",
+          ].forEach((key) => url.searchParams.delete(key));
+          if (url.toString() !== window.location.href) {
+            window.location.assign(url.toString());
+          }
+        };
+
+        const syncScopedStateToActions = () => {
+          const scope = buildNormalizedScope();
+          const normalizedYear = scope.academicYear;
+          const normalizedSemester = scope.semester;
+          const normalizedClass = scope.className;
+
+          document.querySelectorAll('form input[type="hidden"][name="academic_year"]').forEach((node) => {
+            node.value = normalizedYear;
+          });
+          document.querySelectorAll('form input[type="hidden"][name="semester"]').forEach((node) => {
+            node.value = normalizedSemester;
+          });
+          document.querySelectorAll('form input[type="hidden"][name="class_name"]').forEach((node) => {
+            node.value = normalizedClass;
+          });
+
+          document.querySelectorAll('a[href*="academic_year="], a[href*="registration_tab="], a[href*="selection_page="]').forEach((anchor) => {
+            const href = String(anchor.getAttribute("href") || "").trim();
+            if (!href || href.startsWith("#")) return;
+            try {
+              const url = new URL(href, window.location.origin);
+              url.searchParams.set("academic_year", normalizedYear);
+              url.searchParams.set("semester", normalizedSemester);
+              url.searchParams.set("class_name", normalizedClass);
+              anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
+            } catch (error) {}
+          });
+        };
+
+        document.addEventListener("click", (event) => {
+          syncScopedStateToActions();
+          const semesterWrap = document.getElementById("majorSelectionSemesterDropdown");
+          const classWrap = document.getElementById("majorSelectionClassDropdown");
+          if (semesterWrap && !semesterWrap.contains(event.target) && semesterDropdown) {
+            semesterDropdown.closeMenu();
+          }
+          if (classWrap && !classWrap.contains(event.target) && classDropdown) {
+            classDropdown.closeMenu();
+          }
+        });
+
+        document.addEventListener(
+          "submit",
+          () => {
+            syncScopedStateToActions();
+          },
+          true
+        );
+
+        ["input", "change"].forEach((evtName) => {
+          const yearInput = document.getElementById("majorSelectionAcademicYearInput");
+          const semesterInput = document.getElementById("majorSelectionSemesterInput");
+          const classInput = document.getElementById("majorSelectionClassInput");
+          if (yearInput) yearInput.addEventListener(evtName, syncScopedStateToActions);
+          if (semesterInput) semesterInput.addEventListener(evtName, syncScopedStateToActions);
+          if (classInput) classInput.addEventListener(evtName, syncScopedStateToActions);
+        });
+        const yearInput = document.getElementById("majorSelectionAcademicYearInput");
+        const semesterInput = document.getElementById("majorSelectionSemesterInput");
+        const classInput = document.getElementById("majorSelectionClassInput");
+        if (semesterInput) {
+          semesterInput.addEventListener("change", navigateWithCurrentScope);
+        }
+        if (classInput) {
+          classInput.addEventListener("change", navigateWithCurrentScope);
+        }
+        if (yearInput) {
+          yearInput.addEventListener("blur", navigateWithCurrentScope);
+          yearInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              navigateWithCurrentScope();
+            }
+          });
+        }
+        syncScopedStateToActions();
+
+        document.querySelectorAll("[data-registration-tab-link]").forEach((tabAnchor) => {
+          tabAnchor.addEventListener("click", (event) => {
+            event.preventDefault();
+            const targetTab = String(tabAnchor.dataset.registrationTabKey || "").trim().toLowerCase();
+            if (!["all", "pending", "approved", "assigned"].includes(targetTab)) return;
+            const scope = buildNormalizedScope();
+            if (!scope.academicYear || !scope.semester || !scope.className) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set("academic_year", scope.academicYear);
+            url.searchParams.set("semester", scope.semester);
+            url.searchParams.set("class_name", scope.className);
+            url.searchParams.set("registration_tab", targetTab);
+            // Đổi tab thì luôn quay về trang đầu của bảng kết quả xét để tránh lệch ngữ cảnh phân trang.
+            url.searchParams.delete("selection_page");
+            [
+              "saved",
+              "selection_preview",
+              "selection_run",
+              "selection_published",
+              "selection_reopened",
+              "selection_closed",
+              "selection_error",
+              "review_error",
+              "auto_assign",
+              "auto_assign_error",
+              "auto_assign_assigned",
+              "auto_assign_unassigned",
+            ].forEach((key) => url.searchParams.delete(key));
+            window.location.assign(url.toString());
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

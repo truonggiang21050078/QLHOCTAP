@@ -1,0 +1,1094 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Quản lý lịch học</title>
+    <script>
+      (function () {
+        document.documentElement.classList.add("schedule-hydrating");
+        try {
+          if (localStorage.getItem("sidebarState") === "collapsed") {
+            document.documentElement.classList.add("sidebar-preload-collapsed");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <!-- css (cá nhân schedule-management.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/schedule-management/schedule-management.css' %}"
+    />
+  </head>
+
+  <body
+    data-schedule-dashboard-api="{% url 'adminpanel:schedule-dashboard-api' %}"
+    data-schedule-session-save-api="{% url 'adminpanel:schedule-session-save-api' %}"
+    data-schedule-session-history-api="{% url 'adminpanel:schedule-session-history-api' %}"
+    data-schedule-publication-api="{% url 'adminpanel:schedule-publication-api' %}"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 min-w-0 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-semibold"
+                >Quản lý lịch học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <!-- Page Header & Filters -->
+          <div class="flex flex-col lg:flex-row justify-between gap-6 mb-8">
+            <div class="flex flex-col gap-1">
+              <h1
+                class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold whitespace-nowrap"
+              >
+                Quản lý Lịch học
+              </h1>
+              <p
+                class="text-sm text-[#617289] dark:text-[#97a5b6] whitespace-nowrap"
+              >
+                Điều phối thời khóa biểu học kỳ và phân bổ nguồn lực
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 justify-end">
+              <div class="schedule-filter-group flex flex-col gap-1.5">
+                <span
+                  class="schedule-filter-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant px-1"
+                  >Lớp/khoá</span
+                >
+                <select
+                  id="scheduleClassFilter"
+                  class="schedule-filter-select bg-surface-container border-none rounded-lg text-sm font-medium focus:ring-2 focus:ring-primary w-40 h-10 px-3"
+                >
+                  <option selected="" value="">Đang tải...</option>
+                </select>
+              </div>
+              <div class="schedule-filter-group flex flex-col gap-1.5">
+                <span
+                  class="schedule-filter-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant px-1"
+                  >Năm học</span
+                >
+                <select
+                  id="scheduleAcademicYearFilter"
+                  class="schedule-filter-select bg-surface-container border-none rounded-lg text-sm font-medium focus:ring-2 focus:ring-primary w-36 h-10 px-3"
+                >
+                  <option>2023/2024</option>
+                  <option selected="">2024/2025</option>
+                </select>
+              </div>
+              <div class="schedule-filter-group flex flex-col gap-1.5">
+                <span
+                  class="schedule-filter-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant px-1"
+                  >Học kỳ</span
+                >
+                <select
+                  id="scheduleSemesterFilter"
+                  class="schedule-filter-select bg-surface-container border-none rounded-lg text-sm font-medium focus:ring-2 focus:ring-primary w-32 h-10 px-3"
+                >
+                  <option>Học kỳ 1</option>
+                  <option selected="">Học kỳ 2</option>
+                </select>
+              </div>
+              <div class="schedule-filter-group flex flex-col gap-1.5">
+                <span
+                  class="schedule-filter-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant px-1"
+                  >Chuyên ngành</span
+                >
+                <select
+                  id="scheduleMajorFilter"
+                  class="schedule-filter-select bg-surface-container border-none rounded-lg text-sm font-medium focus:ring-2 focus:ring-primary w-80 h-10 px-3"
+                >
+                  <option>Khoa Khoa học Máy tính</option>
+                  <option>Toán học Ứng dụng</option>
+                  <option>Khoa học Dữ liệu</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 self-end">
+                <div
+                  class="schedule-status-panel w-full sm:w-auto max-w-full sm:max-w-[520px]"
+                >
+                  <div class="schedule-status-panel__top flex items-center gap-2">
+                    <span
+                      id="schedulePublicationBadge"
+                      class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold bg-amber-100 text-amber-700"
+                    >
+                      Nháp
+                    </span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                    <p
+                      id="scheduleFeedback"
+                      class="schedule-status-panel__feedback text-xs text-[#617289] dark:text-[#97a5b6] m-0"
+                    ></p>
+                  </div>
+                </div>
+                <a
+                  href="{% url 'adminpanel:schedule-update-history' %}"
+                  class="h-10 px-4 bg-slate-100 text-slate-700 rounded-lg text-sm font-bold flex items-center gap-2 transition-all shadow-sm hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                  title="Xem lịch sử cập nhật chung"
+                >
+                  <span class="material-symbols-outlined text-sm">history</span>
+                  Lịch sử
+                </a>
+                <button
+                  id="schedulePublishButton"
+                  class="h-10 px-4 bg-primary text-white rounded-lg text-sm font-bold flex items-center gap-2 active:scale-95 transition-all shadow-sm"
+                >
+                  <span class="material-symbols-outlined text-sm">publish</span>
+                  Công bố
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Timetable Grid -->
+          <div
+            class="bg-surface rounded-xl shadow-sm border border-outline overflow-hidden"
+          >
+            <div class="overflow-x-auto hide-scrollbar">
+              <div class="min-w-[1200px]">
+                <!-- Days Header -->
+                <div
+                  class="grid grid-cols-[100px_repeat(7,1fr)] bg-surface-container border-b border-outline"
+                >
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Tiết</span
+                    >
+                  </div>
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Thứ Hai</span
+                    >
+                  </div>
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Thứ Ba</span
+                    >
+                  </div>
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Thứ Tư</span
+                    >
+                  </div>
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Thứ Năm</span
+                    >
+                  </div>
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Thứ Sáu</span
+                    >
+                  </div>
+                  <div
+                    class="h-10 flex items-center justify-center border-r border-outline"
+                  >
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Thứ Bảy</span
+                    >
+                  </div>
+                  <div class="h-10 flex items-center justify-center">
+                    <span
+                      class="text-[10px] font-black uppercase text-on-surface-variant"
+                      >Chủ Nhật</span
+                    >
+                  </div>
+                </div>
+                <!-- Grid Body (10 Periods) -->
+                <div class="relative">
+                  <!-- Rows -->
+                  <div
+                    id="scheduleGridBody"
+                    class="divide-y divide-outline"
+                    aria-busy="false"
+                  >
+                    <!-- Example of Periods 1-10 loop simulation -->
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] group hover:bg-surface-container-low transition-colors"
+                    >
+                      <div
+                        class="h-10 flex flex-col items-center justify-center border-r border-outline bg-surface-container-low"
+                      >
+                        <span class="text-xs font-bold text-primary"
+                          >Tiết 1</span
+                        >
+                      </div>
+                      <div class="h-10 border-r border-outline p-2">
+                        <div
+                          class="h-full w-full bg-blue-50 border-l-4 border-primary rounded p-2 flex flex-col justify-between"
+                        >
+                          <div class="space-y-0.5">
+                            <p
+                              class="text-[11px] font-black text-primary leading-tight"
+                            >
+                              CS101 Nhập môn Thuật toán
+                            </p>
+                            <p
+                              class="text-[10px] text-on-surface-variant font-medium"
+                            >
+                              TS. Elena Rossi
+                            </p>
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <span
+                              class="material-symbols-outlined text-[12px] text-primary"
+                              >location_on</span
+                            >
+                            <span class="text-[10px] font-bold text-primary"
+                              >Phòng 402</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2">
+                        <div
+                          class="h-full w-full bg-emerald-50 border-l-4 border-emerald-500 rounded p-2 flex flex-col justify-between"
+                        >
+                          <div class="space-y-0.5">
+                            <p
+                              class="text-[11px] font-black text-emerald-700 leading-tight"
+                            >
+                              DS202 Thống kê
+                            </p>
+                            <p
+                              class="text-[10px] text-on-surface-variant font-medium"
+                            >
+                              GS. Mark Webber
+                            </p>
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <span
+                              class="material-symbols-outlined text-[12px] text-emerald-600"
+                              >location_on</span
+                            >
+                            <span class="text-[10px] font-bold text-emerald-600"
+                              >Lab B</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 p-2"></div>
+                    </div>
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] group hover:bg-surface-container-low transition-colors"
+                    >
+                      <div
+                        class="h-10 flex flex-col items-center justify-center border-r border-outline bg-surface-container-low"
+                      >
+                        <span class="text-xs font-bold text-primary"
+                          >Tiết 2</span
+                        >
+                      </div>
+                      <div class="h-10 border-r border-outline p-2">
+                        <div
+                          class="h-full w-full bg-blue-50 border-l-4 border-primary rounded p-2 flex flex-col justify-between"
+                        >
+                          <div class="space-y-0.5">
+                            <p
+                              class="text-[11px] font-black text-primary leading-tight"
+                            >
+                              CS101 Nhập môn Thuật toán
+                            </p>
+                            <p
+                              class="text-[10px] text-on-surface-variant font-medium"
+                            >
+                              TS. Elena Rossi
+                            </p>
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <span
+                              class="material-symbols-outlined text-[12px] text-primary"
+                              >location_on</span
+                            >
+                            <span class="text-[10px] font-bold text-primary"
+                              >Phòng 402</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="h-10 border-r border-outline p-2">
+                        <div
+                          class="h-full w-full bg-amber-50 border-l-4 border-amber-500 rounded p-2 flex flex-col justify-between"
+                        >
+                          <div class="space-y-0.5">
+                            <p
+                              class="text-[11px] font-black text-amber-700 leading-tight"
+                            >
+                              MATH301 Giải tích III
+                            </p>
+                            <p
+                              class="text-[10px] text-on-surface-variant font-medium"
+                            >
+                              TS. Sarah Chen
+                            </p>
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <span
+                              class="material-symbols-outlined text-[12px] text-amber-600"
+                              >location_on</span
+                            >
+                            <span class="text-[10px] font-bold text-amber-600"
+                              >Hội trường A</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2">
+                        <div
+                          class="h-full w-full bg-red-50 border-l-4 border-red-500 rounded p-2 flex flex-col justify-between"
+                        >
+                          <div class="space-y-0.5">
+                            <p
+                              class="text-[11px] font-black text-red-700 leading-tight"
+                            >
+                              CS405 An ninh Mạng
+                            </p>
+                            <p
+                              class="text-[10px] text-on-surface-variant font-medium"
+                            >
+                              James Miller
+                            </p>
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <span
+                              class="bg-red-500 text-white text-[8px] px-1 rounded font-black"
+                              >XUNG ĐỘT</span
+                            >
+                            <span class="text-[10px] font-bold text-red-600"
+                              >Phòng 201</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 p-2"></div>
+                    </div>
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] group hover:bg-surface-container-low transition-colors"
+                    >
+                      <div
+                        class="h-10 flex flex-col items-center justify-center border-r border-outline bg-surface-container-low"
+                      >
+                        <span class="text-xs font-bold text-primary"
+                          >Tiết 3</span
+                        >
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 p-2"></div>
+                    </div>
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] group hover:bg-surface-container-low transition-colors"
+                    >
+                      <div
+                        class="h-10 flex flex-col items-center justify-center border-r border-outline bg-surface-container-low"
+                      >
+                        <span class="text-xs font-bold text-primary"
+                          >Tiết 4</span
+                        >
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 p-2"></div>
+                    </div>
+                    <!-- Break Row -->
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] bg-[#f6f7f8] text-[#617289]"
+                    >
+                      <div
+                        class="h-10 flex items-center justify-center border-r border-outline bg-surface-container"
+                      >
+                        <span class="text-[10px] font-black uppercase"
+                          >Nghỉ trưa</span
+                        >
+                      </div>
+                      <div
+                        class="col-span-7 flex items-center justify-center italic text-xs font-medium tracking-widest opacity-40"
+                      >
+                        GIỜ NGHỈ TOÀN TRƯỜNG
+                      </div>
+                    </div>
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] group hover:bg-surface-container-low transition-colors"
+                    >
+                      <div
+                        class="h-10 flex flex-col items-center justify-center border-r border-outline bg-surface-container-low"
+                      >
+                        <span class="text-xs font-bold text-primary"
+                          >Tiết 5</span
+                        >
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2">
+                        <div
+                          class="h-full w-full bg-purple-50 border-l-4 border-purple-500 rounded p-2 flex flex-col justify-between"
+                        >
+                          <div class="space-y-0.5">
+                            <p
+                              class="text-[11px] font-black text-purple-700 leading-tight"
+                            >
+                              ENG201 Giao tiếp Kinh doanh
+                            </p>
+                            <p
+                              class="text-[10px] text-on-surface-variant font-medium"
+                            >
+                              GS. Linda Gray
+                            </p>
+                          </div>
+                          <div class="flex items-center gap-1">
+                            <span
+                              class="material-symbols-outlined text-[12px] text-purple-600"
+                              >location_on</span
+                            >
+                            <span class="text-[10px] font-bold text-purple-600"
+                              >Phòng 105</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 border-r border-outline p-2"></div>
+                      <div class="h-10 p-2"></div>
+                    </div>
+                    <!-- ... additional rows 6-10 following same pattern -->
+                    <div
+                      class="grid grid-cols-[100px_repeat(7,1fr)] border-t border-outline"
+                    >
+                      <div
+                        class="h-10 flex items-center justify-center border-r border-outline bg-surface-container-low italic text-[10px] text-on-surface-variant"
+                      >
+                        Tiếp tục...
+                      </div>
+                      <div
+                        class="col-span-7 h-10 flex items-center justify-center bg-surface-container-low/50 text-[10px] text-on-surface-variant uppercase font-bold tracking-[0.2em]"
+                      >
+                        Bao gồm từ Tiết 6 đến Tiết 10
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div
+      id="scheduleClassModalOverlay"
+      class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm opacity-0 invisible transition-all duration-200"
+    >
+      <div class="absolute inset-0 flex items-center justify-center p-4">
+        <div
+          id="scheduleClassModal"
+          class="w-full max-w-xl rounded-xl border border-outline bg-white dark:bg-gray-900 shadow-2xl transform scale-95 transition-transform duration-200"
+        >
+          <div
+            class="flex items-center justify-between px-6 py-4 border-b border-outline"
+          >
+            <div>
+              <h3 class="text-base font-bold">Nhập thông tin lớp học</h3>
+              <div
+                id="scheduleModalSlotHint"
+                class="mt-1 text-xs font-semibold text-[#617289] dark:text-[#97a5b6]"
+              ></div>
+            </div>
+            <button
+              id="scheduleClassModalClose"
+              type="button"
+              class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800"
+              aria-label="Đóng popup"
+            >
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <form id="scheduleClassForm" class="px-6 py-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold mb-1"
+                  >Lớp học phần</label
+                >
+                <select
+                  id="scheduleModalSectionId"
+                  class="schedule-filter-select w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                >
+                  <option value="">Chọn lớp học phần...</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Thứ</label>
+                <select
+                  id="scheduleModalDayOfWeek"
+                  class="schedule-filter-select w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                >
+                  <option value="">Chọn thứ...</option>
+                  <option value="1">Thứ 2</option>
+                  <option value="2">Thứ 3</option>
+                  <option value="3">Thứ 4</option>
+                  <option value="4">Thứ 5</option>
+                  <option value="5">Thứ 6</option>
+                  <option value="6">Thứ 7</option>
+                  <option value="7">Chủ nhật</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1"
+                  >Kiểu nhập giờ</label
+                >
+                <select
+                  id="scheduleModalInputMode"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                >
+                  <option value="time">Giờ bắt đầu + giờ kết thúc</option>
+                  <option value="period">Tiết bắt đầu + số tiết</option>
+                </select>
+              </div>
+              <div id="scheduleModalTimeModeStart">
+                <label class="block text-xs font-semibold mb-1"
+                  >Giờ bắt đầu</label
+                >
+                <input
+                  id="scheduleModalStartTime"
+                  type="time"
+                  value="07:00"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                />
+              </div>
+              <div id="scheduleModalTimeModeEnd">
+                <label class="block text-xs font-semibold mb-1"
+                  >Giờ kết thúc</label
+                >
+                <input
+                  id="scheduleModalEndTime"
+                  type="time"
+                  value="08:35"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                />
+              </div>
+              <div id="scheduleModalPeriodModeStart" class="hidden">
+                <label class="block text-xs font-semibold mb-1"
+                  >Tiết bắt đầu</label
+                >
+                <input
+                  id="scheduleModalPeriodStart"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="1"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                />
+              </div>
+              <div id="scheduleModalPeriodModeDuration" class="hidden">
+                <label class="block text-xs font-semibold mb-1">Số tiết</label>
+                <input
+                  id="scheduleModalPeriodDuration"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="2"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1"
+                  >Phòng học</label
+                >
+                <select
+                  id="scheduleModalRoom"
+                  class="schedule-filter-select w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                >
+                  <option value="">Chọn phòng học...</option>
+                  <option value="AI.1">AI.1</option>
+                  <option value="AI.2">AI.2</option>
+                  <option value="AI.3">AI.3</option>
+                  <option value="AI.4">AI.4</option>
+                  <option value="AI.5">AI.5</option>
+                  <option value="AII.1">AII.1</option>
+                  <option value="AII.2">AII.2</option>
+                  <option value="AII.3">AII.3</option>
+                  <option value="AII.4">AII.4</option>
+                  <option value="AII.5">AII.5</option>
+                  <option value="AIII.1">AIII.1</option>
+                  <option value="AIII.2">AIII.2</option>
+                  <option value="AIII.3">AIII.3</option>
+                  <option value="AIII.4">AIII.4</option>
+                  <option value="AIII.5">AIII.5</option>
+                  <option value="BI.1">BI.1</option>
+                  <option value="BI.2">BI.2</option>
+                  <option value="BI.3">BI.3</option>
+                  <option value="BI.4">BI.4</option>
+                  <option value="BI.5">BI.5</option>
+                  <option value="BI.6">BI.6</option>
+                  <option value="BII.7">BII.7</option>
+                  <option value="BII.8">BII.8</option>
+                  <option value="BII.9">BII.9</option>
+                  <option value="BII.10">BII.10</option>
+                  <option value="BIII.11">BIII.11</option>
+                  <option value="BIII.12">BIII.12</option>
+                  <option value="BIII.13">BIII.13</option>
+                  <option value="BIII.14">BIII.14</option>
+                  <option value="BIII.15">BIII.15</option>
+                  <option value="E1.1">E1.1</option>
+                  <option value="E1.2">E1.2</option>
+                  <option value="E1.3">E1.3</option>
+                  <option value="E1.4">E1.4</option>
+                  <option value="E1.5">E1.5</option>
+                  <option value="E2.6">E2.6</option>
+                  <option value="E2.7">E2.7</option>
+                  <option value="E2.8">E2.8</option>
+                  <option value="E2.9">E2.9</option>
+                  <option value="E2.10">E2.10</option>
+                  <option value="E3.11">E3.11</option>
+                  <option value="E3.12">E3.12</option>
+                  <option value="E3.13">E3.13</option>
+                  <option value="E3.14">E3.14</option>
+                  <option value="E3.15">E3.15</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1"
+                  >Giảng viên</label
+                >
+                <select
+                  id="scheduleModalInstructor"
+                  class="schedule-filter-select w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                >
+                  <option value="">Chọn giảng viên...</option>
+                  <option value="ThS. Từ Thủy Thanh Trà">ThS. Từ Thủy Thanh Trà</option>
+                  <option value="ThS. Nguyễn Thúy Phượng">ThS. Nguyễn Thúy Phượng</option>
+                  <option value="ThS. Nguyễn Thành Hiệp">ThS. Nguyễn Thành Hiệp</option>
+                  <option value="ThS. Nguyễn Hữu Quyền">ThS. Nguyễn Hữu Quyền</option>
+                  <option value="ThS. Nguyễn Thanh Sơn">ThS. Nguyễn Thanh Sơn</option>
+                  <option value="ThS. Nguyễn Hồ Hải">ThS. Nguyễn Hồ Hải</option>
+                  <option value="ThS. Trần Phú Vinh">ThS. Trần Phú Vinh</option>
+                  <option value="ThS. Lưu Duy Chân">ThS. Lưu Duy Chân</option>
+                  <option value="TS. Hoàng Trung">TS. Hoàng Trung</option>
+                  <option value="ThS. Phạm Kim Dung">ThS. Phạm Kim Dung</option>
+                  <option value="Thượng tá Doãn Xuân Phi">Thượng tá Doãn Xuân Phi</option>
+                  <option value="Đại tá Nguyễn Đình Dũng">Đại tá Nguyễn Đình Dũng</option>
+                  <option value="Đại tá Phan Bá Tuyết">Đại tá Phan Bá Tuyết</option>
+                  <option value="Thượng tá Bùi Đức Thanh">Thượng tá Bùi Đức Thanh</option>
+                  <option value="ThS. Thái Thanh Hùng">ThS. Thái Thanh Hùng</option>
+                  <option value="ThS. Nguyễn Thị Minh Phương">ThS. Nguyễn Thị Minh Phương</option>
+                  <option value="TS. Hồ Thị Ngọc Sao">TS. Hồ Thị Ngọc Sao</option>
+                  <option value="ThS. Lê Thị Ngọc Điểm">ThS. Lê Thị Ngọc Điểm</option>
+                  <option value="ThS. Nguyễn Văn Thành">ThS. Nguyễn Văn Thành</option>
+                  <option value="ThS. Huỳnh Quang Đức">ThS. Huỳnh Quang Đức</option>
+                  <option value="ThS. Ung Thị Út">ThS. Ung Thị Út</option>
+                  <option value="PGS.TS. Vũ Ngọc Bích">PGS.TS. Vũ Ngọc Bích</option>
+                  <option value="ThS. Từ Hữu Công">ThS. Từ Hữu Công</option>
+                  <option value="ThS. Nguyễn Thị Yến Liễu">ThS. Nguyễn Thị Yến Liễu</option>
+                  <option value="ThS. Trần Hữu Duật">ThS. Trần Hữu Duật</option>
+                  <option value="ThS. Nguyễn Trần An Tuấn">ThS. Nguyễn Trần An Tuấn</option>
+                  <option value="TS. Ngô Bá Hưng">TS. Ngô Bá Hưng</option>
+                  <option value="ThS. Dương Anh Tuấn">ThS. Dương Anh Tuấn</option>
+                  <option value="TS. Phan Trần Hồ Trúc">TS. Phan Trần Hồ Trúc</option>
+                  <option value="ThS. Nguyễn Văn Hiệp">ThS. Nguyễn Văn Hiệp</option>
+                  <option value="ThS. Phạm Trần Quang Hưng">ThS. Phạm Trần Quang Hưng</option>
+                  <option value="ThS. Nguyễn Ngọc Chiến">ThS. Nguyễn Ngọc Chiến</option>
+                  <option value="ThS. Dai Nguyên Thiện">ThS. Dai Nguyên Thiện</option>
+                  <option value="ThS. Nguyễn Thị Trúc Đào">ThS. Nguyễn Thị Trúc Đào</option>
+                  <option value="TS. Nguyễn Ngọc Thiên Kim">TS. Nguyễn Ngọc Thiên Kim</option>
+                  <option value="ThS. Đinh Thị Thanh Hương">ThS. Đinh Thị Thanh Hương</option>
+                  <option value="Missi Narukge">Missi Narukge</option>
+                  <option value="ThS. Nguyễn Thị Thu Nguyệt">ThS. Nguyễn Thị Thu Nguyệt</option>
+                  <option value="ThS. Na Jong Keun">ThS. Na Jong Keun</option>
+                  <option value="TS. Phạm Thuận">TS. Phạm Thuận</option>
+                  <option value="ThS. Dương Thanh Linh">ThS. Dương Thanh Linh</option>
+                  <option value="ThS. Trần Xuân Thuyết">ThS. Trần Xuân Thuyết</option>
+                  <option value="ThS. Liệt Thoại Phương Lan">ThS. Liệt Thoại Phương Lan</option>
+                  <option value="ThS. Võ Phúc Anh">ThS. Võ Phúc Anh</option>
+                  <option value="TS. Trịnh Lương Quang">TS. Trịnh Lương Quang</option>
+                  <option value="TS. Vũ Mai Trang">TS. Vũ Mai Trang</option>
+                  <option value="PGS.PTS.Trương Mỹ Dung">PGS.PTS.Trương Mỹ Dung</option>
+                  <option value="TS. Nguyễn Vĩnh An">TS. Nguyễn Vĩnh An</option>
+                  <option value="ThS. Trần Hồng Hải">ThS. Trần Hồng Hải</option>
+                  <option value="ThS. Nguyễn Văn Đẫm">ThS. Nguyễn Văn Đẫm</option>
+                  <option value="ThS. Cáp Thị Bích">ThS. Cáp Thị Bích</option>
+                  <option value="ThS Lê Ngọc Nữ">ThS Lê Ngọc Nữ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1"
+                  >Ngày bắt đầu</label
+                >
+                <input
+                  id="scheduleModalStartDate"
+                  type="date"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1"
+                  >Ngày kết thúc (nếu có)</label
+                >
+                <input
+                  id="scheduleModalEndDate"
+                  type="date"
+                  class="w-full rounded-lg border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary outline-none"
+                />
+                <p
+                  id="scheduleAutoEndDateHint"
+                  class="mt-1 text-xs font-semibold text-amber-600 dark:text-amber-400 hidden"
+                ></p>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button
+                id="scheduleClassModalDelete"
+                type="button"
+                class="hidden px-4 py-2 rounded-lg bg-red-50 text-red-700 text-sm font-semibold hover:bg-red-100"
+              >
+                Xóa
+              </button>
+              <button
+                id="scheduleClassModalCancel"
+                type="button"
+                class="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-sm font-semibold hover:bg-gray-200 dark:hover:bg-gray-700"
+              >
+                Hủy
+              </button>
+              <button
+                id="scheduleClassModalSave"
+                type="submit"
+                class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:opacity-90"
+              >
+                Lưu buổi học
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="scheduleHistoryModalOverlay"
+      class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm opacity-0 invisible transition-all duration-200"
+    >
+      <div class="absolute inset-0 flex items-center justify-center p-4">
+        <div
+          id="scheduleHistoryModal"
+          class="w-full max-w-2xl rounded-xl border border-outline bg-white dark:bg-gray-900 shadow-2xl transform scale-95 transition-transform duration-200"
+        >
+          <div class="flex items-center justify-between px-6 py-4 border-b border-outline">
+            <div>
+              <h3 class="text-base font-bold">Lịch sử cập nhật buổi học</h3>
+              <p
+                id="scheduleHistoryModalSubtitle"
+                class="mt-1 text-xs font-semibold text-[#617289] dark:text-[#97a5b6]"
+              ></p>
+            </div>
+            <button
+              id="scheduleHistoryModalClose"
+              type="button"
+              class="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800"
+              aria-label="Đóng popup lịch sử"
+            >
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div class="px-6 py-4 max-h-[70vh] overflow-y-auto">
+            <p
+              id="scheduleHistoryLoading"
+              class="text-sm text-slate-500 dark:text-slate-400"
+            >
+              Đang tải lịch sử...
+            </p>
+            <div id="scheduleHistoryList" class="space-y-3 hidden"></div>
+            <p
+              id="scheduleHistoryEmpty"
+              class="hidden text-sm text-slate-500 dark:text-slate-400"
+            >
+              Chưa có lịch sử cập nhật cho lớp học phần này.
+            </p>
+          </div>
+          <div class="px-6 py-4 border-t border-outline flex justify-end">
+            <button
+              id="scheduleHistoryModalCloseBtn"
+              type="button"
+              class="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-sm font-semibold hover:bg-gray-200 dark:hover:bg-gray-700"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="schedulePublishConfirmModalOverlay"
+      class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm opacity-0 invisible transition-all duration-200"
+    >
+      <div class="absolute inset-0 flex items-center justify-center p-4">
+        <div
+          id="schedulePublishConfirmModal"
+          class="w-full max-w-xl rounded-xl border border-outline bg-white dark:bg-gray-900 shadow-2xl transform scale-95 transition-transform duration-200"
+        >
+          <div class="px-6 py-5 border-b border-outline">
+            <h3 id="schedulePublishConfirmTitle" class="text-base font-bold">Xác nhận công bố</h3>
+          </div>
+          <div class="px-6 py-5">
+            <p id="schedulePublishConfirmMessage" class="text-sm text-[#111418] dark:text-white">
+              Công bố thời khóa biểu học kỳ này? Sau khi công bố sẽ không thể chỉnh sửa.
+            </p>
+          </div>
+          <div class="px-6 py-4 border-t border-outline flex justify-end gap-2">
+            <button
+              id="schedulePublishConfirmCancel"
+              type="button"
+              class="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-sm font-semibold hover:bg-gray-200 dark:hover:bg-gray-700"
+            >
+              Hủy
+            </button>
+            <button
+              id="schedulePublishConfirmSubmit"
+              type="button"
+              class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:opacity-90"
+            >
+              Công bố
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <!-- js (cá nhân schedule-management.html) -->
+    <script src="{% static 'adminpanel/js/schedule-management/schedule-management.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+

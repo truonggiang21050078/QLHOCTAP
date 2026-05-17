@@ -1,0 +1,61 @@
+html.score-hydrating #scoreTableBody,
+html.score-hydrating #scoreRangeLabel,
+html.score-hydrating #scoreSectionCodeBadge,
+html.score-hydrating #scoreSectionNameLabel {
+  visibility: hidden;
+}
+
+html.score-busy #scoreTableBody {
+  pointer-events: none;
+}
+
+#scoreSectionCodeBadge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+  color: #1d4ed8;
+  border-radius: 10px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+#scoreSectionNameLabel {
+  margin-left: 0.15rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid #dbeafe;
+  color: #243b62;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  #scoreSectionCodeBadge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+  }
+
+  #scoreSectionNameLabel {
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+}
+
+.score-filter-dropdown-menu {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.score-filter-dropdown-menu::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

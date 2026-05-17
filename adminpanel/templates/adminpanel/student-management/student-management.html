@@ -1,0 +1,685 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Quản lý sinh viên</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng ké) -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <!-- css (của riêng student-management.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/student-management/student-management.css' %}"
+    />
+  </head>
+
+  <body
+    data-students-api="{% url 'adminpanel:students-api' %}"
+    data-student-import-api="{% url 'adminpanel:students-import-excel-api' %}"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-semibold"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          id="mainContent"
+          class="relative flex-1 min-w-0 overflow-hidden transition-all duration-300"
+        >
+          <div
+            id="mainScrollArea"
+            class="h-full overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6"
+          >
+            <!-- Page Heading Section -->
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+              <div class="flex flex-col gap-1">
+                <h1
+                  class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+                >
+                  Quản lý Sinh viên
+                </h1>
+                <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                  Giám sát tình trạng học tập và thực hiện các biện pháp hỗ trợ
+                  kịp thời
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button
+                  id="studentImportButton"
+                  class="ml-auto flex items-center gap-2 border border-[#e5e7eb] dark:border-gray-700 bg-white dark:bg-gray-800 text-[#111418] dark:text-white px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-sm"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >description</span
+                  >
+                  <span>Nhập từ Excel</span>
+                </button>
+                <input
+                  id="studentExcelFileInput"
+                  type="file"
+                  accept=".xlsx,.xls"
+                  class="hidden"
+                />
+                <button
+                  id="openStudentDrawer"
+                  class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-sm"
+                >
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Thêm sinh viên</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <div
+                class="bg-white dark:bg-[#1a2430] p-6 rounded-xl border border-[#f0f2f4] dark:border-gray-800 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[#617289] text-sm font-medium"
+                    >Tổng số sinh viên</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg"
+                    >group</span
+                  >
+                </div>
+                <div
+                  id="studentTotalStat"
+                  class="text-3xl font-black text-[#111418] dark:text-white"
+                >
+                  --
+                </div>
+              </div>
+              <div
+                class="bg-white dark:bg-[#1a2430] p-6 rounded-xl border border-[#f0f2f4] dark:border-gray-800 shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[#617289] text-sm font-medium"
+                    >Đủ điều kiện tốt nghiệp</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-green-500 bg-green-500/10 p-2 rounded-lg"
+                    >verified</span
+                  >
+                </div>
+                <div
+                  id="studentGraduationEligibleStat"
+                  class="text-3xl font-black text-[#111418] dark:text-white"
+                >
+                  --
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white dark:bg-[#1a2430] p-4 rounded-xl border border-[#f0f2f4] dark:border-gray-800 mb-6 flex flex-wrap items-center gap-4"
+            >
+              <!-- Search Bar -->
+              <div class="flex-1 min-w-[300px]">
+                <div class="relative group">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#617289]"
+                  >
+                    <span class="material-symbols-outlined">search</span>
+                  </div>
+                  <input
+                    id="studentSearchInput"
+                    class="block w-full pl-11 pr-4 py-2.5 bg-[#f0f2f4] dark:bg-gray-800 border-none focus:ring-2 focus:ring-primary rounded-lg text-sm placeholder-[#617289]"
+                    placeholder="Tìm kiếm theo mã sinh viên hoặc tên..."
+                    type="text"
+                  />
+                </div>
+              </div>
+              <div class="relative w-fit shrink-0" data-custom-select="studentClass">
+                <select
+                  id="studentClassFilter"
+                  class="hidden"
+                >
+                  <option>Tất cả Lớp</option>
+                  <option>Lớp K2020</option>
+                  <option>Lớp K2021</option>
+                  <option>Lớp K2022</option>
+                </select>
+                <button
+                  id="studentClassFilterBtn"
+                  type="button"
+                  class="inline-flex items-center justify-between gap-2 bg-[#f0f2f4] dark:bg-gray-800 border border-transparent rounded-lg text-sm text-[#111418] dark:text-white py-2.5 pl-3 pr-2 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                >
+                  <span id="studentClassFilterText" class="text-primary font-medium">Tất cả Lớp</span>
+                  <span
+                    id="studentClassFilterArrow"
+                    class="material-symbols-outlined text-[20px] text-slate-600 dark:text-slate-300 transition-transform"
+                  >
+                    expand_more
+                  </span>
+                </button>
+                <ul
+                  id="studentClassFilterMenu"
+                  class="absolute left-0 mt-2 w-fit min-w-max rounded-xl border border-slate-200 bg-white shadow-md text-sm hidden overflow-hidden z-50"
+                ></ul>
+              </div>
+              <div class="relative w-fit shrink-0" data-custom-select="studentMajor">
+                <select
+                  id="studentMajorFilter"
+                  class="hidden"
+                >
+                  <option>Chuyên ngành: Tất cả</option>
+                  <option>Khoa học máy tính</option>
+                  <option>Kỹ thuật phần mềm</option>
+                  <option>Hệ thống thông tin</option>
+                </select>
+                <button
+                  id="studentMajorFilterBtn"
+                  type="button"
+                  class="inline-flex items-center justify-between gap-2 bg-[#f0f2f4] dark:bg-gray-800 border border-transparent rounded-lg text-sm text-[#111418] dark:text-white py-2.5 pl-3 pr-2 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                >
+                  <span id="studentMajorFilterText" class="text-primary font-medium">Chuyên ngành: Tất cả</span>
+                  <span
+                    id="studentMajorFilterArrow"
+                    class="material-symbols-outlined text-[20px] text-slate-600 dark:text-slate-300 transition-transform"
+                  >
+                    expand_more
+                  </span>
+                </button>
+                <ul
+                  id="studentMajorFilterMenu"
+                  class="absolute left-0 mt-2 w-fit min-w-max rounded-xl border border-slate-200 bg-white shadow-md text-sm hidden overflow-hidden z-50"
+                ></ul>
+              </div>
+              <button
+                id="studentRefreshButton"
+                class="px-5 py-2.5 bg-gray-100 dark:bg-gray-800 text-[#617289] font-bold text-sm rounded-lg hover:bg-gray-200 transition-colors"
+              >
+                Làm mới bộ lọc
+              </button>
+            </div>
+            <div
+              class="bg-white dark:bg-[#1a2430] rounded-xl border border-[#f0f2f4] dark:border-gray-800 overflow-hidden shadow-sm"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-max text-left border-collapse">
+                  <thead>
+                    <tr
+                      class="bg-[#f0f2f4]/50 dark:bg-gray-800/50 text-[#617289] dark:text-gray-400 text-xs font-bold uppercase tracking-wider"
+                    >
+                      <th class="px-6 py-4">MSSV</th>
+                      <th class="px-6 py-4">Họ và tên</th>
+                      <th class="px-6 py-4">Năm sinh</th>
+                      <th class="px-6 py-4 text-center">Lớp</th>
+                      <th class="px-6 py-4">Niên khóa</th>
+                      <th class="px-6 py-4">Chuyên ngành</th>
+                      <th class="px-6 py-4 text-center">Trạng thái TK</th>
+                      <th class="px-6 py-4 text-center">GPA Tích lũy</th>
+                      <th class="px-6 py-4 text-center">Tín chỉ đạt</th>
+                      <th class="px-6 py-4 text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTableBody" class="divide-y divide-[#f0f2f4] dark:divide-gray-800"></tbody>
+                </table>
+              </div>
+              <div
+                class="flex items-center justify-between px-6 py-4 bg-[#f0f2f4]/20 dark:bg-gray-800/20 border-t border-[#f0f2f4] dark:border-gray-800"
+              >
+                <p class="text-sm text-[#617289] dark:text-gray-400">
+                  Hiển thị
+                  <span id="studentRangeLabel" class="font-bold text-[#111418] dark:text-white"
+                    >1 - 10</span
+                  >
+                  trong tổng số
+                  <span id="studentTotalLabel" class="font-bold text-[#111418] dark:text-white"
+                    >x</span
+                  >
+                  sinh viên
+                </p>
+                <div id="studentPagination" class="flex gap-1">
+                  <button
+                    id="studentPrevPageButton"
+                    class="size-8 flex items-center justify-center rounded border border-[#f0f2f4] dark:border-gray-700 text-[#617289] hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >chevron_left</span
+                    >
+                  </button>
+                  <div id="studentPageButtons" class="flex gap-1">
+                    <button
+                      type="button"
+                      class="size-8 flex items-center justify-center rounded bg-primary text-white text-sm font-bold shadow-sm"
+                    >
+                      1
+                    </button>
+                    <button
+                      type="button"
+                      class="size-8 flex items-center justify-center rounded border border-transparent text-[#617289] hover:bg-white dark:hover:bg-gray-800 text-sm font-bold transition-colors"
+                    >
+                      x
+                    </button>
+                    <span class="px-2 text-[#617289]">...</span>
+                    <button
+                      type="button"
+                      class="size-8 flex items-center justify-center rounded border border-transparent text-[#617289] hover:bg-white dark:hover:bg-gray-800 text-sm font-bold transition-colors"
+                    >
+                      xx
+                    </button>
+                  </div>
+                  <button
+                    id="studentNextPageButton"
+                    class="size-8 flex items-center justify-center rounded border border-[#f0f2f4] dark:border-gray-700 text-[#617289] hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >chevron_right</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Sidebar Overlay Drawer -->
+            <div
+              id="studentDrawerOverlay"
+              class="absolute inset-0 bg-slate-900/10 backdrop-blur-[2px] z-30 flex justify-end opacity-0 invisible transition-all duration-300"
+            >
+              <div
+                id="studentDrawer"
+                class="w-full max-w-lg bg-white dark:bg-[#1a2430] h-full shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300"
+              >
+                <!-- Drawer Header -->
+                <div
+                  class="flex items-center justify-between px-8 h-20 border-b border-slate-100 dark:border-gray-800"
+                >
+                  <div>
+                    <h2 class="text-2xl font-black mt-1">Thêm sinh viên mới</h2>
+                    <p class="text-xs text-gray-300">
+                      Điền thông tin chi tiết để thêm hồ sơ sinh viên mới
+                    </p>
+                  </div>
+                  <button
+                    id="closeStudentDrawer"
+                    class="p-2 hover:bg-slate-100 dark:hover:bg-gray-800 rounded-full transition-colors active:scale-95"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[#617289] dark:text-gray-300"
+                    >
+                      close
+                    </span>
+                  </button>
+                </div>
+
+                <!-- Drawer Content -->
+                <div class="flex-1 overflow-y-auto p-8 space-y-10">
+                  <!-- Section 1: Thông tin cá nhân -->
+                  <section>
+                    <div class="flex items-center gap-2 mb-6">
+                      <div class="w-1.5 h-6 bg-primary rounded-full"></div>
+                      <h3
+                        class="text-[12px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6]"
+                      >
+                        Thông tin cá nhân
+                      </h3>
+                    </div>
+
+                    <div class="space-y-5">
+                      <div class="grid grid-cols-1 gap-1.5">
+                        <label
+                          class="text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] px-1"
+                        >
+                          Họ và tên
+                        </label>
+                        <input
+                          id="studentFullNameInput"
+                          class="w-full bg-[#f0f2f4] dark:bg-gray-800 border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary font-medium text-[#111418] dark:text-white"
+                          placeholder="Nhập họ và tên đầy đủ"
+                          type="text"
+                        />
+                      </div>
+
+                      <div class="grid grid-cols-1 gap-1.5">
+                        <p class="text-xs text-[#617289] dark:text-[#97a5b6] px-1">
+                          Email sinh viên sẽ được tự động tạo theo mã số sinh viên.
+                        </p>
+                      </div>
+
+                      <div class="grid grid-cols-[170px_minmax(0,1fr)] gap-2">
+                        <div class="grid grid-cols-1 gap-1.5">
+                          <label
+                            class="text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] px-1"
+                          >
+                            Ngày sinh
+                          </label>
+                          <input
+                            id="studentDateOfBirthInput"
+                            class="w-full bg-[#f0f2f4] dark:bg-gray-800 border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary font-medium text-[#111418] dark:text-white"
+                            type="date"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Section 2: Thông tin đào tạo -->
+                  <section>
+                    <div class="flex items-center gap-2 mb-6">
+                      <div class="w-1.5 h-6 bg-primary rounded-full"></div>
+                      <h3
+                        class="text-[12px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6]"
+                      >
+                        Thông tin đào tạo
+                      </h3>
+                    </div>
+
+                    <div class="space-y-5">
+                      <div class="grid grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 gap-1.5">
+                          <label
+                            class="text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] px-1"
+                          >
+                            MSSV
+                          </label>
+                          <input
+                            id="studentCodeInput"
+                            class="w-full bg-[#f0f2f4] dark:bg-gray-800 border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary font-medium text-[#111418] dark:text-white"
+                            placeholder="Mã số sinh viên"
+                            type="text"
+                          />
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-1.5">
+                          <label
+                            class="text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] px-1"
+                          >
+                            Lớp
+                          </label>
+                          <input
+                            id="studentClassNameInput"
+                            class="w-full bg-[#f0f2f4] dark:bg-gray-800 border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary font-medium text-[#111418] dark:text-white"
+                            placeholder="K67-CNTT02"
+                            type="text"
+                          />
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 gap-1.5">
+                          <label
+                            class="text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] px-1"
+                          >
+                            Niên khóa
+                          </label>
+                          <input
+                            id="studentAcademicYearInput"
+                            class="w-full bg-[#f0f2f4] dark:bg-gray-800 border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary font-medium text-[#111418] dark:text-white"
+                            placeholder="Ví dụ: 2024 - 2028"
+                            type="text"
+                          />
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-1 gap-3">
+                        <div class="grid grid-cols-1 gap-1.5 min-w-0">
+                          <label
+                            class="text-[10px] font-bold uppercase tracking-widest text-[#617289] dark:text-[#97a5b6] px-1"
+                          >
+                            Chuyên ngành đào tạo
+                          </label>
+                          <div class="student-drawer-dropdown min-w-0">
+                            <select
+                              id="studentMajorInput"
+                              class="hidden"
+                            >
+                              <option value="Robotics & Trí tuệ nhân tạo">Robotics & Trí tuệ nhân tạo</option>
+                              <option value="Hệ thống thông tin">Hệ thống thông tin</option>
+                              <option value="Kỹ thuật phần mềm">Kỹ thuật phần mềm</option>
+                              <option value="Khoa học dữ liệu">Khoa học dữ liệu</option>
+                              <option value="Thiết kế đồ hoạ">Thiết kế đồ hoạ</option>
+                              <option value="Mạng máy tính & An toàn thông tin">Mạng máy tính & An toàn thông tin</option>
+                            </select>
+                            <button
+                              id="studentMajorInputBtn"
+                              type="button"
+                              class="student-drawer-dropdown-trigger"
+                            >
+                              <span id="studentMajorInputText" class="student-drawer-dropdown-text">Chọn chuyên ngành</span>
+                              <span
+                                id="studentMajorInputArrow"
+                                class="material-symbols-outlined student-drawer-dropdown-arrow"
+                              >
+                                expand_more
+                              </span>
+                            </button>
+                            <ul
+                              id="studentMajorInputMenu"
+                              class="student-drawer-dropdown-menu hidden"
+                            ></ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Drawer Footer -->
+                <div
+                  class="p-8 border-t border-slate-100 dark:border-gray-800 flex gap-4 bg-white dark:bg-[#1a2430]"
+                >
+                  <button
+                    id="cancelStudentDrawer"
+                    class="flex-1 px-6 py-3.5 bg-[#f0f2f4] dark:bg-gray-800 text-[#617289] dark:text-white text-sm font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 active:scale-95 transition-all"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    id="saveStudentButton"
+                    class="flex-1 px-6 py-3.5 bg-primary text-white text-sm font-bold rounded-lg shadow-sm hover:opacity-90 active:scale-95 transition-all"
+                  >
+                    Lưu thông tin
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng ké) -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <!-- js (của riêng subject management.html) -->
+    <script src="{% static 'adminpanel/js/student-management/student-management.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,389 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Lịch học</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <!-- css (cá nhân semester-schedule.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'student/css/study-schedule/semester-schedule.css' %}"
+    />
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+    data-semester-schedule-dashboard-api="{% url 'student:semester-schedule-dashboard-api' %}"
+    data-disable-global-dropdown="true"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'student:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name|default:"Sinh viên" }}
+                  </p>
+
+                  <p
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code|default:"--" }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Lộ trình học tập</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:prerequisites' %}"
+            >
+              <span class="material-symbols-outlined">account_tree</span>
+              <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-semibold">Lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Kết quả học tập</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đăng ký môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đ.Hướng chuyên ngành</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <header
+            class="flex items-center justify-between bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md dark:border-slate-800 mb-8"
+          >
+            <div class="flex flex-col gap-1">
+              <h1
+                class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+              >
+                <span
+                  class="material-symbols-outlined text-primary text-xl sm:text-2xl lg:text-3xl"
+                >
+                  calendar_month
+                </span>
+                Lịch học
+              </h1>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Theo dõi và quản lý thời khóa biểu các môn học của bạn trong
+                tuần
+              </p>
+            </div>
+          </header>
+          <div class="flex flex-col xl:flex-row gap-6 xl:gap-8">
+            <div class="flex-1 min-w-0 w-full">
+              <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4"
+                >
+                  <div
+                    class="inline-flex bg-white dark:bg-slate-900 rounded-lg p-1 border border-slate-200 dark:border-slate-800 shadow-sm w-fit"
+                  >
+                    <a
+                      href="{% url 'student:study-schedule' %}"
+                      class="px-4 py-1.5 text-sm font-medium rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+                    >
+                      Tuần
+                    </a>
+                    <button
+                      class="px-4 py-1.5 text-sm font-medium rounded-md bg-primary text-white"
+                    >
+                      Học kỳ
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="relative w-fit">
+                    <button
+                      id="yearBtn"
+                      type="button"
+                      class="w-full flex items-center gap-1 rounded-lg border border-primary/20 bg-primary/5 dark:bg-primary/10 px-4 h-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 transition"
+                    >
+                      <span id="yearText" class="font-medium">
+                        Năm Học: <span class="text-primary">2023 - 2024</span>
+                      </span>
+
+                      <span
+                        class="material-icons transition-transform text-xl"
+                        id="yearArrow"
+                      >
+                        expand_more
+                      </span>
+                    </button>
+
+                    <ul
+                      id="yearMenu"
+                      class="absolute right-0 mt-2 w-fit rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] shadow-lg text-sm hidden overflow-hidden z-50"
+                    ></ul>
+                  </div>
+                  <div class="relative w-fit">
+                    <button
+                      id="semesterBtn"
+                      type="button"
+                      class="flex items-center gap-1 rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] px-3 h-10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    >
+                      <span id="semesterText">Học kỳ 1</span>
+                      <span
+                        id="semesterArrow"
+                        class="material-icons transition-transform text-xl"
+                      >
+                        expand_more
+                      </span>
+                    </button>
+
+                    <ul
+                      id="semesterMenu"
+                      class="absolute right-0 mt-2 w-fit rounded-xl border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] shadow-lg text-sm hidden overflow-hidden z-50"
+                    ></ul>
+                  </div>
+                </div>
+              </div>
+              <!-- Timetable Table -->
+              <div
+                class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden"
+              >
+                <div class="overflow-x-auto">
+                  <table class="semester-schedule-table w-full text-left border-collapse">
+                    <colgroup>
+                      <col class="semester-col-code" />
+                      <col class="semester-col-name" />
+                      <col class="semester-col-credits" />
+                      <col class="semester-col-class" />
+                      <col class="semester-col-teacher" />
+                      <col class="semester-col-room" />
+                      <col class="semester-col-schedule" />
+                    </colgroup>
+                    <thead>
+                      <tr
+                        class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700"
+                      >
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          Mã môn học
+                        </th>
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          Tên môn học
+                        </th>
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          STC
+                        </th>
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          Lớp/Nhóm
+                        </th>
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          Giảng viên
+                        </th>
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          Phòng
+                        </th>
+                        <th
+                          class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                        >
+                          Lịch học
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      id="semesterScheduleTableBody"
+                      class="divide-y divide-slate-200 dark:divide-slate-800"
+                    ></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    {{ semester_schedule_initial_payload|json_script:"semesterScheduleInitialPayload" }}
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <!-- js (sử dụng chung)-> DROPDOWN -->
+    <script src="{% static 'student/js/all-dropdown.js' %}"></script>
+    <!-- js (cá nhân semester-schedule.html) -->
+    <script src="{% static 'student/js/study-schedule/semester-schedule.js' %}"></script>
+  </body>
+</html>
+
+
+
+

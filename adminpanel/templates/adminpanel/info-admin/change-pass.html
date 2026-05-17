@@ -1,0 +1,527 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Hồ sơ cá nhân</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <style>
+      .alert-slide {
+        transform: translateX(110%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        will-change: transform, opacity;
+      }
+
+      .alert-show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .alert-hide {
+        transform: translateX(110%);
+        opacity: 0;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ admin_display_name }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 min-w-0 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3
+              class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3"
+            >
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="#"
+              >
+                <span class="material-symbols-outlined">person</span>
+                <span class="sidebar-text text-sm font-semibold"
+                  >Hồ sơ cá nhân</span
+                >
+              </a>
+            </nav>
+          </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 overflow-y-auto p-4 md:p-6 xl:p-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8 max-w-7xl mx-auto"
+          >
+            <div class="lg:col-span-1 min-w-0">
+              <div
+                class="bg-white dark:bg-[#1a222c] rounded-xl shadow-md p-8 flex flex-col items-center"
+              >
+                <img
+                  class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-32 h-32 md:w-40 md:h-40 xl:w-48 xl:h-48 mb-6 border-4 border-primary/10 shadow-lg"
+                  data-alt="Large admin portrait"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                />
+
+                <div class="text-center mb-8">
+                  <h1
+                    class="text-[#111418] dark:text-white text-xl font-bold leading-tight tracking-tight"
+                  >
+                    {{ admin_display_name }}
+                  </h1>
+                </div>
+
+                <div class="w-full space-y-3">
+                  <a
+                    href="{% url 'adminpanel:change-pass' %}"
+                    class="w-full flex items-center justify-center gap-2 rounded-lg h-12 px-4 bg-[#136dec] dark:bg-[#2d3748] text-[#f6f7f8] dark:text-white text-sm font-bold transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">key</span>
+                    <span>Đổi mật khẩu</span>
+                  </a>
+                  <a
+                    href="{% url 'adminpanel:edit-p-infor' %}"
+                    class="w-full flex items-center justify-center gap-2 rounded-lg h-12 px-4 bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111418] dark:text-white text-sm font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+                  >
+                    <span class="material-symbols-outlined text-xl">edit</span>
+                    <span>Chỉnh sửa thông tin</span>
+                  </a>
+
+                  <hr class="my-4 border-[#f0f2f4] dark:border-[#2d3748]" />
+
+                  <form method="POST" action="{% url 'webs:logout' %}">
+                    {% csrf_token %}
+                    <button
+                      type="submit"
+                      class="w-full flex items-center justify-center gap-2 rounded-lg h-12 px-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-all border border-red-200 dark:border-red-900/50"
+                    >
+                      <span class="material-symbols-outlined text-xl">
+                        logout
+                      </span>
+                      <span>Đăng xuất</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <!--  -->
+            <div class="lg:col-span-2 space-y-6 xl:space-y-8 min-w-0">
+              <section
+                class="bg-white dark:bg-[#1a222c] rounded-xl shadow-md overflow-hidden"
+              >
+                <div
+                  class="px-6 py-5 border-b border-[#f0f2f4] dark:border-[#2d3748]"
+                >
+                  <div class="flex items-center justify-between gap-3">
+                    <h2
+                      class="text-[#111418] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]"
+                    >
+                      Thiết lập mật khẩu mới
+                    </h2>
+                    {% if password_success %}
+                    <div
+                      id="changePassAlert"
+                      class="alert-slide rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700 whitespace-nowrap shrink-0"
+                    >
+                      Đổi mật khẩu thành công.
+                    </div>
+                    {% elif password_error_message %}
+                    <div
+                      id="changePassAlert"
+                      class="alert-slide rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700 whitespace-nowrap shrink-0"
+                    >
+                      {{ password_error_message }}
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="p-6">
+                  <form method="POST" action="{% url 'adminpanel:change-pass' %}" class="space-y-6">
+                    {% csrf_token %}
+                    <div class="space-y-2">
+                      <label
+                        class="text-sm font-semibold text-[#111418] dark:text-white"
+                        >Mật khẩu hiện tại</label
+                      >
+                      <div class="relative group">
+                        <div
+                          class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#617289]"
+                        >
+                          <span class="material-symbols-outlined text-xl"
+                            >lock</span
+                          >
+                        </div>
+                        <input
+                          type="password"
+                          id="password"
+                          name="password"
+                          required
+                          placeholder="Nhập mật khẩu hiện tại"
+                          class="form-input h-12 w-full rounded-lg border border-[#dbe0e6] bg-white pl-12 pr-12 text-sm placeholder:text-[#617289] placeholder:opacity-40 focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-background-dark/30"
+                        />
+                        <button
+                          type="button"
+                          onclick="togglePassword('password', 'password-icon')"
+                          class="absolute right-4 top-1/2 -translate-y-1/2 text-[#617289] hover:text-primary"
+                        >
+                          <span
+                            id="password-icon"
+                            class="material-symbols-outlined text-xl"
+                            >visibility</span
+                          >
+                        </button>
+                      </div>
+                      {% if password_form_errors.password %}
+                      <p class="text-xs text-red-600">{{ password_form_errors.password }}</p>
+                      {% endif %}
+                    </div>
+                    <div class="space-y-2">
+                      <label
+                        class="text-sm font-semibold text-[#111418] dark:text-white"
+                        >Mật khẩu mới</label
+                      >
+                      <div class="relative group">
+                        <div
+                          class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#617289]"
+                        >
+                          <span class="material-symbols-outlined text-xl"
+                            >lock_open</span
+                          >
+                        </div>
+                        <input
+                          type="password"
+                          id="password2"
+                          name="password2"
+                          required
+                          placeholder="Nhập mật khẩu mới"
+                          class="form-input h-12 w-full rounded-lg border border-[#dbe0e6] bg-white pl-12 pr-12 text-sm placeholder:text-[#617289] placeholder:opacity-40 focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-background-dark/30"
+                        />
+                        <button
+                          type="button"
+                          onclick="
+                            togglePassword('password2', 'password2-icon')
+                          "
+                          class="absolute right-4 top-1/2 -translate-y-1/2 text-[#617289] hover:text-primary"
+                        >
+                          <span
+                            id="password2-icon"
+                            class="material-symbols-outlined text-xl"
+                            >visibility</span
+                          >
+                        </button>
+                      </div>
+                      {% if password_form_errors.password2 %}
+                      <p class="text-xs text-red-600">{{ password_form_errors.password2 }}</p>
+                      {% endif %}
+                    </div>
+                    <div class="space-y-2">
+                      <label
+                        class="text-sm font-semibold text-[#111418] dark:text-white"
+                        >Xác nhận mật khẩu mới</label
+                      >
+                      <div class="relative group">
+                        <div
+                          class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#617289]"
+                        >
+                          <span class="material-symbols-outlined text-xl"
+                            >lock_reset</span
+                          >
+                        </div>
+                        <input
+                          type="password"
+                          id="password3"
+                          name="password3"
+                          required
+                          placeholder="Xác nhận lại mật khẩu mới"
+                          class="form-input h-12 w-full rounded-lg border border-[#dbe0e6] bg-white pl-12 pr-12 text-sm placeholder:text-[#617289] placeholder:opacity-40 focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-background-dark/30"
+                        />
+                        <button
+                          type="button"
+                          onclick="
+                            togglePassword('password3', 'password3-icon')
+                          "
+                          class="absolute right-4 top-1/2 -translate-y-1/2 text-[#617289] hover:text-primary"
+                        >
+                          <span
+                            id="password3-icon"
+                            class="material-symbols-outlined text-xl"
+                            >visibility</span
+                          >
+                        </button>
+                      </div>
+                      {% if password_form_errors.password3 %}
+                      <p class="text-xs text-red-600">{{ password_form_errors.password3 }}</p>
+                      {% endif %}
+                    </div>
+                    <div
+                      class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[#f0f2f4] dark:border-[#2d3748]"
+                    >
+                      <button
+                        class="flex-1 bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors shadow-sm"
+                        type="submit"
+                      >
+                        Cập nhật mật khẩu
+                      </button>
+                      <button
+                        class="flex-1 bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111418] dark:text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                        type="button"
+                      >
+                        Hủy
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </section>
+              <div
+                class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/50 p-6 rounded-xl flex gap-4"
+              >
+                <span
+                  class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-3xl shrink-0"
+                  >info</span
+                >
+                <div>
+                  <h4 class="text-blue-900 dark:text-blue-100 font-bold mb-1">
+                    Mẹo bảo mật
+                  </h4>
+                  <p
+                    class="text-blue-800 dark:text-blue-200 text-sm leading-relaxed"
+                  >
+                    Hãy sử dụng mật khẩu mạnh và không sử dụng lại mật khẩu từ
+                    các tài khoản khác. Chúng tôi khuyên bạn nên đổi mật khẩu
+                    định kỳ 6 tháng một lần để đảm bảo an toàn tối đa.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <!-- js (cá nhân change-pass.html) -->
+    <script src="{% static 'adminpanel/js/info-admin/change-pass.js' %}"></script>
+    <script>
+      (function () {
+        const alertNode = document.getElementById("changePassAlert");
+        if (!alertNode) return;
+
+        window.requestAnimationFrame(function () {
+          alertNode.classList.add("alert-show");
+        });
+
+        window.setTimeout(function () {
+          alertNode.classList.remove("alert-show");
+          alertNode.classList.add("alert-hide");
+        }, 3000);
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

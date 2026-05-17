@@ -1,0 +1,240 @@
+﻿{% load static %}
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Đăng ký</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'webs/css/signup.css' %}" />
+    <script src="{% static 'webs/js/signup.js' %}"></script>
+  </head>
+
+  <body class="bg-background-light font-display dark:bg-background-dark">
+    <div class="fixed inset-0 z-0">
+      <div
+        class="h-full w-full bg-cover bg-center blur-[2px] grayscale-[20%]"
+        style="
+          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuA2chypZG8XRd_iU3-dDk7UdeoRHFSAQsuf6eobMFg3cMX22pdAs00KCcFeFv0l3rb_fJk8XyXMAXB6vN2SHRwgcc6GyjtupFhWSfiXtCiq9Ck0UIJ2NSt5OCQht0TTc7AzcNi8tUDHxi6jhU53CIaG7RAhIIH7SgVnLRKOsXGCZdU7XVIbfh9Z-IwikjOj0axLogH1l8tpB747y63KomgiCNdJePkxCf-wSjk6MQKinUgX4TH8T1vP0ggJqx6RuvPs_XYxuhl8bbsx&quot;);
+        "
+      ></div>
+      <div class="absolute inset-0 bg-overlay"></div>
+    </div>
+
+    <div
+      class="relative z-10 flex min-h-screen flex-col items-center justify-between p-6 md:p-12"
+    >
+      <div class="flex w-full flex-grow items-center justify-center">
+        <div
+          class="flex w-full max-w-[1000px] flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-background-dark md:flex-row"
+        >
+          <div
+            class="relative hidden items-center justify-center bg-primary p-12 text-white md:flex md:w-1/2"
+          >
+            <div class="relative z-10 text-center">
+              <div class="mb-8 flex justify-center">
+                <img
+                  src="{% static 'webs/images/logo_bdu2.png' %}"
+                  alt="Logo BDU"
+                  class="max-h-28 w-auto"
+                />
+              </div>
+
+              <h2 class="mb-4 text-3xl font-bold leading-snug">
+                Khoa CNTT, Robot & Trí tuệ nhân tạo
+              </h2>
+
+              <p class="text-lg text-white/80">
+                Hỗ trợ quản lý học tập - Đại học Bình Dương
+              </p>
+
+              <div class="mt-12 flex justify-center text-sm text-white/80">
+                <div class="inline-grid gap-4">
+                  <div class="grid grid-cols-[20px_auto] items-center gap-3">
+                    <span class="material-symbols-outlined text-sm"
+                      >check_circle</span
+                    >
+                    <span>Quản lý lộ trình học tập</span>
+                  </div>
+                  <div class="grid grid-cols-[20px_auto] items-center gap-3">
+                    <span class="material-symbols-outlined text-sm"
+                      >check_circle</span
+                    >
+                    <span>Quản lý đào tạo tối ưu</span>
+                  </div>
+                  <div class="grid grid-cols-[20px_auto] items-center gap-3">
+                    <span class="material-symbols-outlined text-sm"
+                      >check_circle</span
+                    >
+                    <span>Tài liệu học thuật số hóa</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-1 flex-col justify-center bg-white p-8 dark:bg-[#1a232e] lg:p-12"
+          >
+            <div class="mb-8">
+              <h1 class="text-2xl font-bold text-[#111418] dark:text-white">
+                Tạo tài khoản sinh viên
+              </h1>
+              <p class="mt-2 text-sm text-[#617289] dark:text-gray-400">
+                Tạo tài khoản để bắt đầu truy cập vào hệ thống.
+              </p>
+            </div>
+
+            {% if error %}
+            <div
+              class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600"
+            >
+              {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="post" class="space-y-5">
+              {% csrf_token %}
+
+              <div>
+                <label
+                  class="block pb-2 text-sm font-medium text-[#111418] dark:text-white"
+                >
+                  Mã số sinh viên
+                </label>
+                <div class="relative">
+                  <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#617289]"
+                  >
+                    badge
+                  </span>
+                  <input
+                    type="text"
+                    name="username"
+                    required
+                    autocomplete="username"
+                    placeholder="Nhập mã số sinh viên"
+                    class="form-input h-12 w-full rounded-lg border border-[#dbe0e6] bg-white pl-12 pr-12 text-sm placeholder:text-[#617289] placeholder:opacity-40 focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-background-dark/30"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  class="block pb-2 text-sm font-medium text-[#111418] dark:text-white"
+                >
+                  Mật khẩu
+                </label>
+                <div class="relative">
+                  <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#617289]"
+                  >
+                    lock
+                  </span>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    placeholder="Nhập mật khẩu"
+                    class="form-input h-12 w-full rounded-lg border border-[#dbe0e6] bg-white pl-12 pr-12 text-sm placeholder:text-[#617289] placeholder:opacity-40 focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-background-dark/30"
+                  />
+                  <button
+                    type="button"
+                    onclick="togglePassword('password', 'password-icon')"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-[#617289] hover:text-primary"
+                  >
+                    <span
+                      id="password-icon"
+                      class="material-symbols-outlined text-xl"
+                      >visibility</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  class="block pb-2 text-sm font-medium text-[#111418] dark:text-white"
+                >
+                  Xác nhận mật khẩu
+                </label>
+                <div class="relative">
+                  <span
+                    class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#617289]"
+                  >
+                    lock_reset
+                  </span>
+                  <input
+                    type="password"
+                    id="password2"
+                    name="password2"
+                    required
+                    placeholder="Nhập lại mật khẩu"
+                    class="form-input h-12 w-full rounded-lg border border-[#dbe0e6] bg-white pl-12 pr-12 text-sm placeholder:text-[#617289] placeholder:opacity-40 focus:ring-2 focus:ring-primary/20 dark:border-gray-700 dark:bg-background-dark/30"
+                  />
+                  <button
+                    type="button"
+                    onclick="togglePassword('password2', 'password2-icon')"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 text-[#617289] hover:text-primary"
+                  >
+                    <span
+                      id="password2-icon"
+                      class="material-symbols-outlined text-xl"
+                      >visibility</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3.5 font-semibold text-white shadow-lg shadow-primary/20 transition hover:bg-primary/90"
+              >
+                <span>Đăng ký</span>
+                <span class="material-symbols-outlined">person_add</span>
+              </button>
+            </form>
+
+            <div
+              class="mt-8 flex flex-col gap-3 border-t border-[#f0f2f4] pt-6 dark:border-gray-800"
+            >
+              <p class="text-center text-xs text-[#617289] dark:text-gray-500">
+                Đã có tài khoản?
+                <a
+                  href="{% url 'webs:signin' %}"
+                  class="font-semibold text-primary hover:underline"
+                >
+                  Đăng nhập
+                </a>
+              </p>
+
+              <div
+                class="flex justify-center gap-4 text-xs text-[#617289] dark:text-gray-500"
+              >
+                <a href="#" class="hover:text-primary">Quy định sử dụng</a>
+                <span>&bull;</span>
+                <a href="#" class="hover:text-primary">Hỗ trợ kỹ thuật</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="w-full py-8 text-center text-xs text-white/70">
+        © 2026 Khoa CNTT - Đại học Bình Dương | All rights reserved.
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,401 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Quản lý điểm</title>
+    <script>
+      (function () {
+        document.documentElement.classList.add("score-hydrating");
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}?v=20260407-1" />
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/score-management/score-management.css' %}?v=20260427-1"
+    />
+  </head>
+
+  <body
+    data-score-dashboard-api="{% url 'adminpanel:score-dashboard-api' %}"
+    data-score-bulk-save-api="{% url 'adminpanel:score-records-bulk-save-api' %}"
+    data-score-import-template-api="{% url 'adminpanel:score-import-template-api' %}"
+    data-score-import-preview-api="{% url 'adminpanel:score-import-excel-preview-api' %}"
+    data-score-import-apply-api="{% url 'adminpanel:score-import-excel-apply-api' %}"
+    data-reset-on-reload="true"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <header
+        class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'adminpanel:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal">Danh mục môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý sinh viên</span>
+            </a>
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-semibold">Quản lý điểm</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined">notifications_active</span>
+              <span class="sidebar-text text-sm font-normal">Cảnh báo học tập</span>
+            </a>
+          </nav>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <div class="mb-8">
+            <div class="flex flex-col gap-1">
+              <h1 class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold">
+                Quản lý &amp; Cập nhật điểm
+              </h1>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Giám sát tình trạng học tập và thực hiện các biện pháp hỗ trợ kịp thời
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-start md:justify-end gap-3">
+              <a
+                href="{% url 'adminpanel:score-grade-review-management' %}"
+                class="inline-flex h-10 items-center gap-2 px-4 bg-surface border border-outline rounded-lg text-sm font-bold text-on-secondary hover:bg-slate-50 transition-all shadow-sm whitespace-nowrap"
+              >
+                <span class="material-symbols-outlined text-lg">fact_check</span>
+                Phúc khảo
+              </a>
+              <a
+                id="scoreDownloadTemplateButton"
+                href="{% url 'adminpanel:score-import-template-api' %}"
+                class="inline-flex h-10 items-center gap-2 px-4 bg-surface border border-outline rounded-lg text-sm font-bold text-on-secondary hover:bg-slate-50 transition-all shadow-sm"
+              >
+                <span class="material-symbols-outlined text-lg">download</span>
+                Tải mẫu điểm
+              </a>
+              <button
+                id="scoreImportExcelButton"
+                type="button"
+                class="inline-flex h-10 items-center gap-2 px-4 bg-surface border border-outline rounded-lg text-sm font-bold text-on-secondary hover:bg-slate-50 transition-all shadow-sm"
+              >
+                <span class="material-symbols-outlined text-lg">upload_file</span>
+                Nhập từ Excel
+              </button>
+              <input
+                id="scoreImportExcelInput"
+                type="file"
+                accept=".xlsx,.xls,.csv"
+                class="hidden"
+              />
+              <a
+                id="scoreHistoryButton"
+                href="{% url 'adminpanel:score-update-history' %}"
+                class="inline-flex h-10 items-center gap-2 px-4 bg-surface border border-outline rounded-lg text-sm font-bold text-on-secondary hover:bg-slate-50 transition-all shadow-sm"
+              >
+                <span class="material-symbols-outlined text-lg" data-icon="history">history</span>
+                Lịch sử
+              </a>
+              <button
+                id="scoreSaveAllButton"
+                class="inline-flex h-10 items-center gap-2 px-6 bg-primary text-white rounded-lg text-sm font-bold hover:opacity-90 transition-all shadow-md shadow-primary/20"
+              >
+                <span class="material-symbols-outlined text-lg" data-icon="save">save</span>
+                Công bố điểm
+              </button>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <span
+                id="scoreSectionCodeBadge"
+                class="inline-flex items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold tracking-normal text-blue-700"
+                >Lớp học phần: IT4012</span
+              >
+              <h3 id="scoreSectionNameLabel" class="text-lg font-semibold text-slate-700 leading-tight">
+                Cấu trúc dữ liệu &amp; Giải thuật
+              </h3>
+            </div>
+          </div>
+
+          <section class="relative z-20 mb-8 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[34fr_27fr_28fr_11fr] items-stretch">
+            <div class="min-w-0 h-full bg-white p-3 rounded-lg border border-slate-100 overflow-visible">
+              <div class="grid w-full grid-cols-1 sm:grid-cols-[0.9fr_1.25fr_0.9fr] gap-3 items-end">
+                <div class="w-full min-w-0">
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Lớp/khóa</label>
+                  <select
+                    id="scoreCohortFilter"
+                    class="w-full h-10 min-w-0 border-none bg-surface-container rounded-lg text-sm font-medium focus:ring-1 focus:ring-primary py-0 px-3 overflow-hidden text-ellipsis whitespace-nowrap"
+                  >
+                    <option value="">Tất cả</option>
+                  </select>
+                </div>
+                <div class="w-full min-w-0">
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Năm học</label>
+                  <select
+                    id="scoreAcademicYearFilter"
+                    class="w-full h-10 min-w-0 border-none bg-surface-container rounded-lg text-sm font-medium focus:ring-1 focus:ring-primary py-0 px-3 overflow-hidden text-ellipsis whitespace-nowrap"
+                  >
+                    <option value="">Tất cả</option>
+                  </select>
+                </div>
+                <div class="w-full min-w-0">
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Học kỳ</label>
+                  <select
+                    id="scoreSemesterFilter"
+                    class="w-full h-10 min-w-0 border-none bg-surface-container rounded-lg text-sm font-medium focus:ring-1 focus:ring-primary py-0 px-3 overflow-hidden text-ellipsis whitespace-nowrap"
+                  >
+                    <option value="">Tất cả</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="min-w-0 h-full bg-white p-3 rounded-lg border border-slate-100">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Chuyên ngành</label>
+              <select
+                id="scoreMajorFilter"
+                class="w-full h-10 min-w-0 border-none bg-surface-container rounded-lg text-sm font-medium focus:ring-1 focus:ring-primary py-0 px-3 overflow-hidden text-ellipsis whitespace-nowrap"
+              >
+                <option value="">Tất cả chuyên ngành</option>
+              </select>
+            </div>
+            <div class="min-w-0 h-full bg-white p-3 rounded-lg border border-slate-100">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Lớp học phần</label>
+              <select
+                id="scoreSectionFilter"
+                class="block w-full h-10 min-w-0 max-w-full box-border border-none bg-surface-container rounded-lg text-sm font-medium focus:ring-1 focus:ring-primary py-0 px-3 overflow-hidden text-ellipsis whitespace-nowrap"
+              >
+                <option value="">Đang tải lớp học phần...</option>
+              </select>
+            </div>
+            <div class="min-w-0 h-full bg-white p-3 rounded-lg border border-slate-100">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Cách tính điểm</label>
+              <select
+                id="scoreGradingTypeFilter"
+                class="w-full h-10 min-w-0 border-none bg-surface-container rounded-lg text-sm font-medium focus:ring-1 focus:ring-primary py-0 px-3"
+              >
+                <option value="30_70">40/60</option>
+                <option value="0_100">0/100</option>
+              </select>
+            </div>
+          </section>
+
+          <div class="relative z-0 bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="bg-slate-50/50 border-b border-slate-100">
+                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Mã sinh viên</th>
+                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-center">Họ tên</th>
+                    <th id="scoreProcessHeader" class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-center">Điểm quá trình (40%)</th>
+                    <th id="scoreFinalExamHeader" class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-center">Điểm thi kết thúc (60%)</th>
+                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-center">Điểm tổng kết</th>
+                    <th class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="scoreTableBody" class="divide-y divide-slate-50" aria-busy="false"></tbody>
+              </table>
+            </div>
+            <div class="px-6 py-4 flex items-center justify-between border-t border-slate-100 bg-slate-50/30">
+              <p id="scoreRangeLabel" class="text-[10px] font-bold text-slate-500 uppercase">
+                Hiển thị 0 - 0 trong tổng số 0 môn học
+              </p>
+              <div class="flex items-center gap-2">
+                <button
+                  id="scorePagePrevButton"
+                  class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-400 hover:text-primary transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </button>
+                <div id="scorePageButtons" class="flex items-center gap-2"></div>
+                <button
+                  id="scorePageNextButton"
+                  class="w-8 h-8 flex items-center justify-center rounded border border-slate-200 bg-white text-slate-400 hover:text-primary transition-colors"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div
+      id="scorePublishConfirmModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 px-4"
+      aria-hidden="true"
+    >
+      <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <h2 class="text-lg font-bold text-slate-800">Xác nhận công bố điểm</h2>
+        <p class="mt-3 text-sm text-slate-600">Bạn có chắc muốn công bố toàn bộ điểm không?</p>
+        <div class="mt-6 flex items-center justify-end gap-3">
+          <button
+            id="scorePublishConfirmCancel"
+            type="button"
+            class="inline-flex h-10 items-center rounded-lg border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+          >
+            Hủy
+          </button>
+          <button
+            id="scorePublishConfirmAccept"
+            type="button"
+            class="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:opacity-90 transition-all"
+          >
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="{% static 'adminpanel/js/all-menu.js' %}?v=20260407-1"></script>
+    <script src="{% static 'adminpanel/js/score-management/score-management.js' %}?v=20260511-1"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

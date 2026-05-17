@@ -1,0 +1,651 @@
+html.open-course-hydrating #openCourseRepositoryList,
+html.open-course-hydrating #openCourseTableBody {
+  visibility: hidden;
+}
+
+:root {
+  --open-course-header-height: 0px;
+  --open-course-sticky-top: 0px;
+  --open-course-sticky-max-height: 100vh;
+  --open-course-repository-max-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .open-course-repository-panel {
+    height: var(--open-course-repository-max-height, 100vh);
+    max-height: var(--open-course-repository-max-height, 100vh);
+    min-height: 0;
+  }
+
+  .open-course-sticky-column {
+    position: sticky;
+    top: var(--open-course-sticky-top, 0px);
+    align-self: start;
+    z-index: 10;
+  }
+
+  .open-course-sticky-column--right {
+    max-height: var(--open-course-sticky-max-height, 100vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.open-course-status-stack {
+  min-height: 1.5rem;
+  line-height: 1;
+}
+
+.open-course-status-badge {
+  line-height: 1;
+}
+
+.open-course-status-badge .material-symbols-outlined {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.open-course-status-message {
+  line-height: 1.25rem;
+}
+
+.open-course-row-wishlist {
+  background-color: #fffbeb;
+}
+
+.open-course-row-wishlist td:first-child {
+  border-left: 4px solid #f59e0b;
+}
+
+html.dark .open-course-row-wishlist {
+  background-color: rgba(245, 158, 11, 0.12);
+}
+
+.open-course-filter-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 30;
+  overflow: visible;
+}
+
+.open-course-filter-item {
+  flex: 0 0 auto;
+}
+
+.open-course-registration-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #dbe7ff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+}
+
+.open-course-registration-state-btn {
+  min-width: 3rem;
+  border: 0;
+  border-right: 1px solid #dbe7ff;
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  color: #047857;
+}
+
+.open-course-registration-action-btn {
+  white-space: nowrap;
+  min-width: 3rem;
+  border: 0;
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+}
+
+.open-course-registration-group .material-symbols-outlined {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.open-course-term-field {
+  width: auto;
+}
+
+.open-course-term-year-select {
+  width: 6.25rem;
+  min-width: 6.25rem;
+}
+
+.open-course-term-semester-select {
+  width: 4rem;
+  min-width: 4rem;
+}
+
+.open-course-term-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+  padding-right: 0.75rem;
+}
+
+.open-course-term-dropdown {
+  width: 100%;
+}
+
+.open-course-term-year-dropdown {
+  width: 6.25rem;
+  min-width: 6.25rem;
+}
+
+.open-course-term-semester-dropdown {
+  width: 4rem;
+  min-width: 4rem;
+}
+
+.open-course-term-trigger {
+  color: #1e56c9;
+  font-weight: 600;
+  justify-content: flex-start;
+}
+
+.open-course-term-year-bg {
+  background-color: #eaf3ff;
+  border: 1px solid #cfe2ff;
+}
+
+.open-course-term-semester-bg {
+  background-color: #eaf3ff;
+  border: 1px solid #cfe2ff;
+}
+
+html.dark .open-course-term-year-bg {
+  background-color: #1f2937;
+  border-color: #334155;
+}
+
+html.dark .open-course-term-semester-bg {
+  background-color: #1f2937;
+  border-color: #334155;
+}
+
+.open-course-cohort-dropdown {
+  position: relative;
+  width: 100%;
+  z-index: 40;
+}
+
+.open-course-filter-dropdown {
+  position: relative;
+  z-index: 45;
+}
+
+.open-course-repository-major-dropdown {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 7.75rem);
+}
+
+.open-course-repository-credits-dropdown {
+  flex: 0 0 7.25rem;
+}
+
+.open-course-filter-trigger {
+  width: 100%;
+  height: 2.25rem;
+  border: 1px solid #cfe2ff;
+  border-radius: 0.625rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.72rem;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.open-course-filter-trigger:hover {
+  border-color: #b9d5ff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.open-course-filter-trigger:focus-visible {
+  outline: none;
+  border-color: #9fc2ff;
+  box-shadow: 0 0 0 3px rgba(30, 109, 249, 0.13), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.open-course-filter-trigger-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: #64748b;
+}
+
+.open-course-filter-trigger-label.is-selected {
+  color: #1e56c9;
+  font-weight: 600;
+}
+
+/* Bộ lọc kho môn (Chuyên ngành, Tín chỉ) hiển thị kiểu chữ bình thường, không đậm. */
+.open-course-repository-major-dropdown .open-course-filter-trigger-label.is-selected,
+.open-course-repository-credits-dropdown .open-course-filter-trigger-label.is-selected {
+  color: #1e56c9;
+  font-weight: 400;
+}
+
+.open-course-repository-major-dropdown .open-course-filter-trigger,
+.open-course-repository-credits-dropdown .open-course-filter-trigger {
+  padding-left: 0.78rem;
+  padding-right: 0.78rem;
+  font-weight: 400;
+}
+
+.open-course-filter-arrow {
+  font-size: 1.125rem;
+  color: #64748b;
+  pointer-events: none;
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.open-course-filter-dropdown.is-open .open-course-filter-arrow {
+  transform: rotate(180deg);
+  color: #1e56c9;
+}
+
+.open-course-filter-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 60;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  padding: 0.35rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.open-course-filter-menu::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.open-course-filter-option {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  padding: 0.5rem 0.62rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, font-weight 0.15s ease;
+}
+
+.open-course-term-year-dropdown .open-course-filter-menu {
+  width: auto;
+  min-width: 6.75rem;
+}
+
+.open-course-term-year-dropdown .open-course-filter-option {
+  white-space: nowrap;
+}
+
+.open-course-filter-option:hover {
+  background-color: #f3f8ff;
+}
+
+.open-course-filter-option.is-active {
+  background-color: #edf4ff;
+  color: #1d4fb5;
+  font-weight: 400;
+}
+
+.open-course-filter-option:focus-visible {
+  outline: none;
+  background-color: #eaf2ff;
+}
+
+.open-course-filter-native {
+  position: absolute;
+  width: 1px;
+  min-width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.open-course-cohort-trigger {
+  width: 100%;
+  height: 2.25rem;
+  border: 1px solid #111827;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.72rem;
+  color: #1e56c9;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.open-course-cohort-trigger:hover {
+  border-color: #111827;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.open-course-cohort-trigger:focus-visible {
+  outline: none;
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.open-course-cohort-trigger-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.open-course-cohort-arrow {
+  font-size: 1.125rem;
+  color: #1f2937;
+  pointer-events: none;
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.open-course-cohort-dropdown.is-open .open-course-cohort-arrow {
+  transform: rotate(180deg);
+  color: #1e56c9;
+}
+
+.open-course-cohort-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.45rem);
+  bottom: auto;
+  z-index: 60;
+  width: 100%;
+  background: #f3f4f6;
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  padding: 0.35rem;
+  max-height: 10.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.open-course-cohort-dropdown.open-course-cohort-dropdown--up .open-course-cohort-menu {
+  top: auto;
+  bottom: calc(100% + 0.45rem);
+}
+
+.open-course-cohort-menu::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.open-course-cohort-option {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #1e293b;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  padding: 0.55rem 0.62rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.open-course-cohort-option:hover {
+  background-color: #f3f8ff;
+}
+
+.open-course-cohort-option.is-active {
+  background-color: #edf4ff;
+  color: #1d4fb5;
+  font-weight: 400;
+}
+
+.open-course-cohort-option:focus-visible {
+  outline: none;
+  background-color: #eaf2ff;
+}
+
+.open-course-class-cohort-filter--native {
+  position: absolute;
+  width: 1px;
+  min-width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.open-course-class-cohort-filter {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 2.5rem;
+  border: 1px solid #111827;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #1e56c9;
+  padding-left: 0.75rem;
+  padding-right: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M6 8l4 4 4-4' stroke='%231f2937' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem 1rem;
+}
+
+.open-course-max-credits-input {
+  appearance: textfield;
+  border: 1px solid #cfe2ff;
+  background: #ffffff;
+  color: #1e56c9;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.open-course-max-credits-input:hover {
+  border-color: #b9d5ff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.open-course-max-credits-input:focus {
+  outline: none;
+  border-color: #9fc2ff;
+  box-shadow: 0 0 0 3px rgba(30, 109, 249, 0.13), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.open-course-max-credits-input::-webkit-outer-spin-button,
+.open-course-max-credits-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.open-course-primary-action-btn {
+  border: 1px solid #1d4ed8;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.open-course-primary-action-btn:hover {
+  filter: brightness(1.04);
+}
+
+.open-course-credits-combo {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cfe2ff;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.open-course-credits-combo-divider {
+  display: block;
+  flex: 0 0 1px;
+  align-self: stretch;
+  width: 1px;
+  min-height: 100%;
+  background: #9fbaf0;
+  opacity: 1;
+}
+
+.open-course-credits-combo-input {
+  appearance: textfield;
+  width: 3.6rem;
+  min-width: 3.6rem;
+  border: 0;
+  background: transparent;
+  color: #1e56c9;
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.open-course-credits-combo-input:hover {
+  background: #f8fbff;
+}
+
+.open-course-credits-combo-input:focus {
+  outline: none;
+  background: #f3f8ff;
+}
+
+.open-course-credits-combo:focus-within {
+  border-color: #9fc2ff;
+  box-shadow: 0 0 0 3px rgba(30, 109, 249, 0.13), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.open-course-credits-combo-input::-webkit-outer-spin-button,
+.open-course-credits-combo-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+html.dark .open-course-registration-group {
+  border-color: #334155;
+  box-shadow: none;
+}
+
+html.dark .open-course-registration-state-btn {
+  border-right-color: #334155;
+  background: #064e3b;
+  color: #a7f3d0;
+}
+
+html.dark .open-course-registration-action-btn {
+  background: linear-gradient(180deg, #be123c 0%, #9f1239 100%);
+}
+
+html.dark .open-course-credits-combo {
+  border-color: #334155;
+  background: #111827;
+  box-shadow: none;
+}
+
+html.dark .open-course-credits-combo-divider {
+  background: #4b5f80;
+}
+
+html.dark .open-course-credits-combo-input {
+  color: #93c5fd;
+}
+
+html.dark .open-course-credits-combo-input:hover,
+html.dark .open-course-credits-combo-input:focus {
+  background: #0f172a;
+}
+
+.open-course-class-cohort-filter:hover {
+  border-color: #111827;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.open-course-class-cohort-filter:focus {
+  outline: none;
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.open-course-class-cohort-filter option {
+  background-color: #ffffff;
+  color: #0f172a;
+  padding: 8px 10px;
+}
+
+.open-course-class-cohort-filter option:checked {
+  background-color: #1f63c8;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.open-course-class-cohort-filter option:hover {
+  background-color: #f3f8ff;
+}
+
+.open-course-class-cohort-filter.open-course-class-cohort-filter--native {
+  width: 1px;
+  min-width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: none;
+}

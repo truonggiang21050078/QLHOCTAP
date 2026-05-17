@@ -1,0 +1,397 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+/* =========================================================
+   Base styles
+   ========================================================= */
+
+body {
+  font-family: "Lexend", sans-serif;
+  background-color: #f6f7f8;
+  color: #111418;
+}
+
+html.dark body {
+  background-color: #101822;
+  color: #ffffff;
+}
+
+/* Freeze visual transitions while initial data is hydrating to prevent full-page flicker. */
+body.training-preload,
+body.training-preload * {
+  transition: none !important;
+}
+
+/* Hide dynamic content while hydrating to avoid stacked/overlapped UI on reload. */
+body.training-preload #trainingMainScrollArea {
+  position: relative;
+}
+
+body.training-preload #trainingMainScrollArea > * {
+  visibility: hidden;
+}
+
+body.training-preload #trainingMainScrollArea::before {
+  content: "Đang tải dữ liệu...";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #617289;
+}
+
+html.dark body.training-preload #trainingMainScrollArea::before {
+  color: #97a5b6;
+}
+
+body.training-preload #trainingRepositoryList > *,
+body.training-preload #trainingMandatoryList > *,
+body.training-preload #trainingElectiveList > * {
+  visibility: hidden;
+}
+
+.training-syncing {
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.training-loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.training-skeleton-row {
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(219, 224, 230, 0.55) 0%,
+    rgba(219, 224, 230, 0.95) 50%,
+    rgba(219, 224, 230, 0.55) 100%
+  );
+  background-size: 200% 100%;
+  animation: training-skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes training-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* =========================================================
+   Custom Scrollbar
+   ========================================================= */
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #dbe0e6;
+  border-radius: 10px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #617289;
+}
+
+@media (min-width: 1024px) {
+  .training-repository-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    align-self: flex-start;
+  }
+
+  .training-repository-card {
+    height: calc(100vh - 8rem) !important;
+    min-height: 34rem;
+  }
+
+  #trainingRepositoryList {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.training-repository-filter-dropdown {
+  position: relative;
+  z-index: 30;
+}
+
+.training-repository-major-dropdown {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.training-repository-credits-dropdown {
+  flex: 0 0 7rem;
+}
+
+.training-repository-filter-trigger {
+  width: 100%;
+  height: 2.25rem;
+  border: 1px solid #cfe2ff;
+  border-radius: 0.625rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.72rem;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.training-repository-filter-trigger:hover {
+  border-color: #b9d5ff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.training-repository-filter-trigger:focus-visible {
+  outline: none;
+  border-color: #9fc2ff;
+  box-shadow: 0 0 0 3px rgba(30, 109, 249, 0.13), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.training-repository-filter-trigger-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: #64748b;
+}
+
+.training-repository-filter-trigger-label.is-selected {
+  color: #1e56c9;
+  font-weight: 500;
+}
+
+.training-repository-filter-arrow {
+  font-size: 1.125rem;
+  color: #64748b;
+  pointer-events: none;
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.training-repository-filter-dropdown.is-open .training-repository-filter-arrow {
+  transform: rotate(180deg);
+  color: #1e56c9;
+}
+
+.training-repository-filter-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 40;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  padding: 0.35rem;
+  max-height: 12rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Major dropdown in "Kho môn học": show full menu without inner scrollbar */
+.training-repository-major-dropdown .training-repository-filter-menu {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.training-repository-credits-dropdown .training-repository-filter-menu {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.training-repository-filter-option {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  padding: 0.5rem 0.62rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, font-weight 0.15s ease;
+}
+
+.training-repository-filter-option:hover {
+  background-color: #f3f8ff;
+}
+
+.training-repository-filter-option.is-active {
+  background-color: #edf4ff;
+  color: #1d4fb5;
+  font-weight: 500;
+}
+
+.training-repository-filter-option:focus-visible {
+  outline: none;
+  background-color: #eaf2ff;
+}
+
+.training-repository-filter-native {
+  position: absolute;
+  width: 1px;
+  min-width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.training-create-major-dropdown {
+  position: relative;
+}
+
+.training-create-major-native {
+  position: absolute;
+  width: 1px;
+  min-width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.training-create-major-trigger {
+  width: 100%;
+  height: 2.75rem;
+  border: 1px solid #cfe2ff;
+  border-radius: 0.625rem;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.9rem;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.training-create-major-trigger:hover {
+  border-color: #b9d5ff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09);
+}
+
+.training-create-major-trigger:focus-visible {
+  outline: none;
+  border-color: #9fc2ff;
+  box-shadow: 0 0 0 3px rgba(30, 109, 249, 0.13), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.training-create-major-trigger-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: #64748b;
+}
+
+.training-create-major-trigger-label.is-selected {
+  color: #1e56c9;
+  font-weight: 600;
+}
+
+.training-create-major-arrow {
+  font-size: 1.25rem;
+  color: #64748b;
+  pointer-events: none;
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.training-create-major-dropdown.is-open .training-create-major-arrow {
+  transform: rotate(180deg);
+  color: #1e56c9;
+}
+
+.training-create-major-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 60;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  padding: 0.35rem;
+  max-height: none;
+  overflow-y: visible;
+}
+
+.training-create-major-option {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  padding: 0.5rem 0.62rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, font-weight 0.15s ease;
+}
+
+.training-create-major-option:hover {
+  background-color: #f3f8ff;
+}
+
+.training-create-major-option.is-active {
+  background-color: #edf4ff;
+  color: #1d4fb5;
+  font-weight: 600;
+}

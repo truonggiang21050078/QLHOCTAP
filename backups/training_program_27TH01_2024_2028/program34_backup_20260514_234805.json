@@ -1,0 +1,1655 @@
+{
+  "meta": {
+    "backup_at": "2026-05-14T23:48:05.177210+00:00",
+    "scope": "TrainingProgram id=34 only"
+  },
+  "training_program": {
+    "id": 34,
+    "major": "Robotics & Trí tuệ nhân tạo",
+    "cohort": "27TH01",
+    "academic_year": "2024-2028",
+    "is_published": false,
+    "is_restored": true,
+    "required_credits": 163,
+    "mandatory_credits": 119,
+    "elective_credits": 44,
+    "min_elective_credits": 12,
+    "planned_semesters": 12,
+    "created_at": "2026-05-09T09:38:53.628000+00:00",
+    "updated_at": "2026-05-14T03:27:44.570786+00:00"
+  },
+  "courses": [
+    {
+      "id": 1431,
+      "program_id": 34,
+      "subject_id": 717,
+      "section_type": "elective",
+      "display_order": 1,
+      "mandatory_group_id": null,
+      "elective_group_id": 102,
+      "subject": {
+        "id": 717,
+        "subject_code": "CHN0052",
+        "subject_name": "Tiếng Hoa 1",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1432,
+      "program_id": 34,
+      "subject_id": 718,
+      "section_type": "elective",
+      "display_order": 2,
+      "mandatory_group_id": null,
+      "elective_group_id": 102,
+      "subject": {
+        "id": 718,
+        "subject_code": "CHN0062",
+        "subject_name": "Tiếng Hoa 2",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1433,
+      "program_id": 34,
+      "subject_id": 719,
+      "section_type": "elective",
+      "display_order": 3,
+      "mandatory_group_id": null,
+      "elective_group_id": 102,
+      "subject": {
+        "id": 719,
+        "subject_code": "JAP0044",
+        "subject_name": "Tiếng Nhật",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1434,
+      "program_id": 34,
+      "subject_id": 720,
+      "section_type": "elective",
+      "display_order": 4,
+      "mandatory_group_id": null,
+      "elective_group_id": 102,
+      "subject": {
+        "id": 720,
+        "subject_code": "KOR0044",
+        "subject_name": "Tiếng Hàn",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1435,
+      "program_id": 34,
+      "subject_id": 734,
+      "section_type": "elective",
+      "display_order": 5,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 734,
+        "subject_code": "INF0823",
+        "subject_name": "Thiết kế web",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1436,
+      "program_id": 34,
+      "subject_id": 735,
+      "section_type": "elective",
+      "display_order": 6,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 735,
+        "subject_code": "BSC0092",
+        "subject_name": "Phương pháp luận nghiên cứu khoa học",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1437,
+      "program_id": 34,
+      "subject_id": 736,
+      "section_type": "elective",
+      "display_order": 7,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 736,
+        "subject_code": "INF0992",
+        "subject_name": "Công nghệ IoT",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1438,
+      "program_id": 34,
+      "subject_id": 737,
+      "section_type": "elective",
+      "display_order": 8,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 737,
+        "subject_code": "INF0243",
+        "subject_name": "Lập trình web",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1439,
+      "program_id": 34,
+      "subject_id": 738,
+      "section_type": "elective",
+      "display_order": 9,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 738,
+        "subject_code": "INF1033",
+        "subject_name": "Xây dựng HTTT trên các framework",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1440,
+      "program_id": 34,
+      "subject_id": 739,
+      "section_type": "elective",
+      "display_order": 10,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 739,
+        "subject_code": "INF0283",
+        "subject_name": "Lập trình .NET và C#",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1441,
+      "program_id": 34,
+      "subject_id": 740,
+      "section_type": "elective",
+      "display_order": 11,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 740,
+        "subject_code": "INF0322",
+        "subject_name": "Thương mại điện tử và ứng dụng",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1442,
+      "program_id": 34,
+      "subject_id": 741,
+      "section_type": "elective",
+      "display_order": 12,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 741,
+        "subject_code": "INF0912",
+        "subject_name": "An ninh mạng",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1443,
+      "program_id": 34,
+      "subject_id": 742,
+      "section_type": "elective",
+      "display_order": 13,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 742,
+        "subject_code": "INF0303",
+        "subject_name": "Lập trình trên thiết bị di động",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1444,
+      "program_id": 34,
+      "subject_id": 743,
+      "section_type": "elective",
+      "display_order": 14,
+      "mandatory_group_id": null,
+      "elective_group_id": 103,
+      "subject": {
+        "id": 743,
+        "subject_code": "INF0103",
+        "subject_name": "Nhập môn Trí tuệ nhân tạo",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1445,
+      "program_id": 34,
+      "subject_id": 753,
+      "section_type": "elective",
+      "display_order": 15,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 753,
+        "subject_code": "INF1063",
+        "subject_name": "Học máy",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1446,
+      "program_id": 34,
+      "subject_id": 754,
+      "section_type": "elective",
+      "display_order": 16,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 754,
+        "subject_code": "INF1073",
+        "subject_name": "Xử lý ngôn ngữ tự nhiên",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1447,
+      "program_id": 34,
+      "subject_id": 755,
+      "section_type": "elective",
+      "display_order": 17,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 755,
+        "subject_code": "INF1143",
+        "subject_name": "Xử lý ảnh số và thị giác máy tính",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1448,
+      "program_id": 34,
+      "subject_id": 756,
+      "section_type": "elective",
+      "display_order": 18,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 756,
+        "subject_code": "INF1213",
+        "subject_name": "Robot công nghiệp",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1449,
+      "program_id": 34,
+      "subject_id": 757,
+      "section_type": "elective",
+      "display_order": 19,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 757,
+        "subject_code": "INF1473",
+        "subject_name": "Học sâu",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1450,
+      "program_id": 34,
+      "subject_id": 758,
+      "section_type": "elective",
+      "display_order": 20,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 758,
+        "subject_code": "INF1083",
+        "subject_name": "Phát triển ứng dụng trí tuệ nhân tạo",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1451,
+      "program_id": 34,
+      "subject_id": 759,
+      "section_type": "elective",
+      "display_order": 21,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 759,
+        "subject_code": "INF1203",
+        "subject_name": "Hệ thống thông minh",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Robotics & Trí tuệ nhân tạo"
+      }
+    },
+    {
+      "id": 1452,
+      "program_id": 34,
+      "subject_id": 760,
+      "section_type": "elective",
+      "display_order": 22,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 760,
+        "subject_code": "INF1463",
+        "subject_name": "Khai phá dữ liệu",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Khoa học dữ liệu"
+      }
+    },
+    {
+      "id": 1453,
+      "program_id": 34,
+      "subject_id": 761,
+      "section_type": "elective",
+      "display_order": 23,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 761,
+        "subject_code": "INF1023",
+        "subject_name": "Khoa học dữ liệu và ứng dụng",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Khoa học dữ liệu"
+      }
+    },
+    {
+      "id": 1457,
+      "program_id": 34,
+      "subject_id": 766,
+      "section_type": "elective",
+      "display_order": 27,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 766,
+        "subject_code": "INF1203",
+        "subject_name": "Hệ thống thông minh",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Khoa học dữ liệu"
+      }
+    },
+    {
+      "id": 1458,
+      "program_id": 34,
+      "subject_id": 767,
+      "section_type": "elective",
+      "display_order": 28,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 767,
+        "subject_code": "INF0653",
+        "subject_name": "Kiến trúc phần mềm hiện đại",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1459,
+      "program_id": 34,
+      "subject_id": 769,
+      "section_type": "elective",
+      "display_order": 29,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 769,
+        "subject_code": "INF0863",
+        "subject_name": "Lập trình Games",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1460,
+      "program_id": 34,
+      "subject_id": 770,
+      "section_type": "elective",
+      "display_order": 30,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 770,
+        "subject_code": "INF1443",
+        "subject_name": "Thiết kế UX/UI",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1461,
+      "program_id": 34,
+      "subject_id": 771,
+      "section_type": "elective",
+      "display_order": 31,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 771,
+        "subject_code": "INF1353",
+        "subject_name": "Phát triển ứng dụng Thực tế ảo",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1462,
+      "program_id": 34,
+      "subject_id": 772,
+      "section_type": "elective",
+      "display_order": 32,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 772,
+        "subject_code": "INF1303",
+        "subject_name": "Phân tích dữ liệu kinh doanh",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1463,
+      "program_id": 34,
+      "subject_id": 773,
+      "section_type": "elective",
+      "display_order": 33,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 773,
+        "subject_code": "INF1263",
+        "subject_name": "Kiểm thử phần mềm",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1464,
+      "program_id": 34,
+      "subject_id": 774,
+      "section_type": "elective",
+      "display_order": 34,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 774,
+        "subject_code": "INF1203",
+        "subject_name": "Hệ thống thông minh",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Kỹ thuật phần mềm"
+      }
+    },
+    {
+      "id": 1465,
+      "program_id": 34,
+      "subject_id": 775,
+      "section_type": "elective",
+      "display_order": 35,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 775,
+        "subject_code": "INF1413",
+        "subject_name": "Cơ sở tạo hình",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1466,
+      "program_id": 34,
+      "subject_id": 776,
+      "section_type": "elective",
+      "display_order": 36,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 776,
+        "subject_code": "INF1423",
+        "subject_name": "Thiết kế hình ảnh",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1467,
+      "program_id": 34,
+      "subject_id": 777,
+      "section_type": "elective",
+      "display_order": 37,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 777,
+        "subject_code": "INF1433",
+        "subject_name": "Thiết kế minh hoạ",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1468,
+      "program_id": 34,
+      "subject_id": 778,
+      "section_type": "elective",
+      "display_order": 38,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 778,
+        "subject_code": "INF1483",
+        "subject_name": "Thiết kế đa truyền thông",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1469,
+      "program_id": 34,
+      "subject_id": 779,
+      "section_type": "elective",
+      "display_order": 39,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 779,
+        "subject_code": "INF1493",
+        "subject_name": "Thiết kế đồ họa",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1470,
+      "program_id": 34,
+      "subject_id": 780,
+      "section_type": "elective",
+      "display_order": 40,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 780,
+        "subject_code": "INF1502",
+        "subject_name": "Xử lý hậu kỳ",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1471,
+      "program_id": 34,
+      "subject_id": 781,
+      "section_type": "elective",
+      "display_order": 41,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 781,
+        "subject_code": "INF1203",
+        "subject_name": "Hệ thống thông minh",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Thiết kế đồ họa"
+      }
+    },
+    {
+      "id": 1472,
+      "program_id": 34,
+      "subject_id": 782,
+      "section_type": "elective",
+      "display_order": 42,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 782,
+        "subject_code": "INF0893",
+        "subject_name": "Mật mã và An toàn thông tin",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1473,
+      "program_id": 34,
+      "subject_id": 783,
+      "section_type": "elective",
+      "display_order": 43,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 783,
+        "subject_code": "INF0903",
+        "subject_name": "Thâm nhập và phòng thủ",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1474,
+      "program_id": 34,
+      "subject_id": 784,
+      "section_type": "elective",
+      "display_order": 44,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 784,
+        "subject_code": "INF1283",
+        "subject_name": "Phân tích và đánh giá An toàn thông tin",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1475,
+      "program_id": 34,
+      "subject_id": 785,
+      "section_type": "elective",
+      "display_order": 45,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 785,
+        "subject_code": "INF0953",
+        "subject_name": "An ninh cơ sở dữ liệu",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1476,
+      "program_id": 34,
+      "subject_id": 786,
+      "section_type": "elective",
+      "display_order": 46,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 786,
+        "subject_code": "INF1243",
+        "subject_name": "Phân tích mã độc và kỹ thuật dịch ngược",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1477,
+      "program_id": 34,
+      "subject_id": 787,
+      "section_type": "elective",
+      "display_order": 47,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 787,
+        "subject_code": "INF1273",
+        "subject_name": "Bảo mật IoT",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1478,
+      "program_id": 34,
+      "subject_id": 788,
+      "section_type": "elective",
+      "display_order": 48,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 788,
+        "subject_code": "INF1203",
+        "subject_name": "Hệ thống thông minh",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Mạng máy tính và an toàn thông tin"
+      }
+    },
+    {
+      "id": 1480,
+      "program_id": 34,
+      "subject_id": 790,
+      "section_type": "elective",
+      "display_order": 50,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 790,
+        "subject_code": "INF1053",
+        "subject_name": "Quản trị hệ thống thông tin",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Hệ thống thông tin"
+      }
+    },
+    {
+      "id": 1481,
+      "program_id": 34,
+      "subject_id": 791,
+      "section_type": "elective",
+      "display_order": 51,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 791,
+        "subject_code": "INF1363",
+        "subject_name": "Kỹ thuật phân tích yêu cầu",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Hệ thống thông tin"
+      }
+    },
+    {
+      "id": 1483,
+      "program_id": 34,
+      "subject_id": 793,
+      "section_type": "elective",
+      "display_order": 53,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 793,
+        "subject_code": "INF0853",
+        "subject_name": "Cơ sở dữ liệu phân tán",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Hệ thống thông tin"
+      }
+    },
+    {
+      "id": 1484,
+      "program_id": 34,
+      "subject_id": 794,
+      "section_type": "elective",
+      "display_order": 54,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 794,
+        "subject_code": "INF1512",
+        "subject_name": "Phân tích thiết kế hệ thống thông tin",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Hệ thống thông tin"
+      }
+    },
+    {
+      "id": 1485,
+      "program_id": 34,
+      "subject_id": 795,
+      "section_type": "elective",
+      "display_order": 55,
+      "mandatory_group_id": null,
+      "elective_group_id": 104,
+      "subject": {
+        "id": 795,
+        "subject_code": "INF1203",
+        "subject_name": "Hệ thống thông minh",
+        "academic_year": "4",
+        "semester": 1,
+        "major": "Hệ thống thông tin"
+      }
+    },
+    {
+      "id": 1487,
+      "program_id": 34,
+      "subject_id": 692,
+      "section_type": "mandatory",
+      "display_order": 1,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 692,
+        "subject_code": "PHE0251",
+        "subject_name": "Giáo dục thể chất 1 (*)",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1488,
+      "program_id": 34,
+      "subject_id": 693,
+      "section_type": "mandatory",
+      "display_order": 2,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 693,
+        "subject_code": "PHE0261",
+        "subject_name": "Giáo dục thể chất 2 (*)",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1489,
+      "program_id": 34,
+      "subject_id": 694,
+      "section_type": "mandatory",
+      "display_order": 3,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 694,
+        "subject_code": "PHE0271",
+        "subject_name": "Giáo dục thể chất 3 (*)",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1490,
+      "program_id": 34,
+      "subject_id": 695,
+      "section_type": "mandatory",
+      "display_order": 4,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 695,
+        "subject_code": "POL0043",
+        "subject_name": "Triết học Mác - Lênin",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1491,
+      "program_id": 34,
+      "subject_id": 696,
+      "section_type": "mandatory",
+      "display_order": 5,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 696,
+        "subject_code": "POL0052",
+        "subject_name": "Kinh tế chính trị Mác - Lênin",
+        "academic_year": "2",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1492,
+      "program_id": 34,
+      "subject_id": 697,
+      "section_type": "mandatory",
+      "display_order": 6,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 697,
+        "subject_code": "POL0062",
+        "subject_name": "Chủ nghĩa xã hội khoa học",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1493,
+      "program_id": 34,
+      "subject_id": 698,
+      "section_type": "mandatory",
+      "display_order": 7,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 698,
+        "subject_code": "POL0032",
+        "subject_name": "Tư tưởng Hồ Chí Minh",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1494,
+      "program_id": 34,
+      "subject_id": 699,
+      "section_type": "mandatory",
+      "display_order": 8,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 699,
+        "subject_code": "POL0072",
+        "subject_name": "Lịch sử Đảng Cộng sản Việt Nam",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1495,
+      "program_id": 34,
+      "subject_id": 700,
+      "section_type": "mandatory",
+      "display_order": 9,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 700,
+        "subject_code": "MIL0013",
+        "subject_name": "Giáo dục quốc phòng - an ninh 1 (*)",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1496,
+      "program_id": 34,
+      "subject_id": 701,
+      "section_type": "mandatory",
+      "display_order": 10,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 701,
+        "subject_code": "MIL0022",
+        "subject_name": "Giáo dục quốc phòng - an ninh 2 (*)",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1497,
+      "program_id": 34,
+      "subject_id": 702,
+      "section_type": "mandatory",
+      "display_order": 11,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 702,
+        "subject_code": "MIL0032",
+        "subject_name": "Giáo dục quốc phòng - an ninh 3 (*)",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1498,
+      "program_id": 34,
+      "subject_id": 703,
+      "section_type": "mandatory",
+      "display_order": 12,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 703,
+        "subject_code": "MIL0072",
+        "subject_name": "Giáo dục quốc phòng - an ninh 4 (*)",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1499,
+      "program_id": 34,
+      "subject_id": 704,
+      "section_type": "mandatory",
+      "display_order": 13,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 704,
+        "subject_code": "ENG1614",
+        "subject_name": "Tiếng Anh 1",
+        "academic_year": "1",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1500,
+      "program_id": 34,
+      "subject_id": 705,
+      "section_type": "mandatory",
+      "display_order": 14,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 705,
+        "subject_code": "ENG1624",
+        "subject_name": "Tiếng Anh 2",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1501,
+      "program_id": 34,
+      "subject_id": 706,
+      "section_type": "mandatory",
+      "display_order": 15,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 706,
+        "subject_code": "ENG1634",
+        "subject_name": "Tiếng Anh 3",
+        "academic_year": "2",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1502,
+      "program_id": 34,
+      "subject_id": 707,
+      "section_type": "mandatory",
+      "display_order": 16,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 707,
+        "subject_code": "ENG1644",
+        "subject_name": "Tiếng Anh 4",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1503,
+      "program_id": 34,
+      "subject_id": 708,
+      "section_type": "mandatory",
+      "display_order": 17,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 708,
+        "subject_code": "ENG1654",
+        "subject_name": "Tiếng Anh 5",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1504,
+      "program_id": 34,
+      "subject_id": 709,
+      "section_type": "mandatory",
+      "display_order": 18,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 709,
+        "subject_code": "ENG1664",
+        "subject_name": "Tiếng Anh nâng cao",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1505,
+      "program_id": 34,
+      "subject_id": 710,
+      "section_type": "mandatory",
+      "display_order": 19,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 710,
+        "subject_code": "MAT0193",
+        "subject_name": "Toán cao cấp",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1506,
+      "program_id": 34,
+      "subject_id": 711,
+      "section_type": "mandatory",
+      "display_order": 20,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 711,
+        "subject_code": "MAT0013",
+        "subject_name": "Lý thuyết xác suất và thống kê toán",
+        "academic_year": "2",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1507,
+      "program_id": 34,
+      "subject_id": 712,
+      "section_type": "mandatory",
+      "display_order": 21,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 712,
+        "subject_code": "LAW0492",
+        "subject_name": "Pháp luật đại cương",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1509,
+      "program_id": 34,
+      "subject_id": 714,
+      "section_type": "mandatory",
+      "display_order": 23,
+      "mandatory_group_id": 7,
+      "elective_group_id": null,
+      "subject": {
+        "id": 714,
+        "subject_code": "SKI0091",
+        "subject_name": "Kỹ năng khởi nghiệp",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1510,
+      "program_id": 34,
+      "subject_id": 715,
+      "section_type": "mandatory",
+      "display_order": 24,
+      "mandatory_group_id": 7,
+      "elective_group_id": null,
+      "subject": {
+        "id": 715,
+        "subject_code": "SKI0011",
+        "subject_name": "Kỹ năng thuyết trình",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1511,
+      "program_id": 34,
+      "subject_id": 716,
+      "section_type": "mandatory",
+      "display_order": 25,
+      "mandatory_group_id": 7,
+      "elective_group_id": null,
+      "subject": {
+        "id": 716,
+        "subject_code": "SKI0021",
+        "subject_name": "Kỹ năng lễ tân, khánh tiết, giao tiếp",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1512,
+      "program_id": 34,
+      "subject_id": 721,
+      "section_type": "mandatory",
+      "display_order": 26,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 721,
+        "subject_code": "INF1383",
+        "subject_name": "Tin học cơ sở",
+        "academic_year": "1",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1513,
+      "program_id": 34,
+      "subject_id": 722,
+      "section_type": "mandatory",
+      "display_order": 27,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 722,
+        "subject_code": "INF0433",
+        "subject_name": "Nhập môn lập trình",
+        "academic_year": "1",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1514,
+      "program_id": 34,
+      "subject_id": 724,
+      "section_type": "mandatory",
+      "display_order": 28,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 724,
+        "subject_code": "INF0802",
+        "subject_name": "Giới thiệu ngành và Kỹ năng nghề nghiệp",
+        "academic_year": "1",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1515,
+      "program_id": 34,
+      "subject_id": 725,
+      "section_type": "mandatory",
+      "display_order": 29,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 725,
+        "subject_code": "INF0073",
+        "subject_name": "Cấu trúc dữ liệu và giải thuật",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1516,
+      "program_id": 34,
+      "subject_id": 726,
+      "section_type": "mandatory",
+      "display_order": 30,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 726,
+        "subject_code": "INF0203",
+        "subject_name": "Lập trình hướng đối tượng và ứng dụng",
+        "academic_year": "2",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1517,
+      "program_id": 34,
+      "subject_id": 727,
+      "section_type": "mandatory",
+      "display_order": 31,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 727,
+        "subject_code": "INF0083",
+        "subject_name": "Cơ sở dữ liệu",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1518,
+      "program_id": 34,
+      "subject_id": 728,
+      "section_type": "mandatory",
+      "display_order": 32,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 728,
+        "subject_code": "INF0263",
+        "subject_name": "Mạng máy tính",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1519,
+      "program_id": 34,
+      "subject_id": 729,
+      "section_type": "mandatory",
+      "display_order": 33,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 729,
+        "subject_code": "INF1393",
+        "subject_name": "Kiến trúc máy tính",
+        "academic_year": "1",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1520,
+      "program_id": 34,
+      "subject_id": 730,
+      "section_type": "mandatory",
+      "display_order": 34,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 730,
+        "subject_code": "INF0153",
+        "subject_name": "Hệ điều hành",
+        "academic_year": "1",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1521,
+      "program_id": 34,
+      "subject_id": 731,
+      "section_type": "mandatory",
+      "display_order": 35,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 731,
+        "subject_code": "INF1403",
+        "subject_name": "Anh văn chuyên ngành CNTT",
+        "academic_year": "2",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1522,
+      "program_id": 34,
+      "subject_id": 732,
+      "section_type": "mandatory",
+      "display_order": 36,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 732,
+        "subject_code": "INF1133",
+        "subject_name": "Lập trình hệ thống",
+        "academic_year": "2",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1523,
+      "program_id": 34,
+      "subject_id": 733,
+      "section_type": "mandatory",
+      "display_order": 37,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 733,
+        "subject_code": "INF1253",
+        "subject_name": "Công nghệ phần mềm tiên tiến",
+        "academic_year": "2",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1524,
+      "program_id": 34,
+      "subject_id": 744,
+      "section_type": "mandatory",
+      "display_order": 38,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 744,
+        "subject_code": "INF1003",
+        "subject_name": "Điện toán đám mây",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1525,
+      "program_id": 34,
+      "subject_id": 745,
+      "section_type": "mandatory",
+      "display_order": 39,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 745,
+        "subject_code": "INF1313",
+        "subject_name": "Quản trị dự án công nghệ thông tin",
+        "academic_year": "3",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1526,
+      "program_id": 34,
+      "subject_id": 746,
+      "section_type": "mandatory",
+      "display_order": 40,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 746,
+        "subject_code": "INF0983",
+        "subject_name": "Nhập môn khoa học dữ liệu",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1527,
+      "program_id": 34,
+      "subject_id": 747,
+      "section_type": "mandatory",
+      "display_order": 41,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 747,
+        "subject_code": "INF1453",
+        "subject_name": "Đồ họa máy tính",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1528,
+      "program_id": 34,
+      "subject_id": 748,
+      "section_type": "mandatory",
+      "display_order": 42,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 748,
+        "subject_code": "INF1293",
+        "subject_name": "Phân tích dữ liệu lớn",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1529,
+      "program_id": 34,
+      "subject_id": 749,
+      "section_type": "mandatory",
+      "display_order": 43,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 749,
+        "subject_code": "INF0972",
+        "subject_name": "Chuyên đề 1 (**)",
+        "academic_year": "3",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1530,
+      "program_id": 34,
+      "subject_id": 750,
+      "section_type": "mandatory",
+      "display_order": 44,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 750,
+        "subject_code": "INF1152",
+        "subject_name": "Chuyên đề 2 (**)",
+        "academic_year": "3",
+        "semester": 3,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1531,
+      "program_id": 34,
+      "subject_id": 751,
+      "section_type": "mandatory",
+      "display_order": 45,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 751,
+        "subject_code": "INF0123",
+        "subject_name": "Đồ án ngành",
+        "academic_year": "4",
+        "semester": 1,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1532,
+      "program_id": 34,
+      "subject_id": 752,
+      "section_type": "mandatory",
+      "display_order": 46,
+      "mandatory_group_id": null,
+      "elective_group_id": null,
+      "subject": {
+        "id": 752,
+        "subject_code": "INF0137",
+        "subject_name": "Đồ án tốt nghiệp (**)",
+        "academic_year": "4",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    },
+    {
+      "id": 1538,
+      "program_id": 34,
+      "subject_id": 713,
+      "section_type": "mandatory",
+      "display_order": 47,
+      "mandatory_group_id": 7,
+      "elective_group_id": null,
+      "subject": {
+        "id": 713,
+        "subject_code": "SKI0061",
+        "subject_name": "Kỹ năng tư duy phản biện",
+        "academic_year": "2",
+        "semester": 2,
+        "major": "Môn học chung"
+      }
+    }
+  ]
+}

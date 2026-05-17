@@ -1,0 +1,338 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Quản lý lịch thi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <style>
+      [data-exam-loading="true"] {
+        opacity: 0.96;
+      }
+      .exam-form-dropdown {
+        position: relative;
+      }
+      .exam-form-dropdown.is-open .exam-form-dropdown-arrow {
+        transform: translateY(-50%) rotate(180deg);
+      }
+      .exam-form-dropdown-trigger {
+        width: 100%;
+        min-height: 42px;
+        border-radius: 12px;
+        border: 1.5px solid #dbe5f3;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+        padding: 10px 40px 10px 12px;
+        text-align: left;
+        box-shadow: 0 1px 1px rgba(15, 23, 42, 0.02);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .exam-form-dropdown-trigger:focus-visible {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      }
+      .exam-form-dropdown-label {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .exam-form-dropdown-arrow {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%) rotate(0deg);
+        font-size: 20px;
+        color: #2563eb;
+        pointer-events: none;
+        transition: transform 0.2s ease;
+      }
+      .exam-form-dropdown-menu {
+        position: absolute;
+        z-index: 30;
+        left: 0;
+        right: 0;
+        top: calc(100% + 8px);
+        border-radius: 12px;
+        border: 1px solid #dbe5f3;
+        background: #ffffff;
+        padding: 8px;
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+        max-height: 260px;
+        overflow-y: auto;
+        display: none;
+      }
+      .exam-form-dropdown-menu:not(.hidden) {
+        display: block;
+      }
+      .exam-form-dropdown-option {
+        width: 100%;
+        border: none;
+        background: transparent;
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-align: left;
+        color: #1e293b;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .exam-form-dropdown-option:hover {
+        background: #eff6ff;
+      }
+      .exam-form-dropdown-option.is-active {
+        background: #2f62d9;
+        color: #ffffff;
+      }
+      .exam-form-dropdown-empty {
+        padding: 10px 12px;
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+    data-exam-dashboard-api="{% url 'adminpanel:exam-schedule-dashboard-api' %}"
+    data-exam-save-api="{% url 'adminpanel:exam-schedule-save-api' %}"
+    data-exam-publish-api="{% url 'adminpanel:exam-schedule-publish-api' %}"
+    data-exam-delete-api="{% url 'adminpanel:exam-schedule-delete-api' %}"
+  >
+    <div class="flex h-screen flex-col">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20">
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img src="{% static 'adminpanel/images/logo_bdu3.png' %}" alt="Logo BDU" class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0" />
+            <button onclick="toggleSidebar()" class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300">
+              <span id="sidebarIcon" class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110">dock_to_left</span>
+            </button>
+          </div>
+          <img id="logoText" src="{% static 'adminpanel/images/logo_bdu4.png' %}" alt="Logo BDU" class="h-11 w-auto transition-all duration-300" />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a href="{% url 'adminpanel:general' %}" class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'adminpanel:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img class="rounded-full w-11 h-11" src="{% static 'adminpanel/images/avatar.svg' %}" alt="Avatar admin" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside id="sidebar" class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl">
+          <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:home-admin' %}">
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:training-management' %}">
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:subject-management' %}">
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal">Danh mục môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:student-management' %}">
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý sinh viên</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:schedule-management' %}">
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold" href="#">
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-semibold">Quản lý lịch thi</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:score-management' %}">
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:open-course-management' %}">
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:major-selection-management' %}">
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal">Xét chuyên ngành</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:alert-management' %}">
+              <span class="material-symbols-outlined">notifications_active</span>
+              <span class="sidebar-text text-sm font-normal">Cảnh báo học tập</span>
+            </a>
+          </nav>
+        </aside>
+
+        <main id="examScheduleRoot" data-exam-loading="false" class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h1 class="text-2xl font-bold">Lập lịch thi</h1>
+              <p class="text-sm text-slate-500">Tạo và điều phối lịch thi tập trung cho kỳ thi</p>
+            </div>
+            <button id="examPublishButton" type="button" class="h-10 px-5 rounded-lg bg-primary text-white text-sm font-bold">Công bố lịch thi</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-slate-500 uppercase font-bold">Tổng sinh viên dự thi</p>
+                <p id="examTotalStudents" class="text-2xl font-bold mt-1">0</p>
+              </div>
+              <div class="h-10 w-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">groups</span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-slate-500 uppercase font-bold">Tổng số môn thi</p>
+                <p id="examTotalSubjects" class="text-2xl font-bold mt-1">0</p>
+              </div>
+              <div class="h-10 w-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">menu_book</span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white border border-emerald-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-slate-500 uppercase font-bold">Lượt phòng thi</p>
+                <p id="examArrangedCount" class="text-2xl font-bold mt-1">0</p>
+              </div>
+              <div class="h-10 w-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">meeting_room</span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-slate-500 uppercase font-bold">Số phiên thi</p>
+                <p id="examShiftCount" class="text-2xl font-bold mt-1">0</p>
+              </div>
+              <div class="h-10 w-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">schedule</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="p-5 border-b border-slate-200">
+              <h2 class="font-bold text-lg">Thiết lập lịch thi &amp; Cấu hình phòng</h2>
+              <p class="text-sm text-slate-500 mt-1">Vui lòng chọn học phần và điền thông tin chi tiết bên dưới.</p>
+            </div>
+            <form id="examScheduleForm" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {% csrf_token %}
+              <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-[240px_220px_minmax(240px,1fr)] gap-4 md:gap-3">
+                <div>
+                  <label class="text-xs font-bold uppercase text-slate-500">Lớp/khoá sinh viên</label>
+                  <div id="examClassDropdown" class="exam-form-dropdown mt-1">
+                    <button id="examClassDropdownTrigger" type="button" class="exam-form-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="examClassDropdownLabel" class="exam-form-dropdown-label">Đang tải...</span>
+                    </button>
+                    <span class="material-symbols-outlined exam-form-dropdown-arrow">expand_more</span>
+                    <div id="examClassDropdownMenu" class="exam-form-dropdown-menu hidden" role="listbox"></div>
+                    <select id="examClassNameInput" class="hidden"></select>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-slate-500">Ngày thi dự kiến</label>
+                  <input id="examDateInput" type="date" class="mt-1 w-full rounded-lg border-slate-200" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-slate-500">Học phần cần lập lịch</label>
+                  <div id="examSubjectDropdown" class="exam-form-dropdown mt-1">
+                    <button id="examSubjectDropdownTrigger" type="button" class="exam-form-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="examSubjectDropdownLabel" class="exam-form-dropdown-label">Đang tải...</span>
+                    </button>
+                    <span class="material-symbols-outlined exam-form-dropdown-arrow">expand_more</span>
+                    <div id="examSubjectDropdownMenu" class="exam-form-dropdown-menu hidden" role="listbox"></div>
+                    <select id="examSubjectInput" class="hidden"></select>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-[clamp(280px,40vw,480px)_200px_200px_auto] gap-4 md:gap-3 items-end">
+                <div>
+                  <label class="text-xs font-bold uppercase text-slate-500">Hình thức tổ chức</label>
+                  <div class="mt-1 grid grid-cols-2 gap-2">
+                    <button type="button" data-exam-type="essay" class="exam-type-btn h-10 rounded-lg border border-primary text-primary font-semibold">Tự luận</button>
+                    <button type="button" data-exam-type="multiple_choice" class="exam-type-btn h-10 rounded-lg border border-slate-200 font-semibold">Trắc nghiệm</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-slate-500">Phòng thi</label>
+                  <input id="examRoomInput" type="text" class="mt-1 w-full rounded-lg border-slate-200" placeholder="Ví dụ: A1-402" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold uppercase text-slate-500">Ca thi</label>
+                  <input
+                    id="examShiftInput"
+                    type="text"
+                    list="examShiftSuggestions"
+                    class="mt-1 w-full rounded-lg border-slate-200"
+                    placeholder="Ví dụ: 07:00-08:30"
+                  />
+                  <datalist id="examShiftSuggestions"></datalist>
+                </div>
+                <div class="flex justify-end gap-2 md:justify-start self-start pt-[1.55rem]">
+                  <button id="examResetButton" type="button" class="h-10 px-4 rounded-lg bg-slate-100 text-slate-700 font-semibold">Hủy bỏ</button>
+                  <button type="submit" class="h-10 px-5 rounded-lg bg-primary text-white font-semibold">Lưu cấu hình</button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <section class="mt-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-bold text-lg">Danh sách lịch thi đã cấu hình</h3>
+              <span id="examRecordsCount" class="text-xs font-semibold text-slate-500">0 bản ghi</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[920px]">
+                <thead class="bg-slate-50">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Lớp</th>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Học phần</th>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Ngày thi</th>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Ca thi</th>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Phòng thi</th>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Hình thức</th>
+                    <th class="px-4 py-3 text-left text-xs font-bold uppercase text-slate-500">Trạng thái</th>
+                    <th class="px-4 py-3 text-center text-xs font-bold uppercase text-slate-500">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="examScheduleTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <script src="{% static 'adminpanel/js/exam-schedule-management/exam-schedule-management.js' %}"></script>
+  </body>
+</html>
+

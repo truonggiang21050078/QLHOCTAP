@@ -1,0 +1,617 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Đăng ký môn học</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <!-- css (sử dụng chung)-> SIDEBAR -->
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <!-- css (cá nhân subject-registration.html) -->
+    <link
+      rel="stylesheet"
+      href="{% static 'student/css/subject-registration/subject-registration.css' %}"
+    />
+  </head>
+
+  <body
+    data-subject-registration-dashboard-api="{% url 'student:subject-registration-dashboard-api' %}"
+    data-subject-registration-add-api="{% url 'student:subject-registration-add-api' %}"
+    data-subject-registration-remove-api="{% url 'student:subject-registration-remove-api' %}"
+    data-subject-registration-cancel-api="{% url 'student:subject-registration-cancel-api' %}"
+    data-subject-registration-confirm-api="{% url 'student:subject-registration-confirm-api' %}"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <!-- HEADER -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <!-- Wrapper Logo + Button -->
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <!-- LOGO -->
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <!-- BUTTON (ẩn mặc định) -->
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <!-- Logo chữ -->
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'student:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name }}
+                  </p>
+
+                  <p
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LAYOUT -->
+      <div class="flex flex-1 overflow-hidden">
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-y-auto transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Lộ trình học tập</span
+              >
+            </a>
+<a
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+            href="{% url 'student:prerequisites' %}"
+            >
+            <span class="material-symbols-outlined">account_tree</span>
+            <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+<a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:exam-schedule' %}"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-normal">Lịch thi</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Kết quả học tập</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-semibold"
+                >Đăng ký môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Đ.Hướng chuyên ngành</span
+              >
+            </a>
+          </nav>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <header
+            class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6"
+          >
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">
+                  app_registration
+                </span>
+                <h1 class="text-2xl font-bold">Đăng ký môn học</h1>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  id="subjectRegistrationSemesterLabel"
+                  class="px-2 py-0.5 bg-primary/10 text-primary text-xs font-semibold rounded-full"
+                >
+                  {{ subject_registration_semester_label|default:"Chưa có học kỳ mở" }}
+                </span>
+                <div class="h-4 w-px bg-slate-300 dark:bg-slate-600"></div>
+                <span
+                  id="subjectRegistrationAcademicYearLabel"
+                  class="text-sm text-[#617289] dark:text-[#97a5b6]"
+                >
+                  {{ subject_registration_academic_year_label|default:"Năm học: --" }}
+                </span>
+              </div>
+            </div>
+          </header>
+          <!-- CẢNH BÁO HỌC VỤ -->
+          <section class="mb-10">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="material-symbols-outlined text-orange-500"
+                >lightbulb</span
+              >
+              <h3 class="text-xl font-bold">Môn học gợi ý đăng ký</h3>
+              <div class="flex gap-3 sm:ml-auto w-full sm:w-auto">
+                <a
+                  class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-[#f0f2f4] dark:bg-slate-800 text-[#111418] dark:text-white text-sm font-bold leading-normal transition-all hover:bg-slate-200 dark:hover:bg-slate-700"
+                  href="{% url 'student:enrollment-history' %}"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >history</span
+                  >
+                  <span class="truncate">Lịch sử đăng ký</span>
+                </a>
+              </div>
+            </div>
+            <div
+              id="subjectRegistrationRecommendedList"
+              class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
+            ></div>
+          </section>
+          <div
+            class="grid grid-cols-1 xl:grid-cols-3 gap-6 xl:gap-8 items-start"
+          >
+            <div class="lg:col-span-2 space-y-6">
+              <div
+                class="bg-white dark:bg-[#1a222c] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl overflow-hidden shadow-sm"
+              >
+                <div
+                  class="px-6 py-4 border-b border-[#f0f2f4] dark:border-[#2a3038] flex justify-between items-center bg-gray-50/50 dark:bg-[#212a36]/50"
+                >
+                  <h3 class="text-slate-900 dark:text-white text-lg font-bold">
+                    Danh sách lớp học đang mở
+                  </h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="min-w-[720px] w-full table-fixed text-left">
+                    <colgroup>
+                      <col class="w-[12%]" />
+                      <col class="w-[32%]" />
+                      <col class="w-[10%]" />
+                      <col class="w-[24%]" />
+                      <col class="w-[14%]" />
+                      <col class="w-[8%]" />
+                    </colgroup>
+                    <thead
+                      class="bg-background-light dark:bg-[#2a3038] border-b border-[#dbe0e6] dark:border-[#3a4450]"
+                    >
+                      <tr>
+                        <th
+                          class="px-4 py-3 text-[11px] font-bold uppercase text-[#617289] dark:text-[#97a5b6] text-center whitespace-nowrap"
+                        >
+                          Mã môn
+                        </th>
+                        <th
+                          class="px-4 py-3 text-[11px] font-bold uppercase text-[#617289] dark:text-[#97a5b6] text-center"
+                        >
+                          Tên môn
+                        </th>
+                        <th
+                          class="px-4 py-3 text-[11px] font-bold uppercase text-[#617289] dark:text-[#97a5b6] text-center whitespace-nowrap"
+                        >
+                          Tín chỉ
+                        </th>
+                        <th
+                          class="px-4 py-3 text-[11px] font-bold uppercase text-[#617289] dark:text-[#97a5b6] text-center"
+                        >
+                          Lịch học
+                        </th>
+                        <th
+                          class="px-4 py-3 text-[11px] font-bold uppercase text-[#617289] dark:text-[#97a5b6] text-center whitespace-nowrap"
+                        >
+                          Số lượng
+                        </th>
+                        <th
+                          class="px-4 py-3 text-[11px] font-bold uppercase text-[#617289] dark:text-[#97a5b6] text-center whitespace-nowrap"
+                        ></th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      id="subjectRegistrationOpenSectionBody"
+                      class="divide-y divide-[#f0f2f4] dark:divide-[#2a3038]"
+                    ></tbody>
+                  </table>
+                </div>
+                <div
+                  class="px-4 py-3 border-t border-[#f0f2f4] dark:border-[#2a3038] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <p
+                    id="subjectPaginationSummary"
+                    class="text-xs text-[#617289] dark:text-[#97a5b6]"
+                  >
+                    Hiển thị 0 - 0 trong tổng số 0 môn học
+                  </p>
+                  <div class="flex items-center gap-1">
+                    <button
+                      id="subjectPrevPageButton"
+                      type="button"
+                      class="h-8 w-8 inline-flex items-center justify-center rounded-md border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] text-[#617289] dark:text-[#97a5b6] hover:bg-[#f8fafc] dark:hover:bg-[#212a36] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <span class="material-symbols-outlined text-[18px]"
+                        >chevron_left</span
+                      >
+                    </button>
+                    <div id="subjectPageButtons" class="flex gap-1"></div>
+                    <button
+                      id="subjectNextPageButton"
+                      type="button"
+                      class="h-8 w-8 inline-flex items-center justify-center rounded-md border border-[#dbe0e6] dark:border-[#2a3038] bg-white dark:bg-[#1a222c] text-[#617289] dark:text-[#97a5b6] hover:bg-[#f8fafc] dark:hover:bg-[#212a36] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <span class="material-symbols-outlined text-[18px]"
+                        >chevron_right</span
+                      >
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-1">
+              <div class="xl:sticky xl:top-6 flex flex-col gap-6 h-fit">
+                <div
+                  class="bg-white dark:bg-[#1a222c] border border-primary/30 rounded-xl shadow-lg p-5"
+                >
+                  <div
+                    class="mb-4 pb-3 border-b border-[#f0f2f4] dark:border-[#2a3038]"
+                  >
+                    <button
+                      id="subjectRegistrationCartToggle"
+                      type="button"
+                      class="w-full font-bold flex items-center justify-between gap-3 text-left hover:text-primary transition-colors"
+                      aria-expanded="true"
+                      aria-controls="subjectRegistrationCartContent"
+                    >
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="material-symbols-outlined text-primary"
+                          >shopping_cart</span
+                        >
+                        <span>Môn đăng ký</span>
+                      </span>
+                      <span class="flex items-center gap-1 shrink-0">
+                        <span
+                          id="subjectRegistrationCartCountBadge"
+                          class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full"
+                          >3 môn</span
+                        >
+                        <span
+                          id="subjectRegistrationCartToggleIcon"
+                          class="material-symbols-outlined text-[#617289] dark:text-[#97a5b6] text-[20px]"
+                          >expand_more</span
+                        >
+                      </span>
+                    </button>
+                  </div>
+                  <div id="subjectRegistrationCartContent">
+                    <div
+                      id="subjectRegistrationCartList"
+                      class="flex flex-col gap-4 mb-6 max-h-[300px] sm:max-h-[400px] overflow-y-auto pr-1"
+                    ></div>
+                  </div>
+                  <div
+                    class="border-t border-[#f0f2f4] dark:border-[#2a3038] pt-4 mb-6"
+                  >
+                    <div class="mb-3">
+                      <button
+                        id="subjectRegistrationRegisteredToggle"
+                        type="button"
+                        class="w-full text-sm font-bold flex items-center justify-between gap-3 text-left hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                        aria-expanded="true"
+                        aria-controls="subjectRegistrationRegisteredContent"
+                      >
+                        <span class="flex items-center gap-2 min-w-0">
+                          <span
+                            class="material-symbols-outlined text-emerald-600 dark:text-emerald-400"
+                            >verified</span
+                          >
+                          <span>Môn đã đăng ký</span>
+                        </span>
+                        <span class="flex items-center gap-1 shrink-0">
+                          <span
+                            id="subjectRegistrationRegisteredCountBadge"
+                            class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/30 px-2 py-0.5 rounded-full"
+                            >0 môn</span
+                          >
+                          <span
+                            id="subjectRegistrationRegisteredToggleIcon"
+                            class="material-symbols-outlined text-[#617289] dark:text-[#97a5b6] text-[20px]"
+                            >expand_more</span
+                          >
+                        </span>
+                      </button>
+                    </div>
+                    <div id="subjectRegistrationRegisteredContent">
+                      <div
+                        id="subjectRegistrationRegisteredList"
+                        class="flex flex-col gap-3 max-h-[220px] overflow-y-auto pr-1"
+                      ></div>
+                      <p
+                        class="mt-3 text-[11px] text-[#617289] dark:text-[#97a5b6]"
+                      >
+                        Tổng tín chỉ đã đăng ký:
+                        <span
+                          id="subjectRegistrationRegisteredCredits"
+                          class="font-bold text-emerald-700 dark:text-emerald-300"
+                          >0</span
+                        >
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="border-t border-[#f0f2f4] dark:border-[#2a3038] pt-4 mb-6"
+                  >
+                    <!-- Số môn -->
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                        Số môn đã chọn:
+                      </span>
+                      <span
+                        id="subjectRegistrationSelectedCount"
+                        class="text-sm font-semibold"
+                        >03</span
+                      >
+                    </div>
+
+                    <!-- Tổng tín chỉ -->
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                        Tổng số tín chỉ:
+                      </span>
+                      <span
+                        id="subjectRegistrationSelectedCredits"
+                        class="text-base font-bold text-primary"
+                        >10</span
+                      >
+                    </div>
+
+                    <!-- Học phí -->
+                    <div class="flex justify-between items-center">
+                      <span class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                        Học phí dự kiến:
+                      </span>
+                      <span
+                        id="subjectRegistrationTuitionAmount"
+                        class="text-lg font-bold text-emerald-600 dark:text-emerald-400"
+                      >
+                        6.500.000₫
+                      </span>
+                    </div>
+                    <p
+                      id="subjectRegistrationTuitionNote"
+                      class="mt-2 text-[10px] text-amber-700 dark:text-amber-300"
+                    >
+                      Học phí dự kiến chỉ áp dụng cho lớp đã mở chính thức.
+                    </p>
+
+                    <div
+                      class="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-center dark:bg-slate-800/60"
+                    >
+                      <p
+                        class="text-[10px] text-[#617289] dark:text-[#97a5b6] italic"
+                      >
+                        Tín chỉ tối đa cho phép:
+                        <span
+                          id="subjectRegistrationMaxCredits"
+                          class="font-bold text-primary"
+                          >00</span
+                        >
+                      </p>
+                      <p
+                        id="subjectRegistrationMaxCreditsScope"
+                        class="mt-1 text-[10px] text-[#617289] dark:text-[#97a5b6]"
+                      >
+                        Chưa xác định cấu hình áp dụng.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    id="subjectRegistrationConfirmButton"
+                    class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-xl transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+                  >
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Xác nhận đăng ký
+                  </button>
+                  <p
+                    id="subjectRegistrationMinCreditsNote"
+                    class="hidden mt-2 text-[10px] font-semibold text-red-600 dark:text-red-400 text-center"
+                  >
+                    Số tín chỉ tối thiểu phải đăng ký theo cấu hình hiện tại.
+                  </p>
+                  <p
+                    id="subjectRegistrationHintText"
+                    class="text-[10px] text-red-500 font-medium text-center mt-3"
+                  ></p>
+                </div>
+                <div
+                  class="bg-gray-50 dark:bg-[#212a36] border border-[#dbe0e6] dark:border-[#2a3038] rounded-xl p-4"
+                >
+                  <h4
+                    class="text-xs font-bold text-[#617289] dark:text-[#97a5b6] uppercase mb-3 tracking-wider"
+                  >
+                    Thời hạn đăng ký
+                  </h4>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="p-2 bg-white dark:bg-[#1a222c] rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-center min-w-[50px]"
+                    >
+                      <p
+                        id="subjectRegistrationDeadlineDays"
+                        class="text-lg font-bold"
+                      >
+                        06
+                      </p>
+                      <p class="text-[8px] uppercase">Ngày</p>
+                    </div>
+                    <div
+                      class="p-2 bg-white dark:bg-[#1a222c] rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-center min-w-[50px]"
+                    >
+                      <p
+                        id="subjectRegistrationDeadlineHours"
+                        class="text-lg font-bold"
+                      >
+                        14
+                      </p>
+                      <p class="text-[8px] uppercase">Giờ</p>
+                    </div>
+                    <div
+                      class="p-2 bg-white dark:bg-[#1a222c] rounded-lg border border-[#dbe0e6] dark:border-[#2a3038] text-center min-w-[50px]"
+                    >
+                      <p
+                        id="subjectRegistrationDeadlineMinutes"
+                        class="text-lg font-bold"
+                      >
+                        32
+                      </p>
+                      <p class="text-[8px] uppercase">Phút</p>
+                    </div>
+                  </div>
+                  <p
+                    class="text-[10px] text-[#617289] dark:text-[#97a5b6] mt-3"
+                  >
+                    Hệ thống sẽ đóng vào lúc
+                    <span id="subjectRegistrationDeadlineText"
+                      >23:59 ngày 30/10/2023</span
+                    >.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- JS -->
+    <!-- js (sử dụng chung)-> SIDEBAR -->
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <!-- js (sử dụng chung)-> DROPDOWN -->
+    <script src="{% static 'student/js/all-dropdown.js' %}"></script>
+    <!-- css (cá nhân subject-registration.html) -->
+    <script src="{% static 'student/js/subject-registration/subject-registration.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

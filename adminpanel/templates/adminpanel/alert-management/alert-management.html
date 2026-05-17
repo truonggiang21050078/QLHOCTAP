@@ -1,0 +1,438 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Cảnh báo học vụ</title>
+    <script>
+      (function () {
+        document.documentElement.classList.add("alert-hydrating");
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/alert-management/alert-management.css' %}"
+    />
+  </head>
+
+  <body
+    data-alert-dashboard-api="{% url 'adminpanel:alert-dashboard-api' %}"
+    data-score-management-url="{% url 'adminpanel:score-management' %}"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <header
+        class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <a
+              href="#"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </a>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal">Danh mục môn học</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý sinh viên</span>
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">notifications_active</span>
+              <span class="sidebar-text text-sm font-semibold">Cảnh báo học tập</span>
+            </a>
+          </nav>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <div class="flex flex-wrap justify-between items-start gap-4 mb-8">
+            <div class="flex flex-col gap-1">
+              <h1 class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold">
+                Cảnh báo học tập
+              </h1>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Quản lý và theo dõi các trường hợp sinh viên có nguy cơ học vụ
+              </p>
+            </div>
+          </div>
+
+          <div id="alertSummaryCards" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white dark:bg-[#1a2430] p-6 rounded-2xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[#4f6b8f] text-sm font-semibold">Tổng số sinh viên bị cảnh báo</span>
+                <span class="material-symbols-outlined text-red-500 bg-red-500/10 p-2 rounded-lg">warning</span>
+              </div>
+              <div class="mt-3 flex items-end gap-2">
+                <div id="alertSummaryTotal" class="text-4xl font-bold leading-none text-[#111418] dark:text-white">--</div>
+                <div id="alertSummaryTotalTrend" class="pb-1 text-xs font-medium text-[#617289]">--</div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-[#1a2430] p-6 rounded-2xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[#4f6b8f] text-sm font-semibold">Ca cảnh báo mới</span>
+                <span
+                  id="alertSummaryNewIcon"
+                  class="material-symbols-outlined text-slate-600 bg-slate-500/10 p-2 rounded-lg"
+                  >remove</span
+                >
+              </div>
+              <div class="mt-3 flex items-end gap-2">
+                <div id="alertSummaryNew" class="text-4xl font-bold leading-none text-[#111418] dark:text-white">--</div>
+                <div id="alertSummaryNewTrend" class="pb-1 text-xs font-medium text-[#617289]">--</div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-[#1a2430] p-6 rounded-2xl border border-[#e5e7eb] dark:border-gray-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[#4f6b8f] text-sm font-semibold">Tỷ lệ sinh viên cải thiện GPA</span>
+                <span class="material-symbols-outlined text-green-500 bg-green-500/10 p-2 rounded-lg">verified</span>
+              </div>
+              <div class="mt-3">
+                <div id="alertSummaryImprove" class="text-4xl font-bold leading-none text-[#111418] dark:text-white">--%</div>
+              </div>
+              <div class="mt-4 h-2.5 w-full rounded-full bg-slate-200/90 dark:bg-slate-700/60 overflow-hidden">
+                <div
+                  id="alertSummaryImproveBar"
+                  class="h-full rounded-full bg-[#1f6fe5] transition-all duration-500 ease-out"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-[#1a2430] pt-6 px-6 pb-3 rounded-xl border border-[#f0f2f4] dark:border-gray-800 mb-8 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-lg font-bold text-[#111418] dark:text-white">Phân bố cảnh báo theo lớp</h3>
+              <div id="alertTermFilterDropdown" class="alert-term-dropdown">
+                <button
+                  id="alertTermFilterTrigger"
+                  type="button"
+                  class="alert-term-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="alertTermFilterMenu"
+                >
+                  <span id="alertTermFilterLabel" class="alert-term-trigger-label">Tất cả học kỳ</span>
+                  <span id="alertTermFilterArrow" class="material-symbols-outlined alert-term-arrow">expand_more</span>
+                </button>
+                <div
+                  id="alertTermFilterMenu"
+                  class="alert-term-menu hidden"
+                  role="listbox"
+                  aria-labelledby="alertTermFilterTrigger"
+                ></div>
+                <select id="alertTermFilter" class="hidden">
+                  <option value="">Tất cả học kỳ</option>
+                </select>
+              </div>
+            </div>
+            <div class="alert-chart-legend mb-3">
+              <span class="alert-chart-legend-item"><span class="alert-chart-legend-dot bg-[#22c55e]"></span>Bình thường</span>
+              <span class="alert-chart-legend-item"><span class="alert-chart-legend-dot bg-[#facc15]"></span>Cần theo dõi</span>
+              <span class="alert-chart-legend-item"><span class="alert-chart-legend-dot bg-[#f59e0b]"></span>Nguy cơ</span>
+              <span class="alert-chart-legend-item"><span class="alert-chart-legend-dot bg-[#ef4444]"></span>Nguy hiểm</span>
+            </div>
+            <div id="alertDistributionChart" class="h-72 flex items-end justify-between gap-4 px-4 pb-2 border-b border-[#f0f2f4] dark:border-gray-800 relative"></div>
+          </div>
+
+          <div class="bg-white dark:bg-[#1a2430] p-4 rounded-xl border border-[#f0f2f4] dark:border-gray-800 mb-6 flex flex-wrap items-center gap-4">
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-[10px] font-bold uppercase text-[#617289] mb-1">Mức độ cảnh báo</label>
+              <div id="alertLevelFilterDropdown" class="alert-level-dropdown">
+                <button
+                  id="alertLevelFilterTrigger"
+                  type="button"
+                  class="alert-level-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="alertLevelFilterMenu"
+                >
+                  <span id="alertLevelFilterLabel" class="alert-level-trigger-label">Tất cả mức độ</span>
+                  <span id="alertLevelFilterArrow" class="material-symbols-outlined alert-level-arrow">expand_more</span>
+                </button>
+                <div
+                  id="alertLevelFilterMenu"
+                  class="alert-level-menu hidden"
+                  role="listbox"
+                  aria-labelledby="alertLevelFilterTrigger"
+                ></div>
+                <select id="alertLevelFilter" class="hidden">
+                  <option value="">Tất cả mức độ</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-[10px] font-bold uppercase text-[#617289] mb-1">Lý do cảnh báo</label>
+              <div id="alertReasonFilterDropdown" class="alert-reason-dropdown">
+                <button
+                  id="alertReasonFilterTrigger"
+                  type="button"
+                  class="alert-reason-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="alertReasonFilterMenu"
+                >
+                  <span id="alertReasonFilterLabel" class="alert-reason-trigger-label">Tất cả lý do</span>
+                  <span id="alertReasonFilterArrow" class="material-symbols-outlined alert-reason-arrow">expand_more</span>
+                </button>
+                <div
+                  id="alertReasonFilterMenu"
+                  class="alert-reason-menu hidden"
+                  role="listbox"
+                  aria-labelledby="alertReasonFilterTrigger"
+                ></div>
+                <select id="alertReasonFilter" class="hidden">
+                  <option value="">Tất cả lý do</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-[10px] font-bold uppercase text-[#617289] mb-1">Lớp/khoá</label>
+              <div id="alertMajorFilterDropdown" class="alert-major-dropdown">
+                <button
+                  id="alertMajorFilterTrigger"
+                  type="button"
+                  class="alert-major-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="alertMajorFilterMenu"
+                >
+                  <span id="alertMajorFilterLabel" class="alert-major-trigger-label">Tất cả lớp/khoá</span>
+                  <span id="alertMajorFilterArrow" class="material-symbols-outlined alert-major-arrow">expand_more</span>
+                </button>
+                <div
+                  id="alertMajorFilterMenu"
+                  class="alert-major-menu hidden"
+                  role="listbox"
+                  aria-labelledby="alertMajorFilterTrigger"
+                ></div>
+                <select id="alertMajorFilter" class="hidden">
+                  <option value="">Tất cả lớp/khoá</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-end pt-5">
+              <button
+                id="alertResetFilterButton"
+                class="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-[#617289] font-bold text-sm rounded-lg hover:bg-gray-200 transition-colors"
+                type="button"
+              >
+                Làm mới bộ lọc
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-[#1a2430] rounded-xl border border-[#f0f2f4] dark:border-gray-800 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#f0f2f4]/50 dark:bg-gray-800/50 text-[#617289] dark:text-gray-400 text-xs font-bold uppercase tracking-wider">
+                    <th class="px-6 py-4">MSSV</th>
+                    <th class="px-6 py-4">Họ tên</th>
+                    <th class="px-6 py-4">Mức độ</th>
+                    <th class="px-6 py-4">Lý do cảnh báo</th>
+                    <th class="px-6 py-4 text-center">Ngày cập nhật</th>
+                    <th class="px-6 py-4 text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="alertTableBody" class="divide-y divide-[#f0f2f4] dark:divide-gray-800" aria-busy="false">
+                  <tr>
+                    <td colspan="6" class="px-6 py-8 text-center text-sm text-[#617289] dark:text-gray-400">
+                      Đang tải dữ liệu cảnh báo...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4 bg-[#f0f2f4]/20 dark:bg-gray-800/20 border-t border-[#f0f2f4] dark:border-gray-800">
+              <p id="alertRangeLabel" class="text-sm text-[#617289] dark:text-gray-400">
+                Hiển thị 0 - 0 trong tổng số 0 môn học
+              </p>
+              <div class="flex gap-1">
+                <button
+                  id="alertPagePrevButton"
+                  class="size-8 flex items-center justify-center rounded border border-[#f0f2f4] dark:border-gray-700 text-[#617289] hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_left</span>
+                </button>
+                <div id="alertPageButtons" class="flex items-center gap-1"></div>
+                <button
+                  id="alertPageNextButton"
+                  class="size-8 flex items-center justify-center rounded border border-[#f0f2f4] dark:border-gray-700 text-[#617289] hover:bg-white dark:hover:bg-gray-800 transition-colors"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <script src="{% static 'adminpanel/js/alert-management/alert-management.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

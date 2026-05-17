@@ -1,0 +1,947 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Lịch sử cập nhật</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <link
+      rel="stylesheet"
+      href="{% static 'adminpanel/css/training-management/update-history.css' %}"
+    />
+    <style>
+      .score-history-status-dropdown {
+        position: relative;
+      }
+
+      .score-history-status-trigger {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #bfd8ff;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #1e56c9;
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0 0.75rem;
+      }
+
+      .score-history-status-trigger-label {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        text-align: left;
+      }
+
+      .score-history-status-arrow {
+        font-size: 20px;
+        color: #1e3a8a;
+        pointer-events: none;
+        transition: transform 0.2s ease;
+      }
+
+      .score-history-status-dropdown.is-open .score-history-status-arrow {
+        transform: rotate(180deg);
+      }
+
+      .score-history-status-menu {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 0.4rem);
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #dbeafe;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+        padding: 0.35rem;
+        z-index: 60;
+      }
+
+      .score-history-status-option {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #1e56c9;
+        text-align: left;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.25rem;
+        padding: 0.45rem 0.5rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .score-history-status-option:hover {
+        background-color: #f1f6ff;
+      }
+
+      .score-history-status-option.is-active {
+        background-color: #2563eb;
+        color: #ffffff;
+      }
+
+      .score-history-status-native {
+        position: absolute;
+        width: 1px;
+        min-width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        border: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+
+  <body
+    data-reset-on-reload="true"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="relative group h-10 w-10 flex items-center justify-center"
+          >
+            <img
+              src="{% static 'adminpanel/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <img
+            id="logoText"
+            src="{% static 'adminpanel/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a
+                href="{% url 'adminpanel:info' %}"
+                class="flex items-center gap-3"
+              >
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'adminpanel/images/avatar.svg' %}"
+                  alt="Avatar admin"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:home-admin' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:training-management' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Chương trình đào tạo</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:subject-management' %}"
+            >
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Danh mục môn học</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:student-management' %}"
+            >
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý sinh viên</span
+              >
+            </a>
+
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:open-course-management' %}"
+            >
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Quản lý môn học</span
+              >
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:alert-management' %}"
+            >
+              <span class="material-symbols-outlined"
+                >notifications_active</span
+              >
+              <span class="sidebar-text text-sm font-normal"
+                >Cảnh báo học tập</span
+              >
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3
+              class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3"
+            >
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="{% url 'adminpanel:score-update-history' %}"
+              >
+                <span class="material-symbols-outlined">history</span>
+                <span class="sidebar-text text-sm font-semibold"
+                  >Lịch sử cập nhật</span
+                >
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <nav
+            class="flex text-xs font-medium text-on-secondary mb-4 gap-2 items-center"
+          >
+            <span>Quản lý điểm</span>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-primary">Lịch sử cập nhật</span>
+          </nav>
+
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8"
+          >
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <a
+                  href="{% url 'adminpanel:score-management' %}"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors"
+                  aria-label="Quay lại"
+                  title="Quay lại"
+                >
+                  <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </a>
+                <h1
+                  class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold"
+                >
+                  Lịch sử cập nhật
+                </h1>
+              </div>
+              <p class="text-sm text-[#617289] dark:text-[#97a5b6]">
+                Theo dõi và quản lý các thay đổi điểm số theo từng lớp học phần
+              </p>
+            </div>
+          </div>
+
+          <form
+            id="scoreHistoryFilterForm"
+            method="get"
+            class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 flex flex-col lg:flex-row gap-4"
+          >
+            <div class="flex-1 relative">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                >search</span
+              >
+              <input
+                name="q"
+                value="{{ q }}"
+                autocomplete="off"
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                placeholder="Tìm theo mã sinh viên, lớp học phần hoặc nội dung..."
+              />
+              <ul
+                id="scoreHistorySearchSuggestions"
+                class="hidden absolute left-0 right-0 z-30 mt-1 max-h-64 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg"
+              ></ul>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <div id="scoreHistoryStatusDropdown" class="relative min-w-[160px] score-history-status-dropdown">
+                <button
+                  id="scoreHistoryStatusTrigger"
+                  type="button"
+                  class="score-history-status-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="scoreHistoryStatusMenu"
+                >
+                  <span id="scoreHistoryStatusTriggerLabel" class="score-history-status-trigger-label">Tất cả trạng thái</span>
+                  <span class="material-symbols-outlined score-history-status-arrow">expand_more</span>
+                </button>
+                <div
+                  id="scoreHistoryStatusMenu"
+                  class="score-history-status-menu hidden"
+                  role="listbox"
+                  aria-labelledby="scoreHistoryStatusTrigger"
+                ></div>
+                <select
+                  id="scoreHistoryStatusSelect"
+                  name="status"
+                  class="score-history-status-native w-full pl-3 pr-10 py-2.5 bg-white border border-[#bfd8ff] text-[#1e56c9] font-semibold rounded-[10px] focus:ring-primary focus:border-primary text-sm appearance-none shadow-[0_2px_10px_rgba(15,23,42,0.06)]"
+                >
+                  <option value="">Tất cả trạng thái</option>
+                  <option
+                    value="da_dat"
+                    {% if status == "da_dat" %}selected{% endif %}
+                  >
+                    Đã đạt
+                  </option>
+                  <option
+                    value="con_no"
+                    {% if status == "con_no" %}selected{% endif %}
+                  >
+                    Đã rớt
+                  </option>
+                </select>
+              </div>
+              <div class="relative min-w-[160px]">
+                <input
+                  name="date"
+                  value="{{ date_filter }}"
+                  class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary text-sm"
+                  type="date"
+                />
+              </div>
+            </div>
+          </form>
+
+          <div
+            class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800"
+                  >
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Người cập nhật
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Nội dung thay đổi
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Ngày cập nhật
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                    >
+                      Trạng thái
+                    </th>
+                    <th
+                      class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right"
+                    >
+                      Thao tác
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  {% for item in history_entries %}
+                  <tr
+                    class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors"
+                  >
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="size-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold"
+                        >
+                          {{ item.actor_initial }}
+                        </div>
+                        <span class="text-sm font-medium"
+                          >{{ item.actor_name }}</span
+                        >
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      <p
+                        class="text-sm text-slate-600 dark:text-slate-400 max-w-xs truncate"
+                      >
+                        {{ item.content }}
+                      </p>
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="text-sm">
+                        <p class="font-medium">
+                          {{ item.updated_at|date:"d/m/Y" }}
+                        </p>
+                        <p class="text-xs text-slate-500">
+                          {{ item.updated_at|date:"H:i" }}
+                        </p>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4">
+                      {% if item.status_key == "da_dat" %}
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                      >
+                        <span class="size-1.5 rounded-full bg-green-500"></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% elif item.status_key == "dang_hoc" %}
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                      >
+                        <span class="size-1.5 rounded-full bg-blue-500"></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% elif item.status_key == "con_no" %}
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
+                      >
+                        <span class="size-1.5 rounded-full bg-red-500"></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% else %}
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      >
+                        <span
+                          class="size-1.5 rounded-full bg-slate-500"
+                        ></span>
+                        {{ item.status_label }}
+                      </span>
+                      {% endif %}
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                      <a
+                        href="{% url 'adminpanel:score-management' %}"
+                        class="inline-flex items-center justify-center p-2 text-slate-400 hover:text-primary transition-colors"
+                        title="Xem màn hình quản lý điểm"
+                        aria-label="Xem màn hình quản lý điểm"
+                      >
+                        <span class="material-symbols-outlined"
+                          >visibility</span
+                        >
+                      </a>
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td
+                      colspan="5"
+                      class="px-6 py-8 text-center text-sm text-slate-500"
+                    >
+                      Chưa có lịch sử cập nhật.
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between"
+            >
+              <p class="text-sm text-slate-500 dark:text-slate-400">
+                Hiển thị
+                <span class="font-medium text-slate-900 dark:text-white"
+                  >{{ start_index }}-{{ end_index }}</span
+                >
+                trong số
+                <span class="font-medium text-slate-900 dark:text-white"
+                  >{{ total_count }}</span
+                >
+                kết quả
+              </p>
+              <div class="flex gap-2">
+                {% if page_obj.has_previous %}
+                <a
+                  href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&status={{ status|urlencode }}&date={{ date_filter|urlencode }}"
+                  class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >chevron_left</span
+                  >
+                </a>
+                {% else %}
+                <button
+                  class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 cursor-not-allowed"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >chevron_left</span
+                  >
+                </button>
+                {% endif %}
+
+                <span
+                  class="px-3 py-1 bg-primary text-white rounded-lg text-sm font-bold"
+                >
+                  {{ page_obj.number }} / {{ page_obj.paginator.num_pages|default:1 }}
+                </span>
+
+                {% if page_obj.has_next %}
+                <a
+                  href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&status={{ status|urlencode }}&date={{ date_filter|urlencode }}"
+                  class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >chevron_right</span
+                  >
+                </a>
+                {% else %}
+                <button
+                  class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-400 cursor-not-allowed"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >chevron_right</span
+                  >
+                </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <script src="{% static 'adminpanel/js/training-management/update-history.js' %}"></script>
+    <script>
+      (function () {
+        const form = document.getElementById("scoreHistoryFilterForm");
+        if (!form) return;
+
+        const qInput = form.querySelector('input[name="q"]');
+        const statusInput = form.querySelector('select[name="status"]');
+        const dateInput = form.querySelector('input[name="date"]');
+        const statusDropdown = document.getElementById("scoreHistoryStatusDropdown");
+        const statusTrigger = document.getElementById("scoreHistoryStatusTrigger");
+        const statusTriggerLabel = document.getElementById("scoreHistoryStatusTriggerLabel");
+        const statusMenu = document.getElementById("scoreHistoryStatusMenu");
+        const suggestionList = document.getElementById("scoreHistorySearchSuggestions");
+        if (!qInput || !statusInput || !dateInput) return;
+
+        const storageKey = "score-history-filters-v1";
+        const currentPath = window.location.pathname;
+
+        function getFormState() {
+          return {
+            path: currentPath,
+            q: String(qInput.value || "").trim(),
+            status: String(statusInput.value || "").trim(),
+            date: String(dateInput.value || "").trim(),
+          };
+        }
+
+        function saveState(nextState) {
+          try {
+            window.sessionStorage.setItem(storageKey, JSON.stringify(nextState));
+          } catch (_error) {}
+        }
+
+        function readState() {
+          try {
+            const raw = window.sessionStorage.getItem(storageKey);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return null;
+            if (String(parsed.path || "") !== currentPath) return null;
+            return parsed;
+          } catch (_error) {
+            return null;
+          }
+        }
+
+        function syncFromUrl() {
+          const params = new URLSearchParams(window.location.search);
+          saveState({
+            path: currentPath,
+            q: String(params.get("q") || "").trim(),
+            status: String(params.get("status") || "").trim(),
+            date: String(params.get("date") || "").trim(),
+          });
+        }
+
+        function applySavedState(savedState) {
+          qInput.value = String(savedState.q || "");
+          statusInput.value = String(savedState.status || "");
+          dateInput.value = String(savedState.date || "");
+
+          const params = new URLSearchParams();
+          if (savedState.q) params.set("q", savedState.q);
+          if (savedState.status) params.set("status", savedState.status);
+          if (savedState.date) params.set("date", savedState.date);
+
+          const nextQuery = params.toString();
+          const nextUrl = nextQuery ? currentPath + "?" + nextQuery : currentPath;
+          const currentUrl = currentPath + window.location.search;
+          if (nextUrl !== currentUrl) {
+            window.location.replace(nextUrl);
+          }
+        }
+
+        function setStatusDropdownOpen(isOpen) {
+          if (!statusDropdown || !statusTrigger || !statusMenu) return;
+          const open = Boolean(isOpen);
+          statusDropdown.classList.toggle("is-open", open);
+          statusTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+          statusMenu.classList.toggle("hidden", !open);
+        }
+
+        function closeStatusDropdown() {
+          setStatusDropdownOpen(false);
+        }
+
+        function syncStatusDropdown() {
+          if (!statusTriggerLabel || !statusMenu) return;
+          const options = Array.from(statusInput.options || []);
+          const selectedValue = String(statusInput.value || "");
+          const selectedOption =
+            options.find(function (option) {
+              return String(option.value || "") === selectedValue;
+            }) || options[0] || null;
+
+          statusTriggerLabel.textContent = selectedOption ? String(selectedOption.textContent || "").trim() : "";
+          statusMenu.innerHTML = options
+            .map(function (option) {
+              const value = String(option.value || "");
+              const label = String(option.textContent || "").trim();
+              const active = value === selectedValue;
+              return (
+                '<button type="button" class="score-history-status-option' +
+                (active ? " is-active" : "") +
+                '" role="option" aria-selected="' +
+                (active ? "true" : "false") +
+                '" data-value="' +
+                value.replace(/"/g, "&quot;") +
+                '">' +
+                label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+                "</button>"
+              );
+            })
+            .join("");
+        }
+
+        const hasQuery = Boolean(window.location.search && window.location.search.length > 1);
+        if (hasQuery) {
+          syncFromUrl();
+        } else {
+          const savedState = readState();
+          if (savedState && (savedState.q || savedState.status || savedState.date)) {
+            applySavedState(savedState);
+          }
+        }
+
+        syncStatusDropdown();
+        closeStatusDropdown();
+
+        const persistNow = function () {
+          saveState(getFormState());
+        };
+
+        const submitWithCurrentFilters = function () {
+          persistNow();
+          form.requestSubmit();
+        };
+
+        const suggestionPool = [];
+        const seenSuggestions = new Set();
+        let suggestionItems = [];
+        let activeSuggestionIndex = -1;
+
+        const pushSuggestion = function (value) {
+          const text = String(value || "").trim();
+          if (!text) return;
+          const normalized = text.toLowerCase();
+          if (seenSuggestions.has(normalized)) return;
+          seenSuggestions.add(normalized);
+          suggestionPool.push(text);
+        };
+
+        const collectSuggestionPool = function () {
+          const rows = Array.from(document.querySelectorAll("tbody tr"));
+          rows.forEach(function (row) {
+            const actor = row.querySelector("td:nth-child(1) span.text-sm");
+            const content = row.querySelector("td:nth-child(2) p");
+            const status = row.querySelector("td:nth-child(4) span");
+            if (actor) pushSuggestion(actor.textContent);
+            if (content) pushSuggestion(content.textContent);
+            if (status) pushSuggestion(status.textContent);
+          });
+        };
+
+        const closeSuggestions = function () {
+          if (!suggestionList) return;
+          suggestionList.classList.add("hidden");
+          suggestionList.replaceChildren();
+          suggestionItems = [];
+          activeSuggestionIndex = -1;
+        };
+
+        const applyActiveSuggestionStyles = function () {
+          suggestionItems.forEach(function (item, index) {
+            const isActive = index === activeSuggestionIndex;
+            item.classList.toggle("bg-slate-100", isActive);
+            item.classList.toggle("dark:bg-slate-800", isActive);
+          });
+        };
+
+        const applySuggestion = function (value, shouldSubmit) {
+          const nextValue = String(value || "").trim();
+          if (!nextValue) return;
+          qInput.value = nextValue;
+          persistNow();
+          closeSuggestions();
+          if (shouldSubmit) {
+            submitWithCurrentFilters();
+          }
+        };
+
+        const renderSuggestions = function () {
+          if (!suggestionList) return;
+          const keyword = String(qInput.value || "").trim().toLowerCase();
+          if (!keyword || keyword.length < 2) {
+            closeSuggestions();
+            return;
+          }
+
+          const matched = suggestionPool
+            .filter(function (item) {
+              return item.toLowerCase().includes(keyword);
+            })
+            .slice(0, 8);
+
+          if (!matched.length) {
+            closeSuggestions();
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+          suggestionItems = matched.map(function (item) {
+            const li = document.createElement("li");
+            li.className =
+              "px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer";
+            li.textContent = item;
+            li.addEventListener("mousedown", function (event) {
+              event.preventDefault();
+              applySuggestion(item, true);
+            });
+            fragment.appendChild(li);
+            return li;
+          });
+          activeSuggestionIndex = -1;
+          suggestionList.replaceChildren(fragment);
+          suggestionList.classList.remove("hidden");
+        };
+
+        collectSuggestionPool();
+        qInput.addEventListener("input", function () {
+          persistNow();
+          renderSuggestions();
+        });
+        qInput.addEventListener("keydown", function (event) {
+          if (suggestionItems.length && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+            event.preventDefault();
+            if (event.key === "ArrowDown") {
+              activeSuggestionIndex = (activeSuggestionIndex + 1) % suggestionItems.length;
+            } else {
+              activeSuggestionIndex = activeSuggestionIndex <= 0 ? suggestionItems.length - 1 : activeSuggestionIndex - 1;
+            }
+            applyActiveSuggestionStyles();
+            return;
+          }
+
+          if (event.key === "Enter") {
+            if (suggestionItems.length && activeSuggestionIndex >= 0 && suggestionItems[activeSuggestionIndex]) {
+              event.preventDefault();
+              applySuggestion(suggestionItems[activeSuggestionIndex].textContent, true);
+              return;
+            }
+            event.preventDefault();
+            submitWithCurrentFilters();
+            return;
+          }
+
+          if (event.key === "Tab" && suggestionItems.length && activeSuggestionIndex >= 0 && suggestionItems[activeSuggestionIndex]) {
+            applySuggestion(suggestionItems[activeSuggestionIndex].textContent, false);
+          }
+        });
+        statusInput.addEventListener("change", submitWithCurrentFilters);
+        statusInput.addEventListener("change", syncStatusDropdown);
+
+        if (statusTrigger && statusMenu && statusDropdown) {
+          statusTrigger.addEventListener("click", function () {
+            const isOpen = statusDropdown.classList.contains("is-open");
+            setStatusDropdownOpen(!isOpen);
+          });
+
+          statusMenu.addEventListener("click", function (event) {
+            const option = event.target.closest(".score-history-status-option");
+            if (!option) return;
+            const nextValue = String(option.dataset.value || "");
+            if (String(statusInput.value || "") !== nextValue) {
+              statusInput.value = nextValue;
+              statusInput.dispatchEvent(new Event("change", { bubbles: true }));
+            } else {
+              syncStatusDropdown();
+            }
+            closeStatusDropdown();
+          });
+
+          document.addEventListener("click", function (event) {
+            if (!statusDropdown.contains(event.target)) {
+              closeStatusDropdown();
+            }
+          });
+        }
+        dateInput.addEventListener("input", persistNow);
+        dateInput.addEventListener("blur", persistNow);
+        dateInput.addEventListener("keydown", function (event) {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          submitWithCurrentFilters();
+        });
+        form.addEventListener("submit", persistNow);
+        qInput.addEventListener("blur", function () {
+          window.setTimeout(closeSuggestions, 120);
+        });
+        document.addEventListener("click", function (event) {
+          if (!suggestionList || suggestionList.classList.contains("hidden")) return;
+          if (event.target === qInput || suggestionList.contains(event.target)) return;
+          closeSuggestions();
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+

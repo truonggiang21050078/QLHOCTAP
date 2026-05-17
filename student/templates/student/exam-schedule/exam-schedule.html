@@ -1,0 +1,448 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="{% static 'student/images/Logo-BDU.png' %}" />
+    <title>Lịch thi</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'student/css/all-menu.css' %}" />
+    <style>
+      .exam-filter-dropdown {
+        position: relative;
+      }
+      .exam-filter-dropdown.is-open .exam-filter-arrow {
+        transform: translateY(-50%) rotate(180deg);
+      }
+      .exam-filter-trigger {
+        width: 100%;
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid #cfe0ff;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.2;
+        padding: 8px 36px 8px 12px;
+        text-align: left;
+      }
+      .exam-filter-trigger:focus-visible {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      }
+      .exam-filter-label {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 400;
+        color: #334155;
+      }
+      .exam-filter-label.is-selected {
+        color: #2563eb;
+      }
+      .exam-filter-arrow {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%) rotate(0deg);
+        font-size: 18px;
+        color: #2563eb;
+        pointer-events: none;
+        transition: transform 0.2s ease;
+      }
+      .exam-filter-menu {
+        position: absolute;
+        z-index: 20;
+        left: 0;
+        right: 0;
+        top: calc(100% + 6px);
+        border-radius: 10px;
+        border: 1px solid #dbe5f3;
+        background: #ffffff;
+        padding: 6px;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+        max-height: 260px;
+        overflow-y: auto;
+      }
+      .exam-filter-option {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        border-radius: 8px;
+        padding: 9px 10px;
+        text-align: left;
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 400;
+        cursor: pointer;
+      }
+      .exam-filter-option:hover {
+        background: #eff6ff;
+      }
+      .exam-filter-option.is-active {
+        background: #eff6ff;
+        color: #2563eb;
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+    data-disable-global-dropdown="true"
+  >
+    <div class="flex h-screen flex-col overflow-hidden">
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-4 md:px-6 py-1 z-20"
+      >
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img
+              src="{% static 'student/images/logo_bdu3.png' %}"
+              alt="Logo BDU"
+              class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0"
+            />
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span
+                id="sidebarIcon"
+                class="material-symbols-outlined text-white/50 text-[24px] transition-all duration-300 group-hover:scale-110"
+              >
+                dock_to_left
+              </span>
+            </button>
+          </div>
+
+          <img
+            id="logoText"
+            src="{% static 'student/images/logo_bdu4.png' %}"
+            alt="Logo BDU"
+            class="h-11 w-auto transition-all duration-300"
+          />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'student:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p
+                    class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white"
+                  >
+                    {{ student_name|default:"Sinh viên" }}
+                  </p>
+
+                  <p
+                    class="font-medium text-[9px] sm:text-[10px] md:text-xs truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#97a5b6]"
+                  >
+                    MSSV: {{ student_code|default:"--" }}
+                  </p>
+                </div>
+                <img
+                  class="rounded-full w-11 h-11"
+                  src="{% static 'student/images/avatar.svg' %}"
+                  alt="Avatar sinh viên"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col justify-between p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:home' %}"
+            >
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:train-program' %}"
+            >
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-roadmap' %}"
+            >
+              <span class="material-symbols-outlined">map</span>
+              <span class="sidebar-text text-sm font-normal">Lộ trình học tập</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:prerequisites' %}"
+            >
+              <span class="material-symbols-outlined">account_tree</span>
+              <span class="sidebar-text text-sm font-normal">Sơ đồ môn học</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:study-schedule' %}"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="sidebar-text text-sm font-normal">Lịch học</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+              href="#"
+            >
+              <span class="material-symbols-outlined">event</span>
+              <span class="sidebar-text text-sm font-semibold">Lịch thi</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:academic-results' %}"
+            >
+              <span class="material-symbols-outlined">school</span>
+              <span class="sidebar-text text-sm font-normal">Kết quả học tập</span>
+            </a>
+
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:subject-registration' %}"
+            >
+              <span class="material-symbols-outlined">app_registration</span>
+              <span class="sidebar-text text-sm font-normal">Đăng ký môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'student:major-orientation' %}"
+            >
+              <span class="material-symbols-outlined">hub</span>
+              <span class="sidebar-text text-sm font-normal">Đ.Hướng chuyên ngành</span>
+            </a>
+          </nav>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <header class="mb-6">
+            <h1 class="text-2xl font-bold mt-1 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-[26px] leading-none">event</span>
+              <span>Lịch thi cá nhân</span>
+            </h1>
+            <p class="text-sm text-slate-500 mt-1">Dưới đây là danh sách các môn thi sắp tới của bạn.</p>
+          </header>
+
+          <section class="bg-white rounded-xl border border-slate-200 p-6">
+            <form id="examScheduleAutoFilterForm" method="get" class="flex flex-wrap items-end gap-3 mb-4">
+              <div class="w-full sm:w-[190px]">
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Năm học</label>
+                <div id="examYearDropdown" class="exam-filter-dropdown">
+                  <button id="examYearTrigger" type="button" class="exam-filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="examYearLabel" class="exam-filter-label">--</span>
+                  </button>
+                  <span class="material-symbols-outlined exam-filter-arrow">expand_more</span>
+                  <div id="examYearMenu" class="exam-filter-menu hidden" role="listbox"></div>
+                  <select id="examScheduleYearFilter" name="academic_year" class="hidden">
+                    {% for year_item in exam_schedule_payload.filters.years %}
+                      <option value="{{ year_item }}" {% if year_item == exam_schedule_payload.filters.selected_year %}selected{% endif %}>{{ year_item }}</option>
+                    {% empty %}
+                      <option value="">--</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="w-full sm:w-[150px]">
+                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Học kỳ</label>
+                <div id="examSemesterDropdown" class="exam-filter-dropdown">
+                  <button id="examSemesterTrigger" type="button" class="exam-filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="examSemesterLabel" class="exam-filter-label">Tất cả</span>
+                  </button>
+                  <span class="material-symbols-outlined exam-filter-arrow">expand_more</span>
+                  <div id="examSemesterMenu" class="exam-filter-menu hidden" role="listbox"></div>
+                  <select id="examScheduleSemesterFilter" name="semester" class="hidden">
+                    <option value="0" {% if not exam_schedule_payload.filters.selected_semester %}selected{% endif %}>Tất cả</option>
+                    {% for semester_item in exam_schedule_payload.filters.semesters %}
+                      <option value="{{ semester_item }}" {% if semester_item == exam_schedule_payload.filters.selected_semester %}selected{% endif %}>Học kỳ {{ semester_item }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            </form>
+
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[760px]">
+                <thead>
+                  <tr class="border-b border-slate-200 text-left">
+                    <th class="py-3 px-3 text-xs font-semibold uppercase text-slate-500">Mã môn</th>
+                    <th class="py-3 px-3 text-xs font-semibold uppercase text-slate-500">Môn học</th>
+                    <th class="py-3 px-3 text-xs font-semibold uppercase text-slate-500">Ngày thi</th>
+                    <th class="py-3 px-3 text-xs font-semibold uppercase text-slate-500">Ca thi</th>
+                    <th class="py-3 px-3 text-xs font-semibold uppercase text-slate-500">Phòng</th>
+                    <th class="py-3 px-3 text-xs font-semibold uppercase text-slate-500">Hình thức</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in exam_schedule_payload.rows %}
+                    <tr class="border-b border-slate-100">
+                      <td class="py-3 px-3 text-sm">{{ row.subject_code|default:"--" }}</td>
+                      <td class="py-3 px-3 text-sm">{{ row.subject_name|default:"--" }}</td>
+                      <td class="py-3 px-3 text-sm">{{ row.exam_date_text|default:"--" }}</td>
+                      <td class="py-3 px-3 text-sm">{{ row.exam_shift|default:"--" }}</td>
+                      <td class="py-3 px-3 text-sm">{{ row.exam_room|default:"--" }}</td>
+                      <td class="py-3 px-3 text-sm">{{ row.exam_type_label|default:"--" }}</td>
+                    </tr>
+                  {% empty %}
+                    <tr>
+                      <td colspan="6" class="py-6 text-sm text-slate-600 text-center">Chưa có lịch thi đã công bố cho học kỳ này.</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="{% static 'student/js/all-menu.js' %}"></script>
+    <script src="{% static 'student/js/all-dropdown.js' %}"></script>
+    <script>
+      (function () {
+        const form = document.getElementById("examScheduleAutoFilterForm");
+        const yearSelect = document.getElementById("examScheduleYearFilter");
+        const semesterSelect = document.getElementById("examScheduleSemesterFilter");
+        const yearDropdown = document.getElementById("examYearDropdown");
+        const semesterDropdown = document.getElementById("examSemesterDropdown");
+        const yearTrigger = document.getElementById("examYearTrigger");
+        const semesterTrigger = document.getElementById("examSemesterTrigger");
+        const yearLabel = document.getElementById("examYearLabel");
+        const semesterLabel = document.getElementById("examSemesterLabel");
+        const yearMenu = document.getElementById("examYearMenu");
+        const semesterMenu = document.getElementById("examSemesterMenu");
+        if (!form) return;
+        const submitFilter = function () {
+          form.submit();
+        };
+
+        function closeMenus() {
+          if (yearDropdown) yearDropdown.classList.remove("is-open");
+          if (semesterDropdown) semesterDropdown.classList.remove("is-open");
+          if (yearMenu) yearMenu.classList.add("hidden");
+          if (semesterMenu) semesterMenu.classList.add("hidden");
+          if (yearTrigger) yearTrigger.setAttribute("aria-expanded", "false");
+          if (semesterTrigger) semesterTrigger.setAttribute("aria-expanded", "false");
+        }
+
+        function renderDropdown(selectEl, labelEl, menuEl, formatter) {
+          if (!selectEl || !labelEl || !menuEl) return;
+          const selectedValue = String(selectEl.value || "");
+          const selectedOption = Array.from(selectEl.options || []).find(function (opt) {
+            return String(opt.value || "") === selectedValue;
+          });
+          labelEl.textContent = selectedOption ? String(selectedOption.textContent || "").trim() : "--";
+          labelEl.classList.toggle("is-selected", Boolean(selectedOption && String(selectedOption.textContent || "").trim() !== "--"));
+          menuEl.innerHTML = "";
+          Array.from(selectEl.options || []).forEach(function (opt) {
+            const value = String(opt.value || "");
+            const text = formatter ? formatter(String(opt.textContent || "").trim(), value) : String(opt.textContent || "").trim();
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "exam-filter-option" + (value === selectedValue ? " is-active" : "");
+            btn.setAttribute("role", "option");
+            btn.setAttribute("aria-selected", value === selectedValue ? "true" : "false");
+            btn.textContent = text;
+            btn.addEventListener("click", function () {
+              if (String(selectEl.value || "") !== value) {
+                selectEl.value = value;
+                selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+              closeMenus();
+            });
+            menuEl.appendChild(btn);
+          });
+        }
+
+        function toggleDropdown(dropdownEl, menuEl, triggerEl) {
+          if (!dropdownEl || !menuEl || !triggerEl) return;
+          const willOpen = menuEl.classList.contains("hidden");
+          closeMenus();
+          if (willOpen) {
+            dropdownEl.classList.add("is-open");
+            menuEl.classList.remove("hidden");
+            triggerEl.setAttribute("aria-expanded", "true");
+          }
+        }
+
+        if (yearTrigger) {
+          yearTrigger.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleDropdown(yearDropdown, yearMenu, yearTrigger);
+          });
+        }
+        if (semesterTrigger) {
+          semesterTrigger.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleDropdown(semesterDropdown, semesterMenu, semesterTrigger);
+          });
+        }
+        document.addEventListener("click", function (event) {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          if (yearDropdown && yearDropdown.contains(target)) return;
+          if (semesterDropdown && semesterDropdown.contains(target)) return;
+          closeMenus();
+        });
+
+        if (yearSelect) {
+          yearSelect.addEventListener("change", function () {
+            renderDropdown(yearSelect, yearLabel, yearMenu);
+            submitFilter();
+          });
+          renderDropdown(yearSelect, yearLabel, yearMenu);
+        }
+        if (semesterSelect) {
+          semesterSelect.addEventListener("change", function () {
+            renderDropdown(semesterSelect, semesterLabel, semesterMenu);
+            submitFilter();
+          });
+          renderDropdown(semesterSelect, semesterLabel, semesterMenu);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,327 @@
+﻿{% load static %}
+<!doctype html>
+<html class="light" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="{% static 'adminpanel/images/Logo-BDU.png' %}" />
+    <title>Xử lý phúc khảo</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'adminpanel/css/all-menu.css' %}" />
+    <style>
+      .grade-review-status-dropdown {
+        position: relative;
+      }
+
+      .grade-review-status-trigger {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #bfd8ff;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #1e56c9;
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0 0.75rem;
+      }
+
+      .grade-review-status-trigger-label {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        text-align: left;
+      }
+
+      .grade-review-status-arrow {
+        font-size: 20px;
+        color: #1e3a8a;
+        pointer-events: none;
+        transition: transform 0.2s ease;
+      }
+
+      .grade-review-status-dropdown.is-open .grade-review-status-arrow {
+        transform: rotate(180deg);
+      }
+
+      .grade-review-status-menu {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 0.4rem);
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #dbeafe;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+        padding: 0.35rem;
+        z-index: 60;
+      }
+
+      .grade-review-status-option {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #1e56c9;
+        text-align: left;
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.25rem;
+        padding: 0.45rem 0.5rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .grade-review-status-option:hover {
+        background-color: #f1f6ff;
+      }
+
+      .grade-review-status-option.is-active {
+        background-color: #2563eb;
+        color: #ffffff;
+      }
+
+      .grade-review-status-native {
+        position: absolute;
+        width: 1px;
+        min-width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        border: 0;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body
+    data-grade-review-dashboard-api="{% url 'adminpanel:score-grade-review-dashboard-api' %}"
+    data-grade-review-action-api="{% url 'adminpanel:score-grade-review-action-api' %}"
+    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-200"
+  >
+    <div class="flex h-screen flex-col">
+      <header class="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2a3038] bg-[#1E6DF9] px-6 py-1 z-20">
+        <div class="flex items-center gap-3">
+          <div class="relative group h-10 w-10 flex items-center justify-center">
+            <img src="{% static 'adminpanel/images/logo_bdu3.png' %}" alt="Logo BDU" class="absolute h-9 w-auto transition-all duration-300 group-hover:opacity-0" />
+            <button
+              onclick="toggleSidebar()"
+              class="absolute z-10 opacity-0 group-hover:opacity-100 flex items-center justify-center h-10 w-10 rounded-xl hover:bg-white/20 backdrop-blur-sm transition-all duration-300"
+            >
+              <span id="sidebarIcon" class="material-symbols-outlined text-white/50 text-[24px]">dock_to_left</span>
+            </button>
+          </div>
+          <img id="logoText" src="{% static 'adminpanel/images/logo_bdu4.png' %}" alt="Logo BDU" class="h-11 w-auto transition-all duration-300" />
+        </div>
+
+        <div class="flex flex-1 justify-end gap-6 items-center">
+          <div class="flex gap-2">
+            <button
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <a
+              href="{% url 'adminpanel:general' %}"
+              class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f2f4] dark:bg-[#2a3038] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            >
+              <span class="material-symbols-outlined">settings</span>
+            </a>
+          </div>
+          <div class="flex items-center gap-3 pl-4">
+            <div class="h-8 w-px bg-[#97a5b6] dark:bg-[#2a3038]"></div>
+            <div class="flex items-center gap-3 py-2">
+              <a href="{% url 'adminpanel:info' %}" class="flex items-center gap-3">
+                <div class="text-right min-w-0">
+                  <p class="font-semibold text-[11px] sm:text-xs md:text-sm truncate whitespace-nowrap max-w-[120px] sm:max-w-[160px] md:max-w-none text-[#111418] dark:text-white">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                  </p>
+                </div>
+                <img class="rounded-full w-11 h-11" src="{% static 'adminpanel/images/avatar.svg' %}" alt="Avatar admin" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="flex flex-1 overflow-hidden">
+        <aside
+          id="sidebar"
+          class="w-64 sidebar sidebar-expanded bg-white dark:bg-[#1a222c] border-r border-[#f0f2f4] dark:border-[#2a3038] flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-xl"
+        >
+          <nav class="flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:home-admin' %}">
+              <span class="material-symbols-outlined">account_balance</span>
+              <span class="sidebar-text text-sm font-normal">Trang chủ</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:training-management' %}">
+              <span class="material-symbols-outlined">menu_book</span>
+              <span class="sidebar-text text-sm font-normal">Chương trình đào tạo</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:subject-management' %}">
+              <span class="material-symbols-outlined">book</span>
+              <span class="sidebar-text text-sm font-normal">Danh mục môn học</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:student-management' %}">
+              <span class="material-symbols-outlined">group</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý sinh viên</span>
+            </a>
+            
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">calendar_view_month</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:exam-schedule-management' %}"
+            >
+              <span class="material-symbols-outlined">event_note</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý lịch thi</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:score-management' %}"
+            >
+              <span class="material-symbols-outlined">grading</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý điểm</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:open-course-management' %}">
+              <span class="material-symbols-outlined">auto_stories</span>
+              <span class="sidebar-text text-sm font-normal">Quản lý môn học</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition"
+              href="{% url 'adminpanel:major-selection-management' %}"
+            >
+              <span class="material-symbols-outlined">rule_settings</span>
+              <span class="sidebar-text text-sm font-normal"
+                >Xét chuyên ngành</span
+              >
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-[#2a3038] transition" href="{% url 'adminpanel:alert-management' %}">
+              <span class="material-symbols-outlined">notifications_active</span>
+              <span class="sidebar-text text-sm font-normal">Cảnh báo học tập</span>
+            </a>
+          </nav>
+
+          <div class="mt-5">
+            <h3 class="sidebar-text text-[#617289] dark:text-[#97a5b6] text-xs font-bold uppercase tracking-wider mb-2 px-3">
+              Hoạt động
+            </h3>
+            <nav class="flex flex-col gap-1">
+              <a
+                class="flex items-center gap-3 px-4 py-3 rounded-xl active-nav text-primary font-semibold"
+                href="{% url 'adminpanel:score-grade-review-management' %}"
+              >
+                <span class="material-symbols-outlined">fact_check</span>
+                <span class="sidebar-text text-sm font-semibold">Yêu cầu phúc khảo</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <main
+          id="mainContent"
+          class="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6 transition-all duration-300"
+        >
+          <nav class="flex text-xs font-medium text-on-secondary mb-4 gap-2 items-center">
+            <span>Quản lý điểm</span>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-primary">Yêu cầu phúc khảo</span>
+          </nav>
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <a
+                  href="{% url 'adminpanel:score-management' %}"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors"
+                  aria-label="Quay lại"
+                  title="Quay lại"
+                >
+                  <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                </a>
+                <h1 class="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl font-bold">
+                  Yêu cầu phúc khảo điểm
+                </h1>
+              </div>
+              <p class="text-sm text-[#617289]">Xử lý yêu cầu phúc khảo từ sinh viên</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-[#f0f2f4] mb-4">
+            <div class="w-[220px]">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Trạng thái</label>
+              <div id="gradeReviewStatusDropdown" class="relative grade-review-status-dropdown">
+                <button
+                  id="gradeReviewStatusTrigger"
+                  type="button"
+                  class="grade-review-status-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="gradeReviewStatusMenu"
+                >
+                  <span id="gradeReviewStatusTriggerLabel" class="grade-review-status-trigger-label">Tất cả trạng thái</span>
+                  <span class="material-symbols-outlined grade-review-status-arrow">expand_more</span>
+                </button>
+                <div
+                  id="gradeReviewStatusMenu"
+                  class="grade-review-status-menu hidden"
+                  role="listbox"
+                  aria-labelledby="gradeReviewStatusTrigger"
+                ></div>
+                <select id="gradeReviewStatusFilter" class="grade-review-status-native">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="pending">Chờ xử lý</option>
+                  <option value="approved">Đã duyệt</option>
+                  <option value="rejected">Từ chối</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-[#f0f2f4] overflow-x-auto">
+            <table class="w-full min-w-[1160px]">
+              <thead class="bg-slate-50 border-b border-[#e5e7eb]">
+                <tr>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase text-slate-500">MSSV</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase text-slate-500">Họ và tên</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase text-slate-500">Môn học</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase text-slate-500">Lớp học phần</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase text-slate-500">Lý do</th>
+                  <th class="px-4 py-3 text-center text-[11px] font-bold uppercase text-slate-500">Điểm hiện tại</th>
+                  <th class="px-4 py-3 text-center text-[11px] font-bold uppercase text-slate-500">Trạng thái</th>
+                  <th class="px-4 py-3 text-center text-[11px] font-bold uppercase text-slate-500">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="gradeReviewTableBody"></tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="{% static 'adminpanel/js/all-menu.js' %}"></script>
+    <script src="{% static 'adminpanel/js/score-management/grade-review-management.js' %}"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
